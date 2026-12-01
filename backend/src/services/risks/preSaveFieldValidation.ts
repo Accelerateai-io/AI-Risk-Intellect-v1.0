@@ -10,6 +10,10 @@ import { CATALOG_DOMAINS, type TaxonomyDomain } from "../../config/aiqRiskTaxono
 import { EXTRACTION_SECONDARY_RISKS } from "../../config/riskTaxonomyMap.js";
 import { alignSecondaryClassification } from "./classificationAlignment.js";
 import {
+  catalogueLockedSelection,
+  flagLockedFieldDisagreement,
+} from "./catalogueFirst.service.js";
+import {
   normalizeLabelToCatalogDomain,
   resolveCatalogDomain,
   scoreDomainsFromDefinitions,
@@ -176,21 +180,25 @@ export function applyPreSaveFieldValidation(
   const corrections: PreSaveCorrection[] = [];
   const source = sourceText || "";
 
+  const locked = catalogueLockedSelection(extractionJson);
   const intentFrom = String(risk.intent ?? "").trim();
   const intentTo = intentFromSource(intentFrom, source);
   if (intentTo !== intentFrom) {
-    remember(
-      corrections,
-      "intent",
-      intentFrom,
-      intentTo,
-      intentTo === "Malicious"
-        ? "The article describes a deliberate act, so the intent is Malicious."
-        : intentFrom === "Accidental"
-          ? "Accidental is not supported by the article. Intent is Unknown until the source says otherwise."
-          : "Intent must be Malicious, Accidental, Systemic, or Unknown.",
-    );
-    risk.intent = intentTo;
+    if (locked) flagLockedFieldDisagreement(extractionJson, "intent");
+    else {
+      remember(
+        corrections,
+        "intent",
+        intentFrom,
+        intentTo,
+        intentTo === "Malicious"
+          ? "The article describes a deliberate act, so the intent is Malicious."
+          : intentFrom === "Accidental"
+            ? "Accidental is not supported by the article. Intent is Unknown until the source says otherwise."
+            : "Intent must be Malicious, Accidental, Systemic, or Unknown.",
+      );
+      risk.intent = intentTo;
+    }
   }
 
   const titleFrom = String(risk.risk_title ?? "").trim();
@@ -222,16 +230,19 @@ export function applyPreSaveFieldValidation(
     domainTo = resolved.domain;
   }
   if (domainTo && domainTo !== domainFrom) {
-    remember(
-      corrections,
-      "domains",
-      domainFrom,
-      domainTo,
-      (CATALOG_DOMAINS as readonly string[]).includes(domainFrom)
-        ? "Domain normalized to the approved taxonomy label."
-        : "The stored domain was not one of the seven domains. It was replaced from the article.",
-    );
-    risk.domains = domainTo;
+    if (locked) flagLockedFieldDisagreement(extractionJson, "domains");
+    else {
+      remember(
+        corrections,
+        "domains",
+        domainFrom,
+        domainTo,
+        (CATALOG_DOMAINS as readonly string[]).includes(domainFrom)
+          ? "Domain normalized to the approved taxonomy label."
+          : "The stored domain was not one of the seven domains. It was replaced from the article.",
+      );
+      risk.domains = domainTo;
+    }
   }
 
   const secondaryFrom = String(risk.secondary_risks ?? "").trim();
@@ -242,38 +253,50 @@ export function applyPreSaveFieldValidation(
     primaryTo = SECONDARY_TO_PRIMARY[secondaryApproved];
   }
   if (primaryTo && primaryTo !== primaryFrom) {
-    remember(
-      corrections,
-      "primary_risk",
-      primaryFrom,
-      primaryTo,
-      "Category must be Technical Risks, Operational Risks, or Business Risks.",
-    );
-    risk.primary_risk = primaryTo;
-    primaryFrom = primaryTo;
+    if (locked) flagLockedFieldDisagreement(extractionJson, "primary_risk");
+    else {
+      remember(
+        corrections,
+        "primary_risk",
+        primaryFrom,
+        primaryTo,
+        "Category must be Technical Risks, Operational Risks, or Business Risks.",
+      );
+      risk.primary_risk = primaryTo;
+      primaryFrom = primaryTo;
+    }
   }
 
   const aligned = alignSecondaryClassification(risk, source);
   if (aligned) {
-    if (aligned.secondary !== secondaryFrom) {
-      remember(
-        corrections,
-        "secondary_risks",
-        secondaryFrom,
-        aligned.secondary,
-        aligned.reason,
-      );
-      risk.secondary_risks = aligned.secondary;
-    }
-    if (aligned.primary !== String(risk.primary_risk ?? "").trim()) {
-      remember(
-        corrections,
-        "primary_risk",
-        String(risk.primary_risk ?? ""),
-        aligned.primary,
-        aligned.reason,
-      );
-      risk.primary_risk = aligned.primary;
+    if (locked) {
+      if (aligned.secondary !== secondaryFrom) {
+        flagLockedFieldDisagreement(extractionJson, "secondary_risks");
+      }
+      if (aligned.primary !== String(risk.primary_risk ?? "").trim()) {
+        flagLockedFieldDisagreement(extractionJson, "primary_risk");
+      }
+    } else {
+      if (aligned.secondary !== secondaryFrom) {
+        remember(
+          corrections,
+          "secondary_risks",
+          secondaryFrom,
+          aligned.secondary,
+          aligned.reason,
+        );
+        risk.secondary_risks = aligned.secondary;
+      }
+      if (aligned.primary !== String(risk.primary_risk ?? "").trim()) {
+        remember(
+          corrections,
+          "primary_risk",
+          String(risk.primary_risk ?? ""),
+          aligned.primary,
+          aligned.reason,
+        );
+        risk.primary_risk = aligned.primary;
+      }
     }
   }
 

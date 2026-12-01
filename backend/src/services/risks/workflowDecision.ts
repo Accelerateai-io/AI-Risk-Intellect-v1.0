@@ -20,6 +20,11 @@ import {
   domainSupportedBySource,
 } from "./preSaveFieldValidation.js";
 import { applySafetyClaimGuard } from "./safetyClaimGuard.js";
+import {
+  catalogueLockedSelection,
+  flagLockedFieldDisagreement,
+  isCatalogueFirstEnabled,
+} from "./catalogueFirst.service.js";
 
 export const FACTS_V2_PIPELINE_VERSION = "2026.11.facts-v2";
 export const FACTS_V2_EXTRACTION_CONTRACT = "facts_v2";
@@ -271,10 +276,17 @@ function evidenceHoldReason(
   return null;
 }
 
-/** VERIFIED means every check passed (Workflow v2 rule 6). */
+/**
+ * VERIFIED means every check passed (Workflow v2 rule 6).
+ * Catalogue-first keeps catalog_match advisory: it is still stored, and it
+ * does not decide VERIFIED versus CATALOG_SUGGESTED.
+ */
 function allChecksPass(assessment: RiskAssessment | null | undefined): boolean {
   return ASSESSMENT_CHECKS.every((name) => {
-    if (name === "catalog_match") return catalogStatus(assessment) === "established";
+    if (name === "catalog_match") {
+      if (isCatalogueFirstEnabled()) return true;
+      return catalogStatus(assessment) === "established";
+    }
     return passes(assessment, name);
   });
 }
@@ -414,10 +426,14 @@ export function decideWorkflow(input: {
     ]);
   }
 
-  const match = checkOf(assessment, "catalog_match");
-  const percent = catalogPercent(assessment);
-  if (!match.best_id || percent == null || percent < CATALOG_SUGGEST_BELOW) {
-    return finish("CATALOG_SUGGESTED", "publish", nonHoldingNotes(assessment));
+  // Catalogue-first already selected or held the catalogue row. The assessor
+  // catalog_match check stays on the record and does not change this decision.
+  if (!isCatalogueFirstEnabled()) {
+    const match = checkOf(assessment, "catalog_match");
+    const percent = catalogPercent(assessment);
+    if (!match.best_id || percent == null || percent < CATALOG_SUGGEST_BELOW) {
+      return finish("CATALOG_SUGGESTED", "publish", nonHoldingNotes(assessment));
+    }
   }
 
   const evidenceType = (input.evidenceType ?? "").trim();
@@ -462,7 +478,11 @@ export function dropSecondaryClause(
   if (!needle) return { extractionJson: copy, removed: false };
   let removed = false;
   const risk = (copy.risk ?? {}) as Record<string, unknown>;
-  for (const field of ["description", "secondary_risks", "stated_implication"]) {
+  const lockedFields = catalogueLockedSelection(copy);
+  const clauseFields = lockedFields
+    ? ["description", "stated_implication"]
+    : ["description", "secondary_risks", "stated_implication"];
+  for (const field of clauseFields) {
     const replaced = replaceClause(risk[field], needle);
     risk[field] = replaced.next;
     removed = removed || replaced.removed;
@@ -484,11 +504,17 @@ export function applyAssessorCorrections(
   sourceText = "",
 ): void {
   const risk = (extractionJson.risk ?? {}) as Record<string, unknown>;
+  const locked = catalogueLockedSelection(extractionJson);
   const domain = approvedDomain(checkOf(assessment, "domain_correct").corrected);
   const currentDomain = approvedDomain(String(risk.domains ?? ""));
   // Keep the extracted domain when the correction is a category name, or when
   // the article does not support the replacement.
-  if (domain && domainSupportedBySource(domain, sourceText)) risk.domains = domain;
+  const domainWouldChange =
+    domain != null &&
+    ((domainSupportedBySource(domain, sourceText) && domain !== String(risk.domains ?? "")) ||
+      (!currentDomain && domain !== String(risk.domains ?? "")));
+  if (locked && domainWouldChange) flagLockedFieldDisagreement(extractionJson, "domains");
+  else if (domain && domainSupportedBySource(domain, sourceText)) risk.domains = domain;
   else if (domain && !currentDomain) risk.domains = domain;
   const primary = approvedPrimary(
     checkOf(assessment, "primary_secondary_correct").corrected_primary,
@@ -496,11 +522,22 @@ export function applyAssessorCorrections(
   const secondary = approvedSecondary(
     checkOf(assessment, "primary_secondary_correct").corrected_secondary,
   );
-  if (primary) risk.primary_risk = primary;
-  if (secondary) risk.secondary_risks = secondary;
+  if (locked && primary && primary !== String(risk.primary_risk ?? "")) {
+    flagLockedFieldDisagreement(extractionJson, "primary_risk");
+  } else if (primary) risk.primary_risk = primary;
+  if (locked && secondary && secondary !== String(risk.secondary_risks ?? "")) {
+    flagLockedFieldDisagreement(extractionJson, "secondary_risks");
+  } else if (secondary) risk.secondary_risks = secondary;
 
   const aligned = alignSecondaryClassification(risk, sourceText);
-  if (aligned) {
+  if (locked && aligned) {
+    if (aligned.primary !== String(risk.primary_risk ?? "")) {
+      flagLockedFieldDisagreement(extractionJson, "primary_risk");
+    }
+    if (aligned.secondary !== String(risk.secondary_risks ?? "")) {
+      flagLockedFieldDisagreement(extractionJson, "secondary_risks");
+    }
+  } else if (aligned) {
     risk.primary_risk = aligned.primary;
     risk.secondary_risks = aligned.secondary;
     if (assessment) {

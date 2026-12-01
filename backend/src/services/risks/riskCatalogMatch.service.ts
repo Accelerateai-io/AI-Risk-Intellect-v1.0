@@ -41,6 +41,18 @@ export type CatalogRiskMatch = {
   evidenceMatchPercent?: number;
   taxonomyMatchPercent?: number;
   judgeVerdict?: "match" | "no_match";
+  /**
+   * Catalogue-first shortlist row. `accuracyPercent` is the affinity score,
+   * `domainMatchPercent` is domain relevance, and `descriptionMatchPercent`
+   * is the mean of incident, failure, harm, and purpose similarity.
+   */
+  selectionSource?: "catalogue_first";
+  /** Ordinal affinity, 0–100. Same value as `accuracyPercent` on these rows. */
+  affinityScore?: number;
+  /** 1 is the highest affinity in the shortlist. */
+  affinityRank?: number;
+  /** The risk the selection step kept. At most one shortlist row is selected. */
+  selected?: boolean;
   /** Judge band score, 0–100. The workflow 60 line reads this for a match. */
   judgePercent?: number;
   judgeReasoning?: string;
@@ -106,6 +118,15 @@ function mapRawToCatalogMatch(item: Record<string, unknown>): CatalogRiskMatch |
   if (judgePercent != null) match.judgePercent = judgePercent;
   const reasoning = str(item.judgeReasoning ?? item.judge_reasoning);
   if (reasoning) match.judgeReasoning = reasoning;
+
+  if (str(item.selectionSource ?? item.selection_source) === "catalogue_first") {
+    match.selectionSource = "catalogue_first";
+  }
+  const affinityScore = optionalNum(item.affinityScore ?? item.affinity_score);
+  if (affinityScore != null) match.affinityScore = affinityScore;
+  const affinityRank = optionalNum(item.affinityRank ?? item.affinity_rank);
+  if (affinityRank != null) match.affinityRank = affinityRank;
+  if (item.selected === true) match.selected = true;
 
   return match;
 }
@@ -438,12 +459,16 @@ export function invalidateCatalogCache(): void {
   catalogDomainFingerprints = null;
 }
 
-type CatalogCacheRow = {
+export type CatalogCacheRow = {
   riskId: string | null;
   riskTitle: string | null;
   domains: string | null;
   description: string | null;
   executiveSummary: string | null;
+  technicalDescription?: string | null;
+  attackVector?: string | null;
+  observableIndicators?: string | null;
+  dataToIdentifyRisk?: string | null;
   primaryRisk: string | null;
   secondaryRisks: string | null;
   embedding: number[] | null;
@@ -453,7 +478,7 @@ let catalogCache: CatalogCacheRow[] | null = null;
 let catalogCacheAt = 0;
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
-async function loadCatalogRows(): Promise<CatalogCacheRow[]> {
+export async function loadCatalogRows(): Promise<CatalogCacheRow[]> {
   const now = Date.now();
   if (catalogCache && now - catalogCacheAt < CACHE_TTL_MS) {
     return catalogCache;
@@ -465,6 +490,10 @@ async function loadCatalogRows(): Promise<CatalogCacheRow[]> {
       domains: riskMappings.domains,
       description: riskMappings.description,
       executiveSummary: riskMappings.executiveSummary,
+      technicalDescription: riskMappings.technicalDescription,
+      attackVector: riskMappings.attackVector,
+      observableIndicators: riskMappings.observableIndicators,
+      dataToIdentifyRisk: riskMappings.dataToIdentifyRisk,
       primaryRisk: riskMappings.primaryRisk,
       secondaryRisks: riskMappings.secondaryRisks,
       embedding: riskMappingEmbeddings.embedding,

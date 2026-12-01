@@ -349,6 +349,64 @@ test("all nine checks are stored", async () => {
   assert.deepEqual(Object.keys(stored).sort(), [...ASSESSMENT_CHECKS].sort());
 });
 
+test("catalogue-first keeps catalog_match advisory", () => {
+  const saved = process.env.CATALOGUE_FIRST;
+  const weak = assessment({
+    checks: checks({
+      catalog_match: { pass: false, best_id: "AIQ-0412", verdict: "related", percent: 54 },
+    }),
+  });
+  const missing = assessment({
+    checks: checks({ catalog_match: { pass: false } }),
+  });
+  const established = assessment();
+  const claimFail = assessment({
+    checks: checks({
+      catalog_match: { pass: false, best_id: "AIQ-0412", verdict: "related", percent: 54 },
+      claim_is_demonstrated: { pass: false, reason: "the source only speculates" },
+    }),
+  });
+
+  process.env.CATALOGUE_FIRST = "true";
+  assert.equal(
+    decideWorkflow({ assessment: established, evidenceType: "demonstrated" }).reason,
+    "VERIFIED",
+  );
+  assert.equal(
+    decideWorkflow({ assessment: weak, evidenceType: "demonstrated" }).reason,
+    "VERIFIED",
+  );
+  assert.equal(
+    decideWorkflow({ assessment: weak, evidenceType: "demonstrated" }).publication,
+    "publish",
+  );
+  assert.equal(
+    decideWorkflow({ assessment: missing, evidenceType: "demonstrated" }).reason,
+    "VERIFIED",
+  );
+  assert.equal(
+    decideWorkflow({ assessment: claimFail, evidenceType: "demonstrated" }).reason,
+    "CLAIM_UNSUPPORTED",
+  );
+  assert.equal(
+    decideWorkflow({ assessment: claimFail, evidenceType: "demonstrated" }).publication,
+    "hold",
+  );
+
+  process.env.CATALOGUE_FIRST = "false";
+  assert.equal(
+    decideWorkflow({ assessment: weak, evidenceType: "demonstrated" }).reason,
+    "CATALOG_SUGGESTED",
+  );
+  assert.equal(
+    decideWorkflow({ assessment: missing, evidenceType: "demonstrated" }).reason,
+    "CATALOG_SUGGESTED",
+  );
+
+  if (saved === undefined) delete process.env.CATALOGUE_FIRST;
+  else process.env.CATALOGUE_FIRST = saved;
+});
+
 test("every decision reason code", async () => {
   assert.equal(decideWorkflow({ stage: "fetch_fail" }).reason, "FETCH_FAIL");
   assert.equal(decideWorkflow({ stage: "fetch_fail" }).publication, "skip");

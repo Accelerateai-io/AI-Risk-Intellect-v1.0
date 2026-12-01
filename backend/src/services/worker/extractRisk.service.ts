@@ -25,6 +25,14 @@ import {
   isJudgeEnabled,
   judgeAndApplyVerdicts,
 } from "../risks/riskMatchJudge.service.js";
+import {
+  applyCatalogueFirstLock,
+  isCatalogueFirstEnabled,
+  logCatalogueQuoteNotFound,
+  runCatalogueFirstMapping,
+  selectCatalogMatches,
+  type CatalogueQuoteNotFoundDiagnostic,
+} from "../risks/catalogueFirst.service.js";
 import { recordObservabilityMetrics } from "../observability/observability.service.js";
 import {
   notePythonResponded,
@@ -276,7 +284,7 @@ async function buildPersistedExtraction(input: {
     description: description || riskTitle,
     articleText: input.articleText,
   });
-  const domains = domainResolution.domain ?? (rawDomain || null);
+  let domains = domainResolution.domain ?? (rawDomain || null);
   const inTaxonomy = isDomainInTaxonomy(domains ?? "");
 
   const matchSignals = extractMatchSignalsFromExtraction(input.result.object);
@@ -286,32 +294,51 @@ async function buildPersistedExtraction(input: {
   );
   const riskEmbedding = await embedText(embeddingText);
 
-  let catalogMatches = await findCatalogRiskMatches({
-    domain: domains ?? "",
-    title: riskTitle,
-    description: description || riskTitle,
-    primaryRisk: (risk.primary_risk as string) ?? undefined,
-    secondaryRisk: (risk.secondary_risks as string) ?? undefined,
-    domainConfidence: domainResolution.confidence,
-    keywordMatches: matchSignals.keywordMatches,
-    evidenceExcerpts: matchSignals.evidenceExcerpts,
-    riskEmbedding,
-    evidenceStrengthScore: matchSignals.evidenceStrengthScore,
-    limit: 5,
-  });
-
   const factsV2 = isFactsV2Extraction(input.result.object);
+  const overview = [riskTitle, description].filter(Boolean).join("\n");
+  const catalogueFirst: {
+    current: Awaited<ReturnType<typeof runCatalogueFirstMapping>> | null;
+  } = { current: null };
+  let quoteNotFoundDiagnostic: CatalogueQuoteNotFoundDiagnostic | null = null;
+  const catalogueFirstOn = isCatalogueFirstEnabled();
 
-  if (isJudgeEnabled() && catalogMatches.length > 0) {
-    catalogMatches = await judgeAndApplyVerdicts(catalogMatches, {
-      title: riskTitle,
-      description: description || riskTitle,
-      domain: domains,
-      primaryRisk: (risk.primary_risk as string) ?? null,
-      secondaryRisk: (risk.secondary_risks as string) ?? null,
-      keywordMatches: matchSignals.keywordMatches,
-    });
-  }
+  const catalogMatches = await selectCatalogMatches({
+    catalogueFirst: catalogueFirstOn,
+    existing: () =>
+      findCatalogRiskMatches({
+        domain: domains ?? "",
+        title: riskTitle,
+        description: description || riskTitle,
+        primaryRisk: (risk.primary_risk as string) ?? undefined,
+        secondaryRisk: (risk.secondary_risks as string) ?? undefined,
+        domainConfidence: domainResolution.confidence,
+        keywordMatches: matchSignals.keywordMatches,
+        evidenceExcerpts: matchSignals.evidenceExcerpts,
+        riskEmbedding,
+        evidenceStrengthScore: matchSignals.evidenceStrengthScore,
+        limit: 5,
+      }),
+    judge: async (matches) => {
+      if (!isJudgeEnabled() || matches.length === 0) return matches;
+      return judgeAndApplyVerdicts(matches, {
+        title: riskTitle,
+        description: description || riskTitle,
+        domain: domains,
+        primaryRisk: (risk.primary_risk as string) ?? null,
+        secondaryRisk: (risk.secondary_risks as string) ?? null,
+        keywordMatches: matchSignals.keywordMatches,
+      });
+    },
+    first: async () => {
+      catalogueFirst.current = await runCatalogueFirstMapping({
+        articleText: input.articleText,
+        overview,
+        modelId: input.resolvedModel,
+      });
+      quoteNotFoundDiagnostic = catalogueFirst.current.quoteNotFoundDiagnostic;
+      return catalogueFirst.current.matches;
+    },
+  });
 
   const extractionJson = mergeCatalogMatchesIntoExtraction(
     {
@@ -338,6 +365,36 @@ async function buildPersistedExtraction(input: {
     },
     catalogMatches,
   );
+  if (catalogueFirst.current) {
+    extractionJson.catalogue_first = catalogueFirst.current.record;
+    if (catalogueFirst.current.record.contentSummary) {
+      extractionJson.content_summary = catalogueFirst.current.record.contentSummary;
+    }
+    const selected = catalogueFirst.current.record;
+    const copied = selected.copied;
+    if (copied && selected.status === "selected") {
+      const locked = (extractionJson.risk ?? {}) as Record<string, unknown>;
+      locked.domains = copied.domains;
+      locked.primary_risk = copied.primaryRisk;
+      locked.secondary_risks = copied.secondaryRisks;
+      if (selected.intent) locked.intent = selected.intent;
+      extractionJson.risk = locked;
+      const scoring = (extractionJson.risk_scoring ?? {}) as Record<string, unknown>;
+      if (selected.likelihood != null) scoring.likelihood = selected.likelihood;
+      if (selected.impact != null) scoring.impact = selected.impact;
+      if (selected.rationale) scoring.selection_rationale = selected.rationale;
+      if (
+        selected.likelihood != null &&
+        selected.impact != null &&
+        selected.likelihood >= 1 &&
+        selected.impact >= 1
+      ) {
+        scoring.severity_score = selected.likelihood * selected.impact;
+      }
+      extractionJson.risk_scoring = scoring;
+      domains = copied.domains || domains;
+    }
+  }
 
   // Stamp the pipeline version onto every persisted risk (B-3).
   extractionJson.pipeline_version = PIPELINE_VERSION;
@@ -436,18 +493,28 @@ async function buildPersistedExtraction(input: {
     impact: null,
     extractionJson: input.result.object,
   });
+  const selectedScore = catalogueFirst.current?.record;
+  const useSelectedScore =
+    selectedScore?.status === "selected" &&
+    selectedScore.likelihood != null &&
+    selectedScore.impact != null;
   extractionJson.risk_scoring = {
-    likelihood: scoring.likelihood,
+    likelihood: useSelectedScore ? selectedScore.likelihood : scoring.likelihood,
     likelihood_reasoning: scoring.likelihoodReasoning,
-    impact: scoring.impact,
+    impact: useSelectedScore ? selectedScore.impact : scoring.impact,
     impact_reasoning: scoring.impactReasoning,
     loss_categories: scoring.lossCategories,
-    severity_score: scoring.severityScore,
+    severity_score: useSelectedScore
+      ? (selectedScore.likelihood ?? 0) * (selectedScore.impact ?? 0)
+      : scoring.severityScore,
     severity_band: scoring.severityBand,
+    ...(selectedScore?.rationale ? { selection_rationale: selectedScore.rationale } : {}),
   };
-  const likelihood = scoring.likelihood;
-  const impact = scoring.impact;
-  const severityScore = scoring.severityScore;
+  const likelihood = useSelectedScore ? selectedScore.likelihood : scoring.likelihood;
+  const impact = useSelectedScore ? selectedScore.impact : scoring.impact;
+  const severityScore = useSelectedScore
+    ? (selectedScore.likelihood ?? 0) * (selectedScore.impact ?? 0)
+    : scoring.severityScore;
   const aiProductName =
     typeof risk.ai_product_name === "string" && risk.ai_product_name.trim()
       ? risk.ai_product_name.trim()
@@ -463,11 +530,21 @@ async function buildPersistedExtraction(input: {
     riskTitle,
     articleTitle,
     domains,
-    primaryRisk: (risk.primary_risk as string) ?? null,
-    secondaryRisk: (risk.secondary_risks as string) ?? null,
+    primaryRisk:
+      catalogueFirst.current?.record.status === "selected"
+        ? catalogueFirst.current.record.copied?.primaryRisk || null
+        : ((risk.primary_risk as string) ?? null),
+    secondaryRisk:
+      catalogueFirst.current?.record.status === "selected"
+        ? catalogueFirst.current.record.copied?.secondaryRisks || null
+        : ((risk.secondary_risks as string) ?? null),
     sector: (risk.sector as string) ?? null,
     industry: (risk.industry as string) ?? null,
-    intent: (risk.intent as string) ?? null,
+    intent:
+      catalogueFirst.current?.record.status === "selected" &&
+      catalogueFirst.current.record.intent
+        ? catalogueFirst.current.record.intent
+        : ((risk.intent as string) ?? null),
     qualityScore: qualityScoreFromObject(input.result.object),
     likelihood,
     impact,
@@ -480,15 +557,38 @@ async function buildPersistedExtraction(input: {
     sourceFlag: input.result.sourceFlag,
     riskEmbedding,
     embeddingText,
-    catalogCandidates: catalogMatches.slice(0, 5).map((match) => ({
-      id: match.riskId,
-      title: match.title,
-      description: match.description,
-      percent: decisionCatalogPercent(match),
-      judgeVerdict: match.judgeVerdict,
-    })),
+    catalogCandidates: (catalogueFirst.current
+      ? catalogMatches.filter((match) => match.selected)
+      : catalogMatches
+    ).slice(0, 5).map((match) =>
+      match.selectionSource === "catalogue_first"
+        ? {
+            id: match.riskId,
+            title: match.title,
+            description: match.description,
+          }
+        : {
+            id: match.riskId,
+            title: match.title,
+            description: match.description,
+            percent: decisionCatalogPercent(match),
+            judgeVerdict: match.judgeVerdict,
+          },
+    ),
     semanticDuplicate,
+    quoteNotFoundDiagnostic,
   };
+}
+
+function logSavedQuoteNotFound(
+  riskRecordId: string,
+  persisted: { quoteNotFoundDiagnostic: CatalogueQuoteNotFoundDiagnostic | null },
+): void {
+  if (!persisted.quoteNotFoundDiagnostic) return;
+  logCatalogueQuoteNotFound({
+    diagnostic: persisted.quoteNotFoundDiagnostic,
+    riskRecordId,
+  });
 }
 
 function toRiskInsertValues(
@@ -500,6 +600,7 @@ function toRiskInsertValues(
     embeddingText: _embeddingText,
     catalogCandidates: _catalogCandidates,
     semanticDuplicate: _semanticDuplicate,
+    quoteNotFoundDiagnostic: _quoteNotFoundDiagnostic,
     ...riskRow
   } = persisted;
   return riskRow;
@@ -627,6 +728,23 @@ async function assessFactsV2(
     persisted.secondaryRisk = risk.secondary_risks;
   }
   if (typeof risk.intent === "string") persisted.intent = risk.intent;
+  const locked = applyCatalogueFirstLock(persisted.extractionJson);
+  if (locked?.copied && locked.status === "selected") {
+    persisted.domains = locked.copied.domains || persisted.domains;
+    persisted.primaryRisk = locked.copied.primaryRisk;
+    persisted.secondaryRisk = locked.copied.secondaryRisks;
+    if (locked.intent) persisted.intent = locked.intent;
+    if (locked.likelihood != null) persisted.likelihood = locked.likelihood;
+    if (locked.impact != null) persisted.impact = locked.impact;
+    if (
+      locked.likelihood != null &&
+      locked.impact != null &&
+      locked.likelihood >= 1 &&
+      locked.impact >= 1
+    ) {
+      persisted.severityScore = locked.likelihood * locked.impact;
+    }
+  }
 }
 
 /**
@@ -758,6 +876,7 @@ export async function extractRiskForArticle(
         .where(eq(articles.id, articleId));
 
       noteRiskSaved(newRow!.id);
+      logSavedQuoteNotFound(newRow!.id, persisted);
       console.log(
         `[batch-worker] force-reprocess url=${article.url} articleId=${articleId} newRisk=${newRow!.id} supersedes=${supersededId ?? "none"} retired=${retiredIds.join(",") || "none"}`,
       );
@@ -803,6 +922,7 @@ export async function extractRiskForArticle(
       );
 
       noteRiskSaved(existing.id);
+      logSavedQuoteNotFound(existing.id, persisted);
       return {
         outcome: "done",
         riskId: existing.id,
@@ -868,6 +988,7 @@ export async function extractRiskForArticle(
       );
 
       noteRiskSaved(existing.id);
+      logSavedQuoteNotFound(existing.id, persisted);
       return {
         outcome: "done",
         riskId: existing.id,
@@ -934,6 +1055,7 @@ export async function extractRiskForArticle(
       .where(eq(articles.id, articleId));
 
     noteRiskSaved(row!.id);
+    logSavedQuoteNotFound(row!.id, persisted);
     return {
       outcome: "done",
       riskId: row!.id,

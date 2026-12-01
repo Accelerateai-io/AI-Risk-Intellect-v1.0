@@ -2,3 +2,4 @@ storage/etl-reports/*
 !storage/etl-reports/.gitkeep
 logs/*
 !logs/.gitkeep
+data/catalogue-profiles.json

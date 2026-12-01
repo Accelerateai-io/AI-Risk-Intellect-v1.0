@@ -782,24 +782,25 @@ const DetailInfoCard = memo(function DetailInfoCard({
 });
 
 const CatalogMatchScores = memo(function CatalogMatchScores({
-  accuracyPercent,
-  domainMatchPercent,
-  descriptionMatchPercent,
-}: Pick<
-  CatalogRiskMatch,
-  "accuracyPercent" | "domainMatchPercent" | "descriptionMatchPercent"
->) {
+  match,
+}: {
+  match: CatalogRiskMatch;
+}) {
+  const catalogue = match.selectionSource === "catalogue_first";
+  const affinity = match.affinityScore ?? match.accuracyPercent;
   return (
     <div className="riskDetail__catalogMatchScores">
-      <span className="riskDetail__catalogMatchScoresLabel">Match</span>
+      <span className="riskDetail__catalogMatchScoresLabel">
+        {catalogue ? "Affinity" : "Match"}
+      </span>
       <span className="riskDetail__catalogMatchScore">
-        {accuracyPercent}% accuracy score
+        {catalogue ? `${affinity}% affinity` : `${match.accuracyPercent}% accuracy score`}
       </span>
       <span className="riskDetail__catalogMatchScore riskDetail__catalogMatchScore--domain">
-        {domainMatchPercent}% domain
+        {match.domainMatchPercent}% domain
       </span>
       <span className="riskDetail__catalogMatchScore riskDetail__catalogMatchScore--description">
-        {descriptionMatchPercent}% description
+        {match.descriptionMatchPercent}% description
       </span>
     </div>
   );
@@ -810,11 +811,12 @@ const CatalogMatchCard = memo(function CatalogMatchCard({ match }: { match: Cata
     <li className="riskDetail__catalogMatch">
       <div className="riskDetail__catalogMatchHead">
         <span className="riskDetail__riskIdPill">{match.riskId}</span>
-        <CatalogMatchScores
-          accuracyPercent={match.accuracyPercent}
-          domainMatchPercent={match.domainMatchPercent}
-          descriptionMatchPercent={match.descriptionMatchPercent}
-        />
+        {/* Selected pill hidden for now.
+        {match.selected ? (
+          <span className="riskDetail__catalogSelected">Selected</span>
+        ) : null}
+        */}
+        <CatalogMatchScores match={match} />
       </div>
       <div className="riskDetail__catalogMatchTitleRow">
         <p className="riskDetail__innerCardTitle riskDetail__catalogMatchTitle">{formatDisplayValue(match.title)}</p>
@@ -1006,7 +1008,14 @@ export const RiskDetailView = memo(function RiskDetailView({
   }, [editMode]);
 
   const tabPanelId = `${baseId}-panel`;
-  const bestCatalogMatch = (risk.riskAnalysis.catalogMatches ?? [])[0];
+  const catalogMatches = [...(risk.riskAnalysis.catalogMatches ?? [])].sort(
+    (left, right) => {
+      if (left.affinityRank == null || right.affinityRank == null) return 0;
+      return left.affinityRank - right.affinityRank;
+    },
+  );
+  const bestCatalogMatch =
+    catalogMatches.find((match) => match.selected) ?? catalogMatches[0];
 
   return (
     <div className="riskDetail riskDetail--page">
@@ -1362,13 +1371,7 @@ export const RiskDetailView = memo(function RiskDetailView({
                       {formatRiskId(risk)}
                     </span>
                     {bestCatalogMatch ? (
-                      <CatalogMatchScores
-                        accuracyPercent={bestCatalogMatch.accuracyPercent}
-                        domainMatchPercent={bestCatalogMatch.domainMatchPercent}
-                        descriptionMatchPercent={
-                          bestCatalogMatch.descriptionMatchPercent
-                        }
-                      />
+                      <CatalogMatchScores match={bestCatalogMatch} />
                     ) : null}
                   </div>
                   <div className="riskDetail__catalogMatchTitleRow">
@@ -1391,14 +1394,14 @@ export const RiskDetailView = memo(function RiskDetailView({
                   <Link2 size={16} strokeWidth={2} aria-hidden />
                   Catalog Risk Mappings
                 </h3>
-                {(risk.riskAnalysis.catalogMatches ?? []).length === 0 ? (
+                {catalogMatches.length === 0 ? (
                   <p className="riskDetail__empty">
                     No catalog mappings met the minimum relevance threshold for this
                     risk.
                   </p>
                 ) : (
                   <ol className="riskDetail__catalogList">
-                    {(risk.riskAnalysis.catalogMatches ?? []).map((match) => (
+                    {catalogMatches.map((match) => (
                       <CatalogMatchCard key={match.riskId} match={match} />
                     ))}
                   </ol>

@@ -52,6 +52,10 @@ export type CatalogRiskMatchDto = {
   domainMatchPercent: number;
   descriptionMatchPercent: number;
   matchSummary: string;
+  selectionSource?: "catalogue_first";
+  affinityScore?: number;
+  affinityRank?: number;
+  selected?: boolean;
 };
 
 export type VerifierCheckDto = {

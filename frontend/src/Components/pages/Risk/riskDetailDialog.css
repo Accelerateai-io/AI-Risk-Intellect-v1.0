@@ -1146,6 +1146,19 @@ html:not(.app-theme-dark) .riskDetail__domainHighlight {
   margin-bottom: 0.5rem;
 }
 
+.riskDetail__catalogSelected {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--risk-detail-score-color);
+  font-size: var(--risk-detail-font-label);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .riskDetail__catalogMatchScores {
   display: inline-flex;
   flex-wrap: wrap;

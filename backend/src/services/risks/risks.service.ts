@@ -32,6 +32,7 @@ import {
   type RiskListParams,
 } from "./riskListQuery.js";
 import { isRetiredRisk, RETIRED_PUBLICATION_STATUS } from "./riskRetirement.js";
+import { isCatalogueFirstEnabled } from "./catalogueFirst.service.js";
 
 export type RiskListMetrics = {
   total: number;
@@ -368,7 +369,7 @@ export async function getRiskById(riskId: string): Promise<RiskDto> {
   let extractionJson = row.extractionJson;
   let stored = parseCatalogMatchesFromExtraction(extractionJson);
 
-  if (!stored) {
+  if (!stored && !isCatalogueFirstEnabled()) {
     const ext = (extractionJson ?? {}) as { risk?: Record<string, unknown> };
     const extractedRisk = ext.risk ?? {};
     const description = String(

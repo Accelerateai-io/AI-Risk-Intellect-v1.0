@@ -92,9 +92,8 @@ function toIso(value: Date | null): string | null {
 }
 
 /**
- * Highest-accuracy catalog match from `extraction_json.catalog_matches`.
- * Matches are stored sorted by accuracy at extraction time; we re-sort
- * defensively so ordering never depends on write-time invariants.
+ * Catalog match exported for a risk. A catalogue-first row uses the selected
+ * risk. Other rows keep the highest accuracy score.
  */
 export function deriveTopCatalogMatch(extractionJson: unknown): {
   id: string | null;
@@ -102,15 +101,20 @@ export function deriveTopCatalogMatch(extractionJson: unknown): {
 } {
   const ext = (extractionJson ?? {}) as { catalog_matches?: unknown };
   const raw = Array.isArray(ext.catalog_matches) ? ext.catalog_matches : [];
-  const matches = raw
-    .filter(
-      (m): m is Partial<CatalogRiskMatch> =>
-        !!m && typeof m === "object" && !Array.isArray(m),
-    )
-    .sort(
-      (a, b) => Number(b.accuracyPercent ?? 0) - Number(a.accuracyPercent ?? 0),
-    );
-  const top = matches[0];
+  const matches = raw.filter(
+    (m): m is Partial<CatalogRiskMatch> =>
+      !!m && typeof m === "object" && !Array.isArray(m),
+  );
+  const selected = matches.find((match) => match.selected === true);
+  const catalogueFirst = matches.some(
+    (match) => match.selectionSource === "catalogue_first",
+  );
+  const top = selected
+    ?? (catalogueFirst
+      ? undefined
+      : [...matches].sort(
+          (a, b) => Number(b.accuracyPercent ?? 0) - Number(a.accuracyPercent ?? 0),
+        )[0]);
   if (!top) return { id: null, title: null };
   return { id: nullableStr(top.riskId), title: nullableStr(top.title) };
 }
