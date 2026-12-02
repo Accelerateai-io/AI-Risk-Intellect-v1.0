@@ -23,7 +23,6 @@ import { applySafetyClaimGuard } from "./safetyClaimGuard.js";
 import {
   catalogueLockedSelection,
   flagLockedFieldDisagreement,
-  isCatalogueFirstEnabled,
 } from "./catalogueFirst.service.js";
 
 export const FACTS_V2_PIPELINE_VERSION = "2026.11.facts-v2";
@@ -278,13 +277,13 @@ function evidenceHoldReason(
 
 /**
  * VERIFIED means every check passed (Workflow v2 rule 6).
- * Catalogue-first keeps catalog_match advisory: it is still stored, and it
- * does not decide VERIFIED versus CATALOG_SUGGESTED.
+ * catalog_match decides VERIFIED versus CATALOG_SUGGESTED.
  */
 function allChecksPass(assessment: RiskAssessment | null | undefined): boolean {
   return ASSESSMENT_CHECKS.every((name) => {
     if (name === "catalog_match") {
-      if (isCatalogueFirstEnabled()) return true;
+      // Catalogue-first no longer treats catalog_match as advisory.
+      // if (isCatalogueFirstEnabled()) return true;
       return catalogStatus(assessment) === "established";
     }
     return passes(assessment, name);
@@ -426,15 +425,14 @@ export function decideWorkflow(input: {
     ]);
   }
 
-  // Catalogue-first already selected or held the catalogue row. The assessor
-  // catalog_match check stays on the record and does not change this decision.
-  if (!isCatalogueFirstEnabled()) {
-    const match = checkOf(assessment, "catalog_match");
-    const percent = catalogPercent(assessment);
-    if (!match.best_id || percent == null || percent < CATALOG_SUGGEST_BELOW) {
-      return finish("CATALOG_SUGGESTED", "publish", nonHoldingNotes(assessment));
-    }
+  // Catalogue-first no longer skips this catalog publication rule.
+  // if (!isCatalogueFirstEnabled()) {
+  const match = checkOf(assessment, "catalog_match");
+  const percent = catalogPercent(assessment);
+  if (!match.best_id || percent == null || percent < CATALOG_SUGGEST_BELOW) {
+    return finish("CATALOG_SUGGESTED", "publish", nonHoldingNotes(assessment));
   }
+  // }
 
   const evidenceType = (input.evidenceType ?? "").trim();
   if (

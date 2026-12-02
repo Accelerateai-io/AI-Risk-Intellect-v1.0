@@ -507,7 +507,7 @@ class BedrockLLM:
         messages: list[dict],
         *,
         max_tokens: int = 4096,
-        temperature: float = 0.1,
+        temperature: float = 0.0,
     ) -> tuple[dict, str]:
         """Converse with backoff on throttles and model fallback on hard errors.
 
@@ -820,7 +820,7 @@ JSON FORMATTING (strict — invalid JSON will be rejected):
                 request_body = {
                     "anthropic_version": "bedrock-2023-05-31",
                     "max_tokens": max_new_tokens,
-                    "temperature": 0.1,
+                    "temperature": 0.0,
                     "system": _SYSTEM_PROMPT,
                     "messages": [{"role": "user", "content": user_prompt}],
                 }
@@ -964,7 +964,7 @@ JSON FORMATTING (strict — invalid JSON will be rejected):
                 system_blocks,
                 working_messages,
                 max_tokens=max_new_tokens,
-                temperature=0.1,
+                temperature=0.0,
             )
             text = _converse_text(resp)
             if not is_empty_model_text(text):

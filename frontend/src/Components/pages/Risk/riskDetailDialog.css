@@ -1042,6 +1042,12 @@ html.app-theme-dark .riskDetail--page {
   color: var(--risk-detail-muted);
 }
 
+.riskDetail__extractedRisk .riskDetail__mappingDomains {
+  /* align-self: flex-end; */
+  margin-top: 1em;
+  /* margin-left: auto; */
+}
+
 .riskDetail__domainRow {
   display: grid;
   grid-template-columns: 4.75rem minmax(0, 1fr);
@@ -1116,6 +1122,11 @@ html:not(.app-theme-dark) .riskDetail__domainHighlight {
     justify-self: start;
     margin-top: 0;
     text-align: left;
+  }
+
+  .riskDetail__extractedRisk .riskDetail__mappingDomains {
+    align-self: flex-end;
+    margin-left: auto;
   }
 }
 
@@ -1240,10 +1251,84 @@ html:not(.app-theme-dark) .riskDetail__catalogMatchScore--description {
   text-align: right;
 }
 
+.riskDetail__mappingDomains {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  max-width: 100%;
+}
+
+.riskDetail__mappingDomainLine {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  max-width: 100%;
+}
+
+.riskDetail__mappingDomainLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--risk-muted, #5c6b7a);
+  white-space: nowrap;
+}
+
+.riskDetail__mappingDomains .riskDetail__domainHighlight--inline,
+.riskDetail__mappingDomains .riskDetail__mappingDomainPills,
+.riskDetail__mappingDomains .riskDetail__mappingDomainValues {
+  justify-self: start;
+  margin: 0;
+  text-align: left;
+}
+
+.riskDetail__mappingDomainValues {
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.riskDetail__mappingDomainPills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  max-width: 100%;
+}
+
+.riskDetail__catalogMatchFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  width: 100%;
+  margin-top: auto;
+}
+
 .riskDetail__catalogMatchSummary {
-  margin: 0.5rem 0 0;
+  margin: 0;
+  margin-right: auto;
+  max-width: 100%;
   font-size: var(--risk-detail-font-label);
   color: var(--risk-detail-muted);
+  text-align: left;
+}
+
+.riskDetail__catalogMatchCount {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--risk-detail-score-color);
+  font-size: var(--risk-detail-font-label);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
 }
 
 .riskDetail__evidenceList {

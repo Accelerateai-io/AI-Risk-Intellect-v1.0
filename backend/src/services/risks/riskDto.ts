@@ -56,6 +56,8 @@ export type CatalogRiskMatchDto = {
   affinityScore?: number;
   affinityRank?: number;
   selected?: boolean;
+  averageAffinityPercent?: number;
+  agentAffinities?: Array<{ agentId: string; affinityPercent: number }>;
 };
 
 export type VerifierCheckDto = {

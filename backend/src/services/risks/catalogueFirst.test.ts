@@ -173,24 +173,29 @@ describe("selectCatalogMatches", () => {
     assert.equal(judgeCalls, 1);
   });
 
-  it("flag on uses the two-call flow and does not call the old judge", async () => {
+  it("flag on is commented out and uses the existing scorer and judge", async () => {
     let existingCalls = 0;
     let judgeCalls = 0;
+    let firstCalls = 0;
     const result = await selectCatalogMatches({
       catalogueFirst: true,
       existing: async () => {
         existingCalls += 1;
         return ["heuristic"];
       },
-      judge: async () => {
+      judge: async (matches) => {
         judgeCalls += 1;
-        return ["judged"];
+        return matches.concat("judged");
       },
-      first: async () => ["catalogue-first"],
+      first: async () => {
+        firstCalls += 1;
+        return ["catalogue-first"];
+      },
     });
-    assert.deepEqual(result, ["catalogue-first"]);
-    assert.equal(existingCalls, 0);
-    assert.equal(judgeCalls, 0);
+    assert.deepEqual(result, ["heuristic", "judged"]);
+    assert.equal(existingCalls, 1);
+    assert.equal(judgeCalls, 1);
+    assert.equal(firstCalls, 0);
   });
 });
 

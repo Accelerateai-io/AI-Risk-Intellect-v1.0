@@ -56,6 +56,19 @@ export type CatalogRiskMatch = {
   /** Judge band score, 0–100. The workflow 60 line reads this for a match. */
   judgePercent?: number;
   judgeReasoning?: string;
+  /**
+   * Mean affinity across the agents that returned this risk.
+   * Agents that did not return it are left out of the average.
+   */
+  averageAffinityPercent?: number;
+  /** Affinity each agent actually returned, kept for traceability. */
+  agentAffinities?: CatalogueAgentAffinity[];
+};
+
+/** One agent's affinity for a catalogue risk. A missing agent is omitted, not stored as 0. */
+export type CatalogueAgentAffinity = {
+  agentId: string;
+  affinityPercent: number;
 };
 
 /** Persisted on `risks.extraction_json.catalog_matches` at extraction time. */
@@ -128,7 +141,24 @@ function mapRawToCatalogMatch(item: Record<string, unknown>): CatalogRiskMatch |
   if (affinityRank != null) match.affinityRank = affinityRank;
   if (item.selected === true) match.selected = true;
 
+  const average = Number(item.averageAffinityPercent ?? item.average_affinity_percent);
+  if (Number.isFinite(average)) match.averageAffinityPercent = average;
+  const affinities = parseAgentAffinities(item.agentAffinities ?? item.agent_affinities);
+  if (affinities.length > 0) match.agentAffinities = affinities;
+
   return match;
+}
+
+function parseAgentAffinities(value: unknown): CatalogueAgentAffinity[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry) => {
+    if (!entry || typeof entry !== "object") return [];
+    const row = entry as Record<string, unknown>;
+    const agentId = str(row.agentId ?? row.agent_id);
+    const affinityPercent = Number(row.affinityPercent ?? row.affinity_percent);
+    if (!agentId || !Number.isFinite(affinityPercent)) return [];
+    return [{ agentId, affinityPercent }];
+  });
 }
 
 /** Read catalog matches saved on the risk row (`extraction_json.catalog_matches`). */
@@ -220,6 +250,15 @@ function jaccard(a: Set<string>, b: Set<string>): number {
   }
   const union = a.size + b.size - intersection;
   return union === 0 ? 0 : intersection / union;
+}
+
+function overlapCoefficient(a: Set<string>, b: Set<string>): number {
+  if (a.size === 0 || b.size === 0) return 0;
+  let intersection = 0;
+  for (const token of a) {
+    if (b.has(token)) intersection += 1;
+  }
+  return intersection / Math.min(a.size, b.size);
 }
 
 /** Overlap on longer / more specific tokens (e.g. hallucination, anthropomorphization). */
@@ -341,7 +380,10 @@ function domainMatchScore(
   if (normalized && fingerprint(normalized) === fingerprint(catalog)) {
     return 1;
   }
-  const labelScore = jaccard(tokenize(extractedDomain), tokenize(catalog));
+  const labelScore = Math.max(
+    jaccard(tokenize(extractedDomain), tokenize(catalog)),
+    overlapCoefficient(tokenize(extractedDomain), tokenize(catalog)),
+  );
   const definitionScore = contextText
     ? (scoreDomainsFromDefinitions(contextText).find(
         (s) => fingerprint(s.catalogDomain) === fingerprint(catalog),
@@ -438,6 +480,8 @@ export type CatalogMatchInput = {
   description: string;
   primaryRisk?: string;
   secondaryRisk?: string;
+  /** Extracted risk_type_detected. Used to ask for three agent types. */
+  riskType?: string;
   /** 0–1 confidence from resolveCatalogDomain; defaults to 1 when absent. */
   domainConfidence?: number;
   /** justification.taxonomy_mapping.*.keyword_matches, flattened. */
@@ -448,8 +492,15 @@ export type CatalogMatchInput = {
   riskEmbedding?: number[] | null;
   /** self_assessment.evidence_strength_score (0–15); gate input, see above. */
   evidenceStrengthScore?: number | null;
+  /** Original extracted title and description, kept when an agent scores an essence. */
+  domainContext?: string;
   limit?: number;
   minAccuracyPercent?: number;
+  /**
+   * Ranking score. Catalogue agents all use `blended` (embedding, evidence,
+   * taxonomy, and domain). `description` and `evidence` remain for comparison.
+   */
+  affinitySignal?: "blended" | "description" | "evidence";
 };
 
 /** Clear in-memory catalog after `risk_mappings` is updated (e.g. review approval). */
@@ -574,6 +625,8 @@ export type ScoreCatalogRowInput = {
   secondaryRisk?: string;
   riskEmbedding?: number[] | null;
   evidenceStrengthScore?: number | null;
+  /** Full extracted text used for domain nearness. The essence stays on description. */
+  domainContext?: string;
 };
 
 /** Score one catalog row; exported for tests and the distribution report. */
@@ -595,7 +648,7 @@ export function scoreCatalogRow(input: ScoreCatalogRowInput): {
   const rawDomainScore = domainMatchScore(
     input.extractedDomain,
     row.domains ?? "",
-    input.extractedText,
+    input.domainContext?.trim() || input.extractedText,
   );
   const domainScore = rawDomainScore * (0.5 + 0.5 * input.domainConfidence);
 
@@ -691,6 +744,7 @@ export async function findCatalogRiskMatches(
         secondaryRisk: input.secondaryRisk,
         riskEmbedding: input.riskEmbedding,
         evidenceStrengthScore: input.evidenceStrengthScore,
+        domainContext: input.domainContext,
       });
 
       const catalogDescription = [
@@ -699,9 +753,18 @@ export async function findCatalogRiskMatches(
       ]
         .join(" ")
         .trim();
-      const domainPct = Math.round(score.domainScore * 100);
+      const nearDomain = Math.max(score.domainScore, score.descriptionScore * 0.8);
+      const domainPct = Math.round(nearDomain * 100);
       const descriptionPct = Math.round(score.descriptionScore * 100);
-      const accuracyPct = Math.round(score.accuracy * 100);
+      const evidencePct = Math.round(score.evidenceScore * 100);
+      const blendedPct = Math.round(score.accuracy * 100);
+      const signal = input.affinitySignal ?? "blended";
+      const affinityPct =
+        signal === "description"
+          ? descriptionPct
+          : signal === "evidence"
+            ? evidencePct
+            : blendedPct;
 
       const match: CatalogRiskMatch = {
         riskId: (row.riskId ?? "").trim() || `MAP-${row.riskTitle ?? "unknown"}`,
@@ -711,14 +774,15 @@ export async function findCatalogRiskMatches(
           (row.riskTitle ?? "").trim() ||
           "No description available.",
         domain: (row.domains ?? "").trim() || "—",
-        accuracyPercent: accuracyPct,
+        accuracyPercent: affinityPct,
+        affinityScore: affinityPct,
         domainMatchPercent: domainPct,
         descriptionMatchPercent: descriptionPct,
         matchSummary: buildMatchSummary(domainPct, descriptionPct, {
           semantic: score.embeddingScore != null,
         }),
-        heuristicPercent: accuracyPct,
-        evidenceMatchPercent: Math.round(score.evidenceScore * 100),
+        heuristicPercent: blendedPct,
+        evidenceMatchPercent: evidencePct,
         taxonomyMatchPercent: Math.round(score.taxonomyScore * 100),
       };
       if (score.embeddingScore != null) {
@@ -726,8 +790,11 @@ export async function findCatalogRiskMatches(
       }
       return match;
     })
-    .filter((m) => m.accuracyPercent >= minAccuracy)
-    .sort((a, b) => b.accuracyPercent - a.accuracyPercent);
+    .filter((m) => (m.affinityScore ?? m.accuracyPercent) >= minAccuracy)
+    .sort(
+      (a, b) =>
+        (b.affinityScore ?? b.accuracyPercent) - (a.affinityScore ?? a.accuracyPercent),
+    );
 
   return scored.slice(0, limit);
 }

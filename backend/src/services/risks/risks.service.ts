@@ -6,12 +6,12 @@ import { users } from "../../schema/users/users.js";
 import { HttpError } from "../../utils/httpError.js";
 import {
   extractMatchSignalsFromExtraction,
-  findCatalogRiskMatches,
   isDomainInTaxonomy,
   listTaxonomyDomains,
   mergeCatalogMatchesIntoExtraction,
   parseCatalogMatchesFromExtraction,
 } from "./riskCatalogMatch.service.js";
+import { mapCatalogueRisks } from "./catalogueMapping.service.js";
 import { embedText } from "../aws/bedrockEmbeddings.service.js";
 import { buildRiskEmbeddingText } from "./riskEmbedding.service.js";
 import {
@@ -32,7 +32,6 @@ import {
   type RiskListParams,
 } from "./riskListQuery.js";
 import { isRetiredRisk, RETIRED_PUBLICATION_STATUS } from "./riskRetirement.js";
-import { isCatalogueFirstEnabled } from "./catalogueFirst.service.js";
 
 export type RiskListMetrics = {
   total: number;
@@ -369,7 +368,9 @@ export async function getRiskById(riskId: string): Promise<RiskDto> {
   let extractionJson = row.extractionJson;
   let stored = parseCatalogMatchesFromExtraction(extractionJson);
 
-  if (!stored && !isCatalogueFirstEnabled()) {
+  // Catalogue-first no longer blocks the legacy matcher when no matches are stored.
+  // if (!stored && !isCatalogueFirstEnabled()) {
+  if (!stored) {
     const ext = (extractionJson ?? {}) as { risk?: Record<string, unknown> };
     const extractedRisk = ext.risk ?? {};
     const description = String(
@@ -381,17 +382,20 @@ export async function getRiskById(riskId: string): Promise<RiskDto> {
       buildRiskEmbeddingText(row.riskTitle, description || row.riskTitle),
     );
 
-    stored = await findCatalogRiskMatches({
-      domain: row.domains ?? String(extractedRisk.domains ?? ""),
-      title: row.riskTitle,
-      description: description || row.riskTitle,
-      primaryRisk: row.primaryRisk ?? undefined,
-      secondaryRisk: row.secondaryRisk ?? undefined,
-      keywordMatches: matchSignals.keywordMatches,
-      evidenceExcerpts: matchSignals.evidenceExcerpts,
-      riskEmbedding,
-      evidenceStrengthScore: matchSignals.evidenceStrengthScore,
-      limit: 5,
+    stored = await mapCatalogueRisks({
+      query: {
+        domain: row.domains ?? String(extractedRisk.domains ?? ""),
+        title: row.riskTitle,
+        description: description || row.riskTitle,
+        primaryRisk: row.primaryRisk ?? undefined,
+        secondaryRisk: row.secondaryRisk ?? undefined,
+        riskType: String(extractedRisk.risk_type_detected ?? "").trim() || undefined,
+        keywordMatches: matchSignals.keywordMatches,
+        evidenceExcerpts: matchSignals.evidenceExcerpts,
+        riskEmbedding,
+        evidenceStrengthScore: matchSignals.evidenceStrengthScore,
+        limit: 5,
+      },
     });
 
     extractionJson = mergeCatalogMatchesIntoExtraction(

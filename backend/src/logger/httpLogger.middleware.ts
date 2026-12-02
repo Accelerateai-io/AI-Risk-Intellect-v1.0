@@ -8,7 +8,11 @@ const httpLog = createLogger("http");
 function shouldSkipHttpLog(req: Request, statusCode: number): boolean {
   if (statusCode >= 400) return false;
   const path = (req.originalUrl ?? req.url ?? "").split("?")[0] ?? "";
-  return req.method === "GET" && path === "/api/v1/notifications";
+  return (
+    req.method === "GET" &&
+    (path === "/api/v1/notifications" ||
+      path === "/api/v1/risks/review-queue/pending-count")
+  );
 }
 
 export function httpLoggerMiddleware(

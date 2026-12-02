@@ -29,17 +29,26 @@ export function isCatalogueFirstEnabled(): boolean {
   return raw === "true" || raw === "1" || raw === "on";
 }
 
-export const CATALOGUE_REASON_CODES = [
-  "model_unsupported",
-  "model_call_failed",
-  "invalid_output",
-  "weak_shortlist",
-  "unsupported_pick",
-  "quote_not_found",
-  "no_catalogue_match",
-] as const;
+// export const CATALOGUE_REASON_CODES = [
+//   "model_unsupported",
+//   "model_call_failed",
+//   "invalid_output",
+//   "weak_shortlist",
+//   "unsupported_pick",
+//   "quote_not_found",
+//   "no_catalogue_match",
+// ] as const;
+//
+// export type CatalogueReasonCode = (typeof CATALOGUE_REASON_CODES)[number];
 
-export type CatalogueReasonCode = (typeof CATALOGUE_REASON_CODES)[number];
+export type CatalogueReasonCode =
+  | "model_unsupported"
+  | "model_call_failed"
+  | "invalid_output"
+  | "weak_shortlist"
+  | "unsupported_pick"
+  | "quote_not_found"
+  | "no_catalogue_match";
 
 export type CatalogueCopiedFields = {
   domains: string;
@@ -797,8 +806,8 @@ export function buildSelectionPrompt(input: {
 }
 
 /**
- * Flag off runs the existing scorer and, when asked, the existing judge.
- * Flag on runs only the catalogue-first mapper.
+ * The catalogue-first call is commented out.
+ * The existing scorer and, when asked, the existing judge run for both flag values.
  */
 export async function selectCatalogMatches<T>(input: {
   catalogueFirst: boolean;
@@ -806,11 +815,15 @@ export async function selectCatalogMatches<T>(input: {
   judge: (matches: T) => Promise<T>;
   first: () => Promise<T>;
 }): Promise<T> {
-  if (!input.catalogueFirst) {
-    const matches = await input.existing();
-    return input.judge(matches);
-  }
-  return input.first();
+  // Catalogue-first mapping is commented out. The existing scorer and judge
+  // run whether or not CATALOGUE_FIRST is on.
+  // if (input.catalogueFirst) {
+  //   return input.first();
+  // }
+  void input.catalogueFirst;
+  void input.first;
+  const matches = await input.existing();
+  return input.judge(matches);
 }
 
 /** True when the job model can be invoked with the Bedrock Converse API. */

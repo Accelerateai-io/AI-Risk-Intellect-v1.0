@@ -17,10 +17,10 @@ import { risks } from "../schema/risks/risks.js";
 import { riskMappingEmbeddings } from "../schema/riskMappings/riskMappingEmbeddings.js";
 import {
   extractMatchSignalsFromExtraction,
-  findCatalogRiskMatches,
   mergeCatalogMatchesIntoExtraction,
   parseCatalogMatchesFromExtraction,
 } from "../services/risks/riskCatalogMatch.service.js";
+import { mapCatalogueRisks } from "../services/risks/catalogueMapping.service.js";
 import { embedText, embeddingTextHash } from "../services/aws/bedrockEmbeddings.service.js";
 import {
   buildRiskEmbeddingText,
@@ -134,30 +134,35 @@ async function main() {
       }
       if (!riskEmbedding) failedEmbeddings += 1;
 
-      let matches = await findCatalogRiskMatches({
-        domain: row.domains ?? "",
-        title: row.riskTitle,
-        description: description || row.riskTitle,
-        primaryRisk: row.primaryRisk ?? undefined,
-        secondaryRisk: row.secondaryRisk ?? undefined,
-        domainConfidence: storedDomainConfidence(row.extractionJson) ?? 1,
-        keywordMatches: signals.keywordMatches,
-        evidenceExcerpts: signals.evidenceExcerpts,
-        riskEmbedding,
-        evidenceStrengthScore: signals.evidenceStrengthScore,
-        limit: 5,
-      });
-
-      if (useJudge && matches.length > 0) {
-        matches = await judgeAndApplyVerdicts(matches, {
+      const matches = await mapCatalogueRisks({
+        query: {
+          domain: row.domains ?? "",
           title: row.riskTitle,
           description: description || row.riskTitle,
-          domain: row.domains,
-          primaryRisk: row.primaryRisk,
-          secondaryRisk: row.secondaryRisk,
+          primaryRisk: row.primaryRisk ?? undefined,
+          secondaryRisk: row.secondaryRisk ?? undefined,
+          riskType: String(ext.risk?.risk_type_detected ?? "").trim() || undefined,
+          domainConfidence: storedDomainConfidence(row.extractionJson) ?? 1,
           keywordMatches: signals.keywordMatches,
-        });
-      }
+          evidenceExcerpts: signals.evidenceExcerpts,
+          riskEmbedding,
+          evidenceStrengthScore: signals.evidenceStrengthScore,
+          limit: 5,
+        },
+        judge: useJudge
+          ? (candidates) => {
+              if (candidates.length === 0) return Promise.resolve(candidates);
+              return judgeAndApplyVerdicts(candidates, {
+                title: row.riskTitle,
+                description: description || row.riskTitle,
+                domain: row.domains,
+                primaryRisk: row.primaryRisk,
+                secondaryRisk: row.secondaryRisk,
+                keywordMatches: signals.keywordMatches,
+              });
+            }
+          : undefined,
+      });
 
       if (!dryRun) {
         // Merge into the existing object: review state and every other key

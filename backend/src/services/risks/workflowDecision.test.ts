@@ -374,7 +374,7 @@ test("catalogue-first keeps catalog_match advisory", () => {
   );
   assert.equal(
     decideWorkflow({ assessment: weak, evidenceType: "demonstrated" }).reason,
-    "VERIFIED",
+    "CATALOG_SUGGESTED",
   );
   assert.equal(
     decideWorkflow({ assessment: weak, evidenceType: "demonstrated" }).publication,
@@ -382,7 +382,7 @@ test("catalogue-first keeps catalog_match advisory", () => {
   );
   assert.equal(
     decideWorkflow({ assessment: missing, evidenceType: "demonstrated" }).reason,
-    "VERIFIED",
+    "CATALOG_SUGGESTED",
   );
   assert.equal(
     decideWorkflow({ assessment: claimFail, evidenceType: "demonstrated" }).reason,

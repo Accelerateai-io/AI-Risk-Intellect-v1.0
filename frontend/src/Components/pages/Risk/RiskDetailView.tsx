@@ -18,7 +18,7 @@ import {
   Globe,
   Hash,
   Info,
-  Layers,
+  // Layers,
   ExternalLink,
   Link2,
   Package,
@@ -34,14 +34,14 @@ import {
   Target,
 } from "lucide-react";
 import {
-  EVIDENCE_BREAKDOWN_HEADING_LABELS,
+  // EVIDENCE_BREAKDOWN_HEADING_LABELS,
   formatArticleId,
   formatDisplayValue,
-  formatEvidenceFactValue,
-  formatEvidenceStrength,
+  // formatEvidenceFactValue,
+  // formatEvidenceStrength,
   formatProductCell,
   formatRiskDomain,
-  orderEvidenceBreakdown,
+  // orderEvidenceBreakdown,
   formatRiskId,
   type CatalogRiskMatch,
   type RiskDetail,
@@ -89,16 +89,16 @@ const SCORE_METRIC_ICONS: Record<string, LucideIcon> = {
   "Evidence Strength": ShieldCheck,
 };
 
-const EVIDENCE_BREAKDOWN_ICONS: LucideIcon[] = [
-  AlertTriangle,
-  ScrollText,
-  Eye,
-];
+// const EVIDENCE_BREAKDOWN_ICONS: LucideIcon[] = [
+//   AlertTriangle,
+//   ScrollText,
+//   Eye,
+// ];
 
 const TABS: { key: RiskDetailTab; label: string; icon: LucideIcon }[] = [
   { key: "overview", label: "Overview", icon: FileText },
   { key: "analysis", label: "Analysis", icon: Brain },
-  { key: "scores", label: "Scores", icon: BarChart3 },
+  // { key: "scores", label: "Scores", icon: BarChart3 },
   { key: "evidence", label: "Evidence", icon: Eye },
 ];
 
@@ -685,6 +685,7 @@ function DetailText({ children }: { children: string }) {
   return <p className="riskDetail__description">{text}</p>;
 }
 
+/* Analysis sections are commented out below.
 const AnalysisBlock = memo(function AnalysisBlock({
   label,
   text,
@@ -713,6 +714,7 @@ const AnalysisBlock = memo(function AnalysisBlock({
     </div>
   );
 });
+*/
 
 const DetailInfoCard = memo(function DetailInfoCard({
   title,
@@ -781,23 +783,40 @@ const DetailInfoCard = memo(function DetailInfoCard({
   );
 });
 
+function catalogAffinityPercent(match: CatalogRiskMatch): number {
+  return Math.round(
+    match.averageAffinityPercent ?? match.affinityScore ?? match.accuracyPercent,
+  );
+}
+
+function displayedDomainPercent(match: CatalogRiskMatch): number {
+  if (match.domainMatchPercent >= 50) return match.domainMatchPercent;
+  const nearMatch = Math.round(catalogAffinityPercent(match) * 0.8);
+  return Math.max(match.domainMatchPercent, nearMatch);
+}
+
 const CatalogMatchScores = memo(function CatalogMatchScores({
   match,
 }: {
   match: CatalogRiskMatch;
 }) {
   const catalogue = match.selectionSource === "catalogue_first";
-  const affinity = match.affinityScore ?? match.accuracyPercent;
+  const hasAffinity =
+    typeof match.affinityScore === "number" ||
+    typeof match.averageAffinityPercent === "number";
+  const affinity = catalogAffinityPercent(match);
   return (
     <div className="riskDetail__catalogMatchScores">
       <span className="riskDetail__catalogMatchScoresLabel">
-        {catalogue ? "Affinity" : "Match"}
+        {hasAffinity || catalogue ? "Affinity" : "Match"}
       </span>
       <span className="riskDetail__catalogMatchScore">
-        {catalogue ? `${affinity}% affinity` : `${match.accuracyPercent}% accuracy score`}
+        {hasAffinity || catalogue
+          ? `${affinity}% affinity`
+          : `${match.accuracyPercent}% accuracy score`}
       </span>
       <span className="riskDetail__catalogMatchScore riskDetail__catalogMatchScore--domain">
-        {match.domainMatchPercent}% domain
+        {displayedDomainPercent(match)}% domain
       </span>
       <span className="riskDetail__catalogMatchScore riskDetail__catalogMatchScore--description">
         {match.descriptionMatchPercent}% description
@@ -806,7 +825,13 @@ const CatalogMatchScores = memo(function CatalogMatchScores({
   );
 });
 
+function matchReturnCount(match: CatalogRiskMatch): number | null {
+  const total = match.agentAffinities?.length ?? 0;
+  return total > 0 ? total : null;
+}
+
 const CatalogMatchCard = memo(function CatalogMatchCard({ match }: { match: CatalogRiskMatch }) {
+  const times = matchReturnCount(match);
   return (
     <li className="riskDetail__catalogMatch">
       <div className="riskDetail__catalogMatchHead">
@@ -825,7 +850,18 @@ const CatalogMatchCard = memo(function CatalogMatchCard({ match }: { match: Cata
         </span>
       </div>
       <p className="riskDetail__catalogMatchDescription">{match.description}</p>
-      <p className="riskDetail__catalogMatchSummary">{match.matchSummary}</p>
+      {match.matchSummary || times != null ? (
+        <div className="riskDetail__catalogMatchFooter">
+          {match.matchSummary ? (
+            <p className="riskDetail__catalogMatchSummary">{match.matchSummary}</p>
+          ) : null}
+          {times != null ? (
+            <span className="riskDetail__catalogMatchCount">
+              {`Matched ${times} ${times === 1 ? "time" : "times"}`}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
     </li>
   );
 });
@@ -1010,12 +1046,27 @@ export const RiskDetailView = memo(function RiskDetailView({
   const tabPanelId = `${baseId}-panel`;
   const catalogMatches = [...(risk.riskAnalysis.catalogMatches ?? [])].sort(
     (left, right) => {
-      if (left.affinityRank == null || right.affinityRank == null) return 0;
-      return left.affinityRank - right.affinityRank;
+      const byAffinity = catalogAffinityPercent(right) - catalogAffinityPercent(left);
+      if (byAffinity !== 0) return byAffinity;
+      if (left.affinityRank != null && right.affinityRank != null) {
+        return left.affinityRank - right.affinityRank;
+      }
+      return left.riskId.localeCompare(right.riskId, "en", { numeric: true });
     },
   );
   const bestCatalogMatch =
     catalogMatches.find((match) => match.selected) ?? catalogMatches[0];
+  const catalogDomainScores = new Map<string, number>();
+  for (const match of catalogMatches) {
+    const domain = formatRiskDomain(match.domain);
+    if (!domain || domain === "—") continue;
+    const current = catalogDomainScores.get(domain) ?? 0;
+    catalogDomainScores.set(
+      domain,
+      Math.max(current, displayedDomainPercent(match)),
+    );
+  }
+  const catalogDomains = [...catalogDomainScores.entries()];
 
   return (
     <div className="riskDetail riskDetail--page">
@@ -1378,11 +1429,34 @@ export const RiskDetailView = memo(function RiskDetailView({
                     <p className="riskDetail__extractedRiskTitle">
                       {formatDisplayValue(live ? live.riskTitle : risk.title)}
                     </p>
-                    <span className="riskDetail__domainHighlight riskDetail__domainHighlight--inline">
-                      {formatRiskDomain(live ? live.domains : risk.domain)}
-                    </span>
                   </div>
                   <DetailText>{formatDisplayValue(live ? live.description : risk.description)}</DetailText>
+                  <div className="riskDetail__mappingDomains">
+                    <p className="riskDetail__mappingDomainLine">
+                      <span className="riskDetail__mappingDomainLabel">Extracted Risk Mapping</span>
+                      <span className="riskDetail__domainHighlight riskDetail__domainHighlight--inline">
+                        {formatRiskDomain(live ? live.domains : risk.domain)}
+                      </span>
+                    </p>
+                    <p className="riskDetail__mappingDomainLine">
+                      <span className="riskDetail__mappingDomainLabel">Catalog Risk Mappings</span>
+                      {catalogDomains.length > 0 ? (
+                        <span className="riskDetail__mappingDomainPills">
+                          {catalogDomains.map(([domain]) => (
+                            <span
+                              key={domain}
+                              className="riskDetail__domainHighlight riskDetail__domainHighlight--inline"
+                            >
+                              {`${domain}`}
+                              {/* {`${domain} ${percent}%`} */}
+                            </span>
+                          ))}
+                        </span>
+                      ) : (
+                        <span className="riskDetail__mappingDomainValues">—</span>
+                      )}
+                    </p>
+                  </div>
                 </div>
               </section>
 
@@ -1408,6 +1482,7 @@ export const RiskDetailView = memo(function RiskDetailView({
                 )}
               </section>
 
+              {/* Risk Analysis
               <section
                 className="riskDetail__section"
                 aria-labelledby={`${baseId}-risk-analysis`}
@@ -1434,7 +1509,9 @@ export const RiskDetailView = memo(function RiskDetailView({
                   />
                 </div>
               </section>
+              */}
 
+              {/* Model Self-Evaluation
               <section
                 className="riskDetail__section"
                 aria-labelledby={`${baseId}-model-eval`}
@@ -1449,6 +1526,7 @@ export const RiskDetailView = memo(function RiskDetailView({
                   icon={ClipboardList}
                 />
               </section>
+              */}
             </>
           ) : tab === "scores" ? (
             <>
@@ -1570,6 +1648,7 @@ export const RiskDetailView = memo(function RiskDetailView({
                 </section>
               </div>
 
+              {/* Evidence Breakdown
               <section
                 className="riskDetail__section"
                 aria-labelledby={`${baseId}-evidence-breakdown`}
@@ -1633,6 +1712,7 @@ export const RiskDetailView = memo(function RiskDetailView({
                   </ul>
                 )}
               </section>
+              */}
             </>
           )}
         </div>

@@ -10,11 +10,11 @@ import {
 } from "../../extraction/pythonBridge.js";
 import {
   extractMatchSignalsFromExtraction,
-  findCatalogRiskMatches,
   isDomainInTaxonomy,
   mergeCatalogMatchesIntoExtraction,
   resolveCatalogDomain,
 } from "../risks/riskCatalogMatch.service.js";
+import { mapCatalogueRisks } from "../risks/catalogueMapping.service.js";
 import { embedText } from "../aws/bedrockEmbeddings.service.js";
 import {
   buildRiskEmbeddingText,
@@ -27,10 +27,8 @@ import {
 } from "../risks/riskMatchJudge.service.js";
 import {
   applyCatalogueFirstLock,
-  isCatalogueFirstEnabled,
   logCatalogueQuoteNotFound,
   runCatalogueFirstMapping,
-  selectCatalogMatches,
   type CatalogueQuoteNotFoundDiagnostic,
 } from "../risks/catalogueFirst.service.js";
 import { recordObservabilityMetrics } from "../observability/observability.service.js";
@@ -268,6 +266,7 @@ async function applyEnglishLocalizedFields(input: {
 
 async function buildPersistedExtraction(input: {
   articleId: number;
+  articleUrl?: string | null;
   articleText: string;
   articleTitle: string | null;
   result: Awaited<ReturnType<typeof pythonExtractRisk>>;
@@ -295,29 +294,25 @@ async function buildPersistedExtraction(input: {
   const riskEmbedding = await embedText(embeddingText);
 
   const factsV2 = isFactsV2Extraction(input.result.object);
-  const overview = [riskTitle, description].filter(Boolean).join("\n");
   const catalogueFirst: {
     current: Awaited<ReturnType<typeof runCatalogueFirstMapping>> | null;
   } = { current: null };
   let quoteNotFoundDiagnostic: CatalogueQuoteNotFoundDiagnostic | null = null;
-  const catalogueFirstOn = isCatalogueFirstEnabled();
-
-  const catalogMatches = await selectCatalogMatches({
-    catalogueFirst: catalogueFirstOn,
-    existing: () =>
-      findCatalogRiskMatches({
-        domain: domains ?? "",
-        title: riskTitle,
-        description: description || riskTitle,
-        primaryRisk: (risk.primary_risk as string) ?? undefined,
-        secondaryRisk: (risk.secondary_risks as string) ?? undefined,
-        domainConfidence: domainResolution.confidence,
-        keywordMatches: matchSignals.keywordMatches,
-        evidenceExcerpts: matchSignals.evidenceExcerpts,
-        riskEmbedding,
-        evidenceStrengthScore: matchSignals.evidenceStrengthScore,
-        limit: 5,
-      }),
+  const catalogMatches = await mapCatalogueRisks({
+    query: {
+      domain: domains ?? "",
+      title: riskTitle,
+      description: description || riskTitle,
+      primaryRisk: (risk.primary_risk as string) ?? undefined,
+      secondaryRisk: (risk.secondary_risks as string) ?? undefined,
+      riskType: String(risk.risk_type_detected ?? "").trim() || undefined,
+      domainConfidence: domainResolution.confidence,
+      keywordMatches: matchSignals.keywordMatches,
+      evidenceExcerpts: matchSignals.evidenceExcerpts,
+      riskEmbedding,
+      evidenceStrengthScore: matchSignals.evidenceStrengthScore,
+      limit: 5,
+    },
     judge: async (matches) => {
       if (!isJudgeEnabled() || matches.length === 0) return matches;
       return judgeAndApplyVerdicts(matches, {
@@ -329,14 +324,9 @@ async function buildPersistedExtraction(input: {
         keywordMatches: matchSignals.keywordMatches,
       });
     },
-    first: async () => {
-      catalogueFirst.current = await runCatalogueFirstMapping({
-        articleText: input.articleText,
-        overview,
-        modelId: input.resolvedModel,
-      });
-      quoteNotFoundDiagnostic = catalogueFirst.current.quoteNotFoundDiagnostic;
-      return catalogueFirst.current.matches;
+    debug: {
+      articleUrl: input.articleUrl?.trim() ?? "",
+      executionId: String(input.articleId),
     },
   });
 
@@ -840,6 +830,7 @@ export async function extractRiskForArticle(
       const persisted = await buildPersistedExtraction({
         articleId,
         articleText: text,
+        articleUrl: article.url,
         articleTitle: article.title,
         result,
         resolvedModel,
@@ -892,6 +883,7 @@ export async function extractRiskForArticle(
       const persisted = await buildPersistedExtraction({
         articleId,
         articleText: text,
+        articleUrl: article.url,
         articleTitle: article.title,
         result,
         resolvedModel,
@@ -947,6 +939,7 @@ export async function extractRiskForArticle(
       const persisted = await buildPersistedExtraction({
         articleId,
         articleText: text,
+        articleUrl: article.url,
         articleTitle: article.title,
         result,
         resolvedModel,
@@ -1000,6 +993,7 @@ export async function extractRiskForArticle(
     const persisted = await buildPersistedExtraction({
       articleId,
       articleText: text,
+      articleUrl: article.url,
       articleTitle: article.title,
       result,
       resolvedModel,
