@@ -1,13 +1,8 @@
-import {
-  BedrockRuntimeClient,
-  InvokeModelCommand,
-} from "@aws-sdk/client-bedrock-runtime";
 import { z } from "zod";
 import {
   primaryAlignmentScore,
   secondaryAlignmentScore,
 } from "../../config/riskTaxonomyMap.js";
-import { JUDGE_MODEL_ID } from "./riskMatchJudge.service.js";
 import {
   loadCatalogRows,
   normalizeToCatalogDomain,
@@ -180,50 +175,20 @@ function scoreRow(input: CatalogueStrongMatchInput, row: CatalogCacheRow): Score
   return { ...compared, riskId, reasoning: "" };
 }
 
-const SYSTEM_PROMPT = `You compare one extracted AI risk with catalogue rows from risk_mappings.
-
-Compare primary risk first. Only an exact primary is a strong match. Then compare secondary risk. Then use domain, intent, description, and risk title to decide which of those rows are stronger. Return the strongest 5 risk ids. If fewer than 5 rows are real matches, return fewer. Do not invent a risk id.
-
-Return ONLY JSON:
-{"matches":[{"risk_id":"...","strong_match":true,"strength":0,"reasoning":"<=30 words"}]}
-Use each risk_id verbatim. Order from strongest to weakest. strength is 0-100.`;
-
-function buildUserPrompt(input: CatalogueStrongMatchInput, rows: ScoredRow[]): string {
-  const lines = [
-    "EXTRACTED RISK",
-    `Title: ${input.title}`,
-    `Description: ${input.description}`,
-    `Domain: ${input.domain}`,
-    `Intent: ${input.intent || "unknown"}`,
-    `Primary (compare first, 90%): ${input.primaryRisk || "unknown"}`,
-    `Secondary (compare second, 10%): ${input.secondaryRisk || "unknown"}`,
-    "",
-    "CATALOGUE ROWS",
-  ];
-  rows.forEach((row, index) => {
-    lines.push(
-      `${index + 1}) risk_id=${row.riskId}`,
-      `   Risk title: ${row.title}`,
-      `   Domain: ${row.domain} (${row.domainPercent}%)`,
-      `   Intent: ${row.intent || "unknown"} (${row.intentPercent}%)`,
-      `   Primary: ${row.primaryRisk} (${row.primaryPercent}%)`,
-      `   Secondary: ${row.secondaryRisk} (${row.secondaryPercent}%)`,
-      `   Description: ${row.description.slice(0, 400)} (${row.descriptionPercent}%)`,
-    );
-  });
-  return lines.join("\n");
-}
-
-let client: BedrockRuntimeClient | null = null;
-
-function getClient(): BedrockRuntimeClient {
-  if (!client) {
-    client = new BedrockRuntimeClient({
-      region: process.env.AWS_REGION || process.env.AWS_DEFAULT_REGION || "us-east-1",
-    });
-  }
-  return client;
-}
+// Catalogue mapping LLM commented out. The strongest catalogue row is chosen
+// from risk_mappings scores, not from a model.
+// const SYSTEM_PROMPT = `You compare one extracted AI risk with catalogue rows from risk_mappings.
+//
+// Compare primary risk first. Only an exact primary is a strong match. Then compare secondary risk. Then use domain, intent, description, and risk title to decide which of those rows are stronger. Return the strongest 5 risk ids. If fewer than 5 rows are real matches, return fewer. Do not invent a risk id.
+//
+// Return ONLY JSON:
+// {"matches":[{"risk_id":"...","strong_match":true,"strength":0,"reasoning":"<=30 words"}]}
+// Use each risk_id verbatim. Order from strongest to weakest. strength is 0-100.`;
+//
+// function buildUserPrompt(input: CatalogueStrongMatchInput, rows: ScoredRow[]): string { ... }
+//
+// let client: BedrockRuntimeClient | null = null;
+// function getClient(): BedrockRuntimeClient { ... }
 
 function parseLlmMatches(
   raw: string,
@@ -255,29 +220,30 @@ function parseLlmMatches(
   return kept;
 }
 
-async function askModel(input: CatalogueStrongMatchInput, rows: ScoredRow[]): Promise<string> {
-  const response = await getClient().send(
-    new InvokeModelCommand({
-      modelId: JUDGE_MODEL_ID,
-      contentType: "application/json",
-      accept: "application/json",
-      body: JSON.stringify({
-        anthropic_version: "bedrock-2023-05-31",
-        max_tokens: 1200,
-        temperature: 0,
-        system: SYSTEM_PROMPT,
-        messages: [{ role: "user", content: buildUserPrompt(input, rows) }],
-      }),
-    }),
-  );
-  const decoded = JSON.parse(new TextDecoder().decode(response.body)) as {
-    content?: Array<{ text?: string }>;
-  };
-  return (decoded.content ?? [])
-    .map((block) => block.text ?? "")
-    .join("")
-    .trim();
-}
+// Catalogue mapping LLM commented out.
+// async function askModel(input: CatalogueStrongMatchInput, rows: ScoredRow[]): Promise<string> {
+//   const response = await getClient().send(
+//     new InvokeModelCommand({
+//       modelId: JUDGE_MODEL_ID,
+//       contentType: "application/json",
+//       accept: "application/json",
+//       body: JSON.stringify({
+//         anthropic_version: "bedrock-2023-05-31",
+//         max_tokens: 1200,
+//         temperature: 0,
+//         system: SYSTEM_PROMPT,
+//         messages: [{ role: "user", content: buildUserPrompt(input, rows) }],
+//       }),
+//     }),
+//   );
+//   const decoded = JSON.parse(new TextDecoder().decode(response.body)) as {
+//     content?: Array<{ text?: string }>;
+//   };
+//   return (decoded.content ?? [])
+//     .map((block) => block.text ?? "")
+//     .join("")
+//     .trim();
+// }
 
 /**
  * Compare the extracted risk with risk_mappings. Primary must be the strongest
@@ -305,15 +271,18 @@ export async function matchStrongCatalogueRisks(
   const shortlist = pool.slice(0, SHORTLIST_LIMIT);
   const top = shortlist.slice(0, TOP_MATCHES);
 
-  const complete = options?.complete ?? askModel;
+  // Catalogue mapping LLM commented out (`askModel`). Tests may still inject `complete`.
+  const complete = options?.complete;
   let selected: Map<string, { strength: number; reasoning: string }> | null = null;
-  try {
-    selected = parseLlmMatches(
-      await complete(input, shortlist),
-      new Set(shortlist.map((row) => row.riskId)),
-    );
-  } catch {
-    selected = null;
+  if (complete) {
+    try {
+      selected = parseLlmMatches(
+        await complete(input, shortlist),
+        new Set(shortlist.map((row) => row.riskId)),
+      );
+    } catch {
+      selected = null;
+    }
   }
 
   const ordered =
@@ -337,4 +306,159 @@ export async function matchStrongCatalogueRisks(
       if (left != null && right != null && left !== right) return right - left;
       return rankStrongest(a, b);
     });
+}
+
+export type ExtractedTextCatalogueMatch = {
+  /** The extracted text the primary risk, domain, and risk were scored against. */
+  text: string;
+  primaryRisk: string;
+  domain: string;
+  riskId: string;
+};
+
+function sameLabel(left: string, right: string): boolean {
+  return left.trim().toLowerCase() === right.trim().toLowerCase();
+}
+
+function sameMappedDomain(left: string, right: string): boolean {
+  const a = normalizeToCatalogDomain(left) ?? left.trim();
+  const b = normalizeToCatalogDomain(right) ?? right.trim();
+  return a.length > 0 && a.toLowerCase() === b.toLowerCase();
+}
+
+const TEXT_MATCH_STOP = new Set([
+  "about",
+  "after",
+  "also",
+  "because",
+  "been",
+  "being",
+  "from",
+  "have",
+  "into",
+  "more",
+  "other",
+  "that",
+  "their",
+  "there",
+  "these",
+  "this",
+  "through",
+  "when",
+  "which",
+  "with",
+  "would",
+]);
+
+/** Catalogue wording, without short or generic words. */
+function catalogueTokens(value: string): Set<string> {
+  return new Set(
+    value
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((word) => word.length >= 4 && !TEXT_MATCH_STOP.has(word)),
+  );
+}
+
+/**
+ * Overlap of the catalogue row's own words with the extracted text.
+ * shared² / catalogue size favors rows that both overlap a lot and are
+ * mostly present in the article, so a short generic row does not win on
+ * coverage alone.
+ */
+function textMatchScore(article: Set<string>, row: CatalogCacheRow): number {
+  const catalog = catalogueTokens(
+    [row.riskTitle, row.description, row.executiveSummary, row.technicalDescription]
+      .filter(Boolean)
+      .join(" "),
+  );
+  if (article.size === 0 || catalog.size === 0) return 0;
+  let shared = 0;
+  for (const word of catalog) {
+    if (article.has(word)) shared += 1;
+  }
+  if (shared === 0) return 0;
+  return (shared * shared) / catalog.size;
+}
+
+type TextScoredRisk = {
+  riskId: string;
+  primaryRisk: string;
+  domain: string;
+  score: number;
+};
+
+const LABEL_SAMPLE = 5;
+
+/**
+ * Strongest label from the extracted text. Only the closest catalogue rows
+ * for each label count, so a large label does not win by size alone.
+ */
+function strongestLabel(
+  ranked: TextScoredRisk[],
+  labelOf: (row: TextScoredRisk) => string,
+): string {
+  const totals = new Map<string, { total: number; count: number }>();
+  for (const row of ranked) {
+    const label = labelOf(row);
+    const current = totals.get(label) ?? { total: 0, count: 0 };
+    if (current.count >= LABEL_SAMPLE) continue;
+    current.total += row.score;
+    current.count += 1;
+    totals.set(label, current);
+  }
+  let best = "";
+  let bestScore = -1;
+  const rankedLabels = [...totals.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  for (const [label, score] of rankedLabels) {
+    if (score.total > bestScore) {
+      best = label;
+      bestScore = score.total;
+    }
+  }
+  return best;
+}
+
+/**
+ * Score the full extracted text against risk_mappings.
+ * Primary risk and domain are chosen separately from that text, then the
+ * strongest risk id is the best row that still has both of those values.
+ */
+export async function matchExtractedTextToCatalogue(
+  text: string,
+  options?: { rows?: CatalogCacheRow[] },
+): Promise<ExtractedTextCatalogueMatch | null> {
+  const article = catalogueTokens(text);
+  if (article.size === 0) return null;
+  const catalog = options?.rows ?? (await loadCatalogRows());
+
+  const ranked = catalog
+    .map((row) => {
+      const riskId = (row.riskId ?? "").trim();
+      const primaryRisk = (row.primaryRisk ?? "").trim();
+      const domain = (row.domains ?? "").trim();
+      if (!riskId || !primaryRisk || !domain) return null;
+      const score = textMatchScore(article, row);
+      if (score <= 0) return null;
+      return { riskId, primaryRisk, domain, score };
+    })
+    .filter((row): row is TextScoredRisk => row != null)
+    .sort((a, b) => b.score - a.score || a.riskId.localeCompare(b.riskId));
+
+  if (ranked.length === 0) return null;
+
+  const primaryRisk = strongestLabel(ranked, (row) => row.primaryRisk);
+  const domain = strongestLabel(ranked, (row) => normalizeToCatalogDomain(row.domain) ?? row.domain);
+  const strongest = ranked.find(
+    (row) =>
+      sameLabel(row.primaryRisk, primaryRisk) &&
+      sameMappedDomain(row.domain, domain),
+  );
+
+  return {
+    text,
+    primaryRisk,
+    domain,
+    riskId: strongest?.riskId ?? "",
+  };
 }

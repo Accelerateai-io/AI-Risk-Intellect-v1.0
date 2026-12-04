@@ -16,8 +16,10 @@ import {
   pythonIngestHtml,
   pythonIngestPdf,
 } from "../../ingestion/pythonBridge.js";
-import { pythonExtractRisk } from "../../extraction/pythonBridge.js";
-import { matchStrongCatalogueRisks } from "../risks/catalogueStrongMatch.service.js";
+// import { pythonExtractRisk } from "../../extraction/pythonBridge.js";
+// import { matchStrongCatalogueRisks } from "../risks/catalogueStrongMatch.service.js";
+import { matchExtractedUrlRisk } from "../risks/extractedLabelMatch.js";
+import { rememberUrlIngestCatalogue } from "./urlIngestCatalogue.js";
 import {
   fetchPageContentDetailed,
   formatPageFetchSkipReason,
@@ -62,8 +64,11 @@ export type ProcessUrlResult = ProcessUrlSuccess | ProcessUrlSkipped;
  * - `error` — thrown to caller for exception handling
  */
 /**
- * DEBUG: print the extracted article, send that text to the risk model,
- * print the risk record, and halt before save.
+ * DEBUG: after text extraction, one model call reads that full text and
+ * returns the strongest primary risk and primary domain together.
+ * Those labels are matched to the same extracted text to choose the risk,
+ * then the full text is checked and printed as correct or not correct.
+ * Those risk ids are the catalogue match. A second catalogue search stays off.
  */
 async function extractRiskAndStop(value: {
   url: string;
@@ -71,93 +76,99 @@ async function extractRiskAndStop(value: {
   text: string;
   details?: unknown;
   quality: unknown;
-}): Promise<ProcessUrlSkipped> {
-  console.log(
-    "[url-ingest] extracted value:",
-    JSON.stringify(
-      {
-        url: value.url,
-        title: value.title,
-        text: value.text,
-        details: value.details ?? null,
-      },
-      null,
-      2,
-    ),
-  );
-  console.log(
-    "[url-ingest] extraction quality:",
-    JSON.stringify({ url: value.url, quality: value.quality }, null, 2),
-  );
-  console.log("[url-ingest] sending extracted text to risk model:", value.url);
-  try {
-    const result = await pythonExtractRisk({
-      text: value.text,
-      title: value.title,
-      url: value.url,
-    });
-    console.log(
-      "[url-ingest] risk extraction:",
-      JSON.stringify(
-        {
-          url: value.url,
-          title: value.title,
-          model: result.model,
-          sourceFlag: result.sourceFlag,
-          metrics: result.metrics,
-          risk: result.object,
-        },
-        null,
-        2,
-      ),
-    );
+}): Promise<{
+  riskIds: string[];
+  primaryRisk: string;
+  domain: string;
+  riskTitle: string;
+} | null> {
+  // Secondary-risk mapping LLM commented out.
+  // const result = await pythonExtractRisk({
+  //   text: value.text,
+  //   title: value.title,
+  //   url: value.url,
+  // });
 
-    const risk = result.object.risk ?? {};
-    const matches = await matchStrongCatalogueRisks({
-      domain: String(risk.domains ?? ""),
-      title: String(risk.risk_title ?? value.title),
-      description: String(risk.description ?? ""),
-      primaryRisk: String(risk.primary_risk ?? ""),
-      secondaryRisk: String(risk.secondary_risks ?? ""),
-      intent: String(risk.intent ?? ""),
-    });
-    const riskIds = matches.map((match) => match.riskId);
-    console.log("[url-ingest] top 5 strongest catalogue risk ids:", riskIds.join(", ") || "(none)");
-    console.log(
-      "[url-ingest] catalogue comparison:",
-      JSON.stringify(
-        {
-          url: value.url,
-          compared: ["primary", "secondary", "domain", "intent", "description", "risk title"],
-          riskIds,
-          matches: matches.map((match) => ({
-            riskId: match.riskId,
-            riskTitle: match.title,
-            domain: match.domain,
-            intent: match.intent,
-            description: match.description,
-            primaryRisk: match.primaryRisk,
-            secondaryRisk: match.secondaryRisk,
-            primaryPercent: match.primaryPercent,
-            secondaryPercent: match.secondaryPercent,
-            domainPercent: match.domainPercent,
-            intentPercent: match.intentPercent,
-            descriptionPercent: match.descriptionPercent,
-            titlePercent: match.titlePercent,
-          })),
-        },
-        null,
-        2,
-      ),
-    );
+  // Catalogue mapping LLM commented out.
+  // const matches = await matchStrongCatalogueRisks({
+  //   domain: String(risk.domains ?? ""),
+  //   title: String(risk.risk_title ?? value.title),
+  //   description: String(risk.description ?? ""),
+  //   primaryRisk: String(risk.primary_risk ?? ""),
+  //   secondaryRisk: String(risk.secondary_risks ?? ""),
+  //   intent: String(risk.intent ?? ""),
+  // });
+
+  let found: {
+    riskIds: string[];
+    primaryRisk: string;
+    domain: string;
+    riskTitle: string;
+  } | null = null;
+  try {
+    const matched = await matchExtractedUrlRisk(value.text);
+    console.log("[url-ingest] extracted text:", matched.text);
+    console.log("[url-ingest] initial primary risk:", matched.initialPrimaryRisk);
+    console.log("[url-ingest] primary risk after selection:", matched.primaryRisk);
+    console.log("[url-ingest] primary domain:", matched.domain);
+    console.log("[url-ingest] primary risk assessment:", matched.primaryRiskAssessment || "(none)");
+    console.log("[url-ingest] primary domain assessment:", matched.domainAssessment || "(none)");
+    console.log("[url-ingest] risk id:", matched.riskId || "(none)");
+    console.log("[url-ingest] risk ids:", matched.riskIds.join(", ") || "(none)");
+    console.log("[url-ingest] risk id assessment:", matched.riskIdAssessment || "(none)");
+    console.log("[url-ingest] risk:", matched.riskTitle || "(none)");
+    console.log("[url-ingest] extracted text correct:", matched.textCorrect);
+    const riskIds = matched.riskId
+      ? [matched.riskId, ...matched.riskIds.filter((id) => id !== matched.riskId)]
+      : matched.riskIds;
+    if (riskIds.length > 0) {
+      found = {
+        riskIds,
+        primaryRisk: matched.primaryRisk,
+        domain: matched.domain,
+        riskTitle: matched.riskTitle,
+      };
+    }
   } catch (err) {
+    console.log("[url-ingest] extracted text:", value.text);
+    console.log("[url-ingest] initial primary risk:");
+    console.log("[url-ingest] primary risk after selection:");
+    console.log("[url-ingest] primary domain:");
+    console.log("[url-ingest] primary risk assessment: (none)");
+    console.log("[url-ingest] primary domain assessment: (none)");
+    console.log("[url-ingest] risk id: (none)");
+    console.log("[url-ingest] risk ids: (none)");
+    console.log("[url-ingest] risk id assessment: (none)");
+    console.log("[url-ingest] risk: (none)");
+    console.log("[url-ingest] extracted text correct: not correct");
     console.log(
-      "[url-ingest] risk extraction failed:",
+      "[url-ingest] label match failed:",
       err instanceof Error ? err.message : String(err),
     );
   }
-  console.log("[url-ingest] stopped after catalogue match:", value.url);
-  return { outcome: "skipped", reason: "stopped after catalogue match" };
+
+  // A second catalogue search would choose different risk ids. The ids above are kept.
+  // try {
+  //   const result = await pythonExtractRisk({
+  //     text: value.text,
+  //     title: value.title,
+  //     url: value.url,
+  //   });
+  //   const risk = result.object.risk ?? {};
+  //   await matchStrongCatalogueRisks({
+  //     domain: String(risk.domains ?? ""),
+  //     title: String(risk.risk_title ?? value.title),
+  //     description: String(risk.description ?? ""),
+  //     primaryRisk: String(risk.primary_risk ?? ""),
+  //     secondaryRisk: String(risk.secondary_risks ?? ""),
+  //     intent: String(risk.intent ?? ""),
+  //   });
+  // } catch {
+  //   // Catalogue failure does not change the url-ingest logs. Ingest continues.
+  // }
+
+  // return { outcome: "skipped", reason: "stopped after catalogue match" };
+  return found;
 }
 
 function dedupeSkipReason(
@@ -310,13 +321,21 @@ export async function processUrlToDb(
         });
       }
 
-      return extractRiskAndStop({
+      // return extractRiskAndStop({
+      //   url,
+      //   title: result.title || title,
+      //   text: result.text,
+      //   details: result.details,
+      //   quality: pdfQuality,
+      // });
+      const urlCatalogue = await extractRiskAndStop({
         url,
         title: result.title || title,
         text: result.text,
         details: result.details,
         quality: pdfQuality,
       });
+      if (urlCatalogue) rememberUrlIngestCatalogue(articleId, urlCatalogue);
 
       const excludedAfterExtract = getExcludedNonAiTopicSkipReason({
         url,
@@ -410,13 +429,21 @@ export async function processUrlToDb(
       });
     }
 
-    return extractRiskAndStop({
+    // return extractRiskAndStop({
+    //   url,
+    //   title: pageTitle,
+    //   text,
+    //   details: htmlDetails,
+    //   quality: htmlQuality,
+    // });
+    const urlCatalogue = await extractRiskAndStop({
       url,
       title: pageTitle,
       text,
       details: htmlDetails,
       quality: htmlQuality,
     });
+    if (urlCatalogue) rememberUrlIngestCatalogue(articleId, urlCatalogue);
 
     const excludedAfterExtract = getExcludedNonAiTopicSkipReason({
       url,

@@ -11,9 +11,12 @@ import {
 import {
   extractMatchSignalsFromExtraction,
   isDomainInTaxonomy,
+  loadCatalogRows,
   mergeCatalogMatchesIntoExtraction,
   resolveCatalogDomain,
+  type CatalogRiskMatch,
 } from "../risks/riskCatalogMatch.service.js";
+import { readUrlIngestCatalogue } from "./urlIngestCatalogue.js";
 import { mapCatalogueRisks } from "../risks/catalogueMapping.service.js";
 import { embedText } from "../aws/bedrockEmbeddings.service.js";
 import {
@@ -264,6 +267,37 @@ async function applyEnglishLocalizedFields(input: {
   return { riskTitle, articleTitle };
 }
 
+async function catalogMatchesForKnownRiskIds(
+  riskIds: string[],
+): Promise<CatalogRiskMatch[]> {
+  const rows = await loadCatalogRows();
+  const byId = new Map(
+    rows.flatMap((row) => {
+      const riskId = (row.riskId ?? "").trim();
+      return riskId ? [[riskId, row] as const] : [];
+    }),
+  );
+  return riskIds.map((riskId, index) => {
+    const row = byId.get(riskId);
+    const affinity = Math.max(1, 100 - index);
+    const description = (row?.description ?? row?.executiveSummary ?? "").trim();
+    return {
+      riskId,
+      title: (row?.riskTitle ?? "").trim() || "Untitled catalog risk",
+      description: description || "No description available.",
+      domain: (row?.domains ?? "").trim() || "—",
+      accuracyPercent: affinity,
+      domainMatchPercent: 100,
+      descriptionMatchPercent: affinity,
+      matchSummary: "Matched from the extracted text risk ids.",
+      affinityScore: affinity,
+      affinityRank: index + 1,
+      selected: index === 0,
+      judgeVerdict: "match",
+    };
+  });
+}
+
 async function buildPersistedExtraction(input: {
   articleId: number;
   articleUrl?: string | null;
@@ -284,7 +318,7 @@ async function buildPersistedExtraction(input: {
     articleText: input.articleText,
   });
   let domains = domainResolution.domain ?? (rawDomain || null);
-  const inTaxonomy = isDomainInTaxonomy(domains ?? "");
+  let inTaxonomy = isDomainInTaxonomy(domains ?? "");
 
   const matchSignals = extractMatchSignalsFromExtraction(input.result.object);
   const embeddingText = buildRiskEmbeddingText(
@@ -298,37 +332,59 @@ async function buildPersistedExtraction(input: {
     current: Awaited<ReturnType<typeof runCatalogueFirstMapping>> | null;
   } = { current: null };
   let quoteNotFoundDiagnostic: CatalogueQuoteNotFoundDiagnostic | null = null;
-  const catalogMatches = await mapCatalogueRisks({
-    query: {
-      domain: domains ?? "",
-      title: riskTitle,
-      description: description || riskTitle,
-      primaryRisk: (risk.primary_risk as string) ?? undefined,
-      secondaryRisk: (risk.secondary_risks as string) ?? undefined,
-      riskType: String(risk.risk_type_detected ?? "").trim() || undefined,
-      domainConfidence: domainResolution.confidence,
-      keywordMatches: matchSignals.keywordMatches,
-      evidenceExcerpts: matchSignals.evidenceExcerpts,
-      riskEmbedding,
-      evidenceStrengthScore: matchSignals.evidenceStrengthScore,
-      limit: 5,
-    },
-    judge: async (matches) => {
-      if (!isJudgeEnabled() || matches.length === 0) return matches;
-      return judgeAndApplyVerdicts(matches, {
-        title: riskTitle,
-        description: description || riskTitle,
-        domain: domains,
-        primaryRisk: (risk.primary_risk as string) ?? null,
-        secondaryRisk: (risk.secondary_risks as string) ?? null,
-        keywordMatches: matchSignals.keywordMatches,
+  const knownCatalogue = readUrlIngestCatalogue(input.articleId);
+  // The URL ingest step already chose these risk ids. Do not search for different ones.
+  const catalogMatches = knownCatalogue
+    ? await catalogMatchesForKnownRiskIds(knownCatalogue.riskIds)
+    : await mapCatalogueRisks({
+        query: {
+          domain: domains ?? "",
+          title: riskTitle,
+          description: description || riskTitle,
+          primaryRisk: (risk.primary_risk as string) ?? undefined,
+          secondaryRisk: (risk.secondary_risks as string) ?? undefined,
+          riskType: String(risk.risk_type_detected ?? "").trim() || undefined,
+          domainConfidence: domainResolution.confidence,
+          keywordMatches: matchSignals.keywordMatches,
+          evidenceExcerpts: matchSignals.evidenceExcerpts,
+          riskEmbedding,
+          evidenceStrengthScore: matchSignals.evidenceStrengthScore,
+          limit: 5,
+        },
+        judge: async (matches) => {
+          if (!isJudgeEnabled() || matches.length === 0) return matches;
+          return judgeAndApplyVerdicts(matches, {
+            title: riskTitle,
+            description: description || riskTitle,
+            domain: domains,
+            primaryRisk: (risk.primary_risk as string) ?? null,
+            secondaryRisk: (risk.secondary_risks as string) ?? null,
+            keywordMatches: matchSignals.keywordMatches,
+          });
+        },
+        debug: {
+          articleUrl: input.articleUrl?.trim() ?? "",
+          executionId: String(input.articleId),
+        },
       });
-    },
-    debug: {
-      articleUrl: input.articleUrl?.trim() ?? "",
-      executionId: String(input.articleId),
-    },
-  });
+  if (knownCatalogue) {
+    console.log(
+      "[catalogue] risk ids:",
+      catalogMatches.map((match) => match.riskId).join(", ") || "(none)",
+    );
+    if (knownCatalogue.riskTitle.trim()) riskTitle = knownCatalogue.riskTitle.trim();
+    if (knownCatalogue.domain.trim()) domains = knownCatalogue.domain.trim();
+    if (knownCatalogue.primaryRisk.trim()) {
+      (risk as Record<string, unknown>).primary_risk = knownCatalogue.primaryRisk.trim();
+    }
+    if (knownCatalogue.domain.trim()) {
+      (risk as Record<string, unknown>).domains = knownCatalogue.domain.trim();
+    }
+    if (knownCatalogue.riskTitle.trim()) {
+      (risk as Record<string, unknown>).risk_title = knownCatalogue.riskTitle.trim();
+    }
+    inTaxonomy = isDomainInTaxonomy(domains ?? "");
+  }
 
   const extractionJson = mergeCatalogMatchesIntoExtraction(
     {

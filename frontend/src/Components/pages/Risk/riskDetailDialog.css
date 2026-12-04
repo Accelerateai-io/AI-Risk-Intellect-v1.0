@@ -803,6 +803,26 @@ html.app-theme-dark .riskDetail--page {
   white-space: pre-wrap;
 }
 
+.riskDetail__proseIntro {
+  margin: 0;
+}
+
+.riskDetail__points {
+  margin: 0.65rem 0 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+  text-align: left;
+  white-space: normal;
+}
+
+.riskDetail__prose > .riskDetail__points:first-child {
+  margin-top: 0;
+}
+
+.riskDetail__points li + li {
+  margin-top: 0.4rem;
+}
+
 .riskDetail__dualColRow {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

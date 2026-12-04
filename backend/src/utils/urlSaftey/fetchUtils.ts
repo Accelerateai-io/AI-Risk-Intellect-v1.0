@@ -396,6 +396,13 @@ const TRANSIENT_HTTP = new Set([408, 429, 500, 502, 503, 504]);
 const CDN_RESTRICTION_RE =
   /akamai|access denied|attention required|cf-ray|cloudflare|captcha|bot detection|request blocked|reference #[0-9a-f.]+/i;
 
+/** Captcha and cookie challenges are skipped on the first response. */
+function isCaptchaOrCookieChallenge(value: string): boolean {
+  return /captcha|blocked automated access|suspected CDN or security restriction|enable javascript and cookies|please enable cookies/i.test(
+    value,
+  );
+}
+
 function fetchEnvironment(): Record<string, string> {
   return {
     host: os.hostname(),
@@ -446,8 +453,9 @@ export async function fetchPageContentDetailed(
       const outcome = await fetchPageContentOnce(url, timeoutMs, externalSignal);
       if (outcome.ok) return outcome;
       const retryable =
-        /^(HTTP (404|410|451)|suspected CDN)/.test(outcome.reason) ||
-        /\bHTTP (408|429|500|502|503|504)\b/.test(outcome.reason);
+        !isCaptchaOrCookieChallenge(outcome.reason) &&
+        (/^HTTP (404|410|451)/.test(outcome.reason) ||
+          /\bHTTP (408|429|500|502|503|504)\b/.test(outcome.reason));
       if (transportAttempt === FETCH_TRANSPORT_ATTEMPTS - 1 || !retryable) {
         return outcome;
       }
@@ -531,6 +539,18 @@ async function fetchPageContentOnce(
       if ([404, 410, 451].includes(getRes.status)) {
         const body = await getRes.text();
         lastBlockReason = notFoundReason(getRes.status, body, isPdf);
+        const challenge = detectBotBlockPage(body, {
+          httpStatus: getRes.status,
+          extractedText: stripHtml(body),
+        });
+        if (challenge || isCaptchaOrCookieChallenge(lastBlockReason)) {
+          return {
+            ok: false,
+            reason: challenge
+              ? withHttpStatus(challenge, getRes.status)
+              : lastBlockReason,
+          };
+        }
         if (attempt < headerCandidates.length - 1) continue;
         return { ok: false, reason: lastBlockReason };
       }
@@ -552,12 +572,12 @@ async function fetchPageContentOnce(
         extractedText,
       });
       const tooSmall = extractedText.trim().length < MIN_FETCH_BODY_CHARS;
-      if (botBlock || tooSmall) {
-        const reason = botBlock
-          ? botBlock
-          : html.trim()
-            ? FETCH_FAILED_SKIP_MESSAGE
-            : "empty response body";
+      if (botBlock) {
+        // Captcha and cookie pages are skipped here. Do not fetch them again.
+        return { ok: false, reason: withHttpStatus(botBlock, getRes.status) };
+      }
+      if (tooSmall) {
+        const reason = html.trim() ? FETCH_FAILED_SKIP_MESSAGE : "empty response body";
         lastBlockReason = withHttpStatus(reason, getRes.status);
         continue; // one retry with a browser user agent
       }

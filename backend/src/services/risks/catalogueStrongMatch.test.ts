@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  matchExtractedTextToCatalogue,
   matchStrongCatalogueRisks,
   scoreCatalogueTaxonomy,
   STRONG_MATCH_MIN_PERCENT,
@@ -182,5 +183,87 @@ describe("matchStrongCatalogueRisks", () => {
       matches.map((match) => match.riskId),
       ["RISK-B", "RISK-A"],
     );
+  });
+});
+
+describe("matchExtractedTextToCatalogue", () => {
+  it("takes primary risk and domain from the strongest text match", async () => {
+    const matched = await matchExtractedTextToCatalogue(
+      "Prompt injection exposes API keys after an agent reads a hidden instruction.",
+      {
+        rows: [
+          row({
+            riskId: "RISK-1",
+            riskTitle: "Prompt injection leaks keys",
+            description: "Prompt injection exposes API keys.",
+            primaryRisk: "Technical Risks",
+            domains: "Privacy and Security",
+          }),
+          row({
+            riskId: "RISK-1B",
+            riskTitle: "Another key leak",
+            description: "Prompt injection exposes stored API keys from tools.",
+            primaryRisk: "Technical Risks",
+            domains: "Privacy & Security",
+          }),
+          row({
+            riskId: "RISK-2",
+            riskTitle: "Brand damage",
+            description: "Public backlash reduces customer trust and revenue.",
+            primaryRisk: "Business Risks",
+            domains: "Socioeconomic and Environmental",
+          }),
+        ],
+      },
+    );
+    assert.equal(
+      matched?.text,
+      "Prompt injection exposes API keys after an agent reads a hidden instruction.",
+    );
+    assert.equal(matched?.primaryRisk, "Technical Risks");
+    assert.equal(matched?.domain, "Privacy and Security");
+    assert.equal(matched?.riskId, "RISK-1");
+  });
+
+  it("keeps the chosen primary risk and domain when selecting the risk", async () => {
+    const text =
+      "Prompt injection exposes API keys after an agent reads a hidden instruction.";
+    const matched = await matchExtractedTextToCatalogue(text, {
+      rows: [
+        row({
+          riskId: "RISK-OTHER",
+          riskTitle: "Prompt injection exposes API keys",
+          description:
+            "Prompt injection exposes API keys after an agent reads a hidden instruction during a false claim.",
+          primaryRisk: "Business Risks",
+          domains: "Misinformation",
+        }),
+        row({
+          riskId: "RISK-A",
+          riskTitle: "Prompt injection exposes API keys",
+          description: "Prompt injection exposes API keys after an agent reads a hidden instruction.",
+          primaryRisk: "Technical Risks",
+          domains: "Privacy and Security",
+        }),
+        row({
+          riskId: "RISK-B",
+          riskTitle: "Prompt injection exposes stored keys",
+          description: "Prompt injection exposes API keys after an agent reads a hidden instruction.",
+          primaryRisk: "Technical Risks",
+          domains: "Privacy and Security",
+        }),
+        row({
+          riskId: "RISK-C",
+          riskTitle: "Prompt injection exposes secret keys",
+          description: "Prompt injection exposes API keys after an agent reads a hidden instruction.",
+          primaryRisk: "Technical Risks",
+          domains: "Privacy and Security",
+        }),
+      ],
+    });
+    assert.equal(matched?.text, text);
+    assert.equal(matched?.primaryRisk, "Technical Risks");
+    assert.equal(matched?.domain, "Privacy and Security");
+    assert.equal(matched?.riskId, "RISK-A");
   });
 });

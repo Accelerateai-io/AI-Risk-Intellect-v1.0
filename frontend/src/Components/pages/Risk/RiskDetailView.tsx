@@ -61,6 +61,7 @@ import {
   verifierCardMode,
 } from "./assessmentDisplay";
 import { FieldEditDialog, type FieldEditSpec } from "./FieldEditDialog";
+import { splitNumberedPoints } from "./numberedProse";
 import "./riskDetailDialog.css";
 
 type EditableFieldKey =
@@ -677,12 +678,47 @@ const EvidenceDisciplineSection = memo(function EvidenceDisciplineSection({
   );
 });
 
+function ReasonText({ text }: { text: string }) {
+  if (!splitNumberedPoints(text)) {
+    return (
+      <p className="riskDetail__checkReason">
+        <span className="riskDetail__checkReasonLabel">Reason: </span>
+        {text}
+      </p>
+    );
+  }
+  return (
+    <div className="riskDetail__checkReason">
+      <span className="riskDetail__checkReasonLabel">Reason: </span>
+      <Prose text={text} className="riskDetail__checkReasonBody" />
+    </div>
+  );
+}
+
+function Prose({ text, className }: { text: string; className: string }) {
+  const trimmed = text.trim();
+  const parts = splitNumberedPoints(trimmed);
+  if (!parts) {
+    return <p className={className}>{trimmed}</p>;
+  }
+  return (
+    <div className={`${className} riskDetail__prose`}>
+      {parts.intro ? <p className="riskDetail__proseIntro">{parts.intro}</p> : null}
+      <ul className="riskDetail__points">
+        {parts.points.map((point, index) => (
+          <li key={`${index}-${point.slice(0, 24)}`}>{point}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function DetailText({ children }: { children: string }) {
   const text = children.trim();
   if (!text) {
     return <p className="riskDetail__empty">No data available for this section.</p>;
   }
-  return <p className="riskDetail__description">{text}</p>;
+  return <Prose text={text} className="riskDetail__description" />;
 }
 
 /* Analysis sections are commented out below.
@@ -849,11 +885,11 @@ const CatalogMatchCard = memo(function CatalogMatchCard({ match }: { match: Cata
           {formatRiskDomain(match.domain)}
         </span>
       </div>
-      <p className="riskDetail__catalogMatchDescription">{match.description}</p>
+      <Prose text={match.description} className="riskDetail__catalogMatchDescription" />
       {match.matchSummary || times != null ? (
         <div className="riskDetail__catalogMatchFooter">
           {match.matchSummary ? (
-            <p className="riskDetail__catalogMatchSummary">{match.matchSummary}</p>
+            <Prose text={match.matchSummary} className="riskDetail__catalogMatchSummary" />
           ) : null}
           {times != null ? (
             <span className="riskDetail__catalogMatchCount">
@@ -893,15 +929,9 @@ function AssessmentCheckItem({
         </p>
       ) : null}
       {check.pass === true ? (
-        <p className="riskDetail__checkReason">
-          <span className="riskDetail__checkReasonLabel">Reason: </span>
-          {assessmentCheckPassDescription(check.name)}
-        </p>
+        <ReasonText text={assessmentCheckPassDescription(check.name)} />
       ) : check.reason ? (
-        <p className="riskDetail__checkReason">
-          <span className="riskDetail__checkReasonLabel">Reason: </span>
-          {check.reason}
-        </p>
+        <ReasonText text={check.reason} />
       ) : null}
       {check.quote ? (
         <p className="riskDetail__checkReason">“{check.quote}”</p>
@@ -1263,9 +1293,10 @@ export const RiskDetailView = memo(function RiskDetailView({
                         : "—"}
                     </span>
                     {risk.riskScoring?.likelihoodReasoning ? (
-                      <p className="riskDetail__ratingReasoning">
-                        {risk.riskScoring.likelihoodReasoning}
-                      </p>
+                      <Prose
+                        text={risk.riskScoring.likelihoodReasoning}
+                        className="riskDetail__ratingReasoning"
+                      />
                     ) : null}
                   </DetailInfoCard>
                   <DetailInfoCard title="Impact" icon={AlertTriangle}>
@@ -1275,9 +1306,10 @@ export const RiskDetailView = memo(function RiskDetailView({
                         : "—"}
                     </span>
                     {risk.riskScoring?.impactReasoning ? (
-                      <p className="riskDetail__ratingReasoning">
-                        {risk.riskScoring.impactReasoning}
-                      </p>
+                      <Prose
+                        text={risk.riskScoring.impactReasoning}
+                        className="riskDetail__ratingReasoning"
+                      />
                     ) : null}
                   </DetailInfoCard>
                   <DetailInfoCard title="Severity" icon={Gauge}>
@@ -1572,9 +1604,10 @@ export const RiskDetailView = memo(function RiskDetailView({
                         {metric.value}/{metric.max}
                       </span>
                     </div>
-                    <p className="riskDetail__evidenceText">
-                      {metric.reasoning?.trim() || "—"}
-                    </p>
+                    <Prose
+                      text={metric.reasoning?.trim() || "—"}
+                      className="riskDetail__evidenceText"
+                    />
                   </li>
                 ))}
               </ul>
@@ -1619,9 +1652,10 @@ export const RiskDetailView = memo(function RiskDetailView({
                   <Quote size={16} strokeWidth={2} aria-hidden />
                   Evidence Snippet
                 </h3>
-                <p className="riskDetail__evidenceSnippet">
-                  {risk.evidence.snippet.trim() || "No snippet available."}
-                </p>
+                <Prose
+                  text={risk.evidence.snippet.trim() || "No snippet available."}
+                  className="riskDetail__evidenceSnippet"
+                />
               </section>
 
               <div className="riskDetail__dualColRow">
@@ -1686,7 +1720,7 @@ export const RiskDetailView = memo(function RiskDetailView({
                             </span>
                           ) : null}
                         </div>
-                        <p className="riskDetail__evidenceText">{item.sourceText}</p>
+                        <Prose text={item.sourceText} className="riskDetail__evidenceText" />
                         <dl className="riskDetail__evidenceFacts">
                           <div className="riskDetail__evidenceFactRow">
                             <dt>Specificity</dt>
