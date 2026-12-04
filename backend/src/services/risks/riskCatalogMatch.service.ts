@@ -522,6 +522,7 @@ export type CatalogCacheRow = {
   dataToIdentifyRisk?: string | null;
   primaryRisk: string | null;
   secondaryRisks: string | null;
+  intent?: string | null;
   embedding: number[] | null;
 };
 
@@ -547,6 +548,7 @@ export async function loadCatalogRows(): Promise<CatalogCacheRow[]> {
       dataToIdentifyRisk: riskMappings.dataToIdentifyRisk,
       primaryRisk: riskMappings.primaryRisk,
       secondaryRisks: riskMappings.secondaryRisks,
+      intent: riskMappings.intent,
       embedding: riskMappingEmbeddings.embedding,
     })
     .from(riskMappings)

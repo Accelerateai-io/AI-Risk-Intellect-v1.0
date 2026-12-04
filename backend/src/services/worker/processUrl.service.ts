@@ -16,6 +16,8 @@ import {
   pythonIngestHtml,
   pythonIngestPdf,
 } from "../../ingestion/pythonBridge.js";
+import { pythonExtractRisk } from "../../extraction/pythonBridge.js";
+import { matchStrongCatalogueRisks } from "../risks/catalogueStrongMatch.service.js";
 import {
   fetchPageContentDetailed,
   formatPageFetchSkipReason,
@@ -59,6 +61,105 @@ export type ProcessUrlResult = ProcessUrlSuccess | ProcessUrlSkipped;
  * - `skipped` — dedupe, fetch failed, soft-404, not AI-related, etc.
  * - `error` — thrown to caller for exception handling
  */
+/**
+ * DEBUG: print the extracted article, send that text to the risk model,
+ * print the risk record, and halt before save.
+ */
+async function extractRiskAndStop(value: {
+  url: string;
+  title: string;
+  text: string;
+  details?: unknown;
+  quality: unknown;
+}): Promise<ProcessUrlSkipped> {
+  console.log(
+    "[url-ingest] extracted value:",
+    JSON.stringify(
+      {
+        url: value.url,
+        title: value.title,
+        text: value.text,
+        details: value.details ?? null,
+      },
+      null,
+      2,
+    ),
+  );
+  console.log(
+    "[url-ingest] extraction quality:",
+    JSON.stringify({ url: value.url, quality: value.quality }, null, 2),
+  );
+  console.log("[url-ingest] sending extracted text to risk model:", value.url);
+  try {
+    const result = await pythonExtractRisk({
+      text: value.text,
+      title: value.title,
+      url: value.url,
+    });
+    console.log(
+      "[url-ingest] risk extraction:",
+      JSON.stringify(
+        {
+          url: value.url,
+          title: value.title,
+          model: result.model,
+          sourceFlag: result.sourceFlag,
+          metrics: result.metrics,
+          risk: result.object,
+        },
+        null,
+        2,
+      ),
+    );
+
+    const risk = result.object.risk ?? {};
+    const matches = await matchStrongCatalogueRisks({
+      domain: String(risk.domains ?? ""),
+      title: String(risk.risk_title ?? value.title),
+      description: String(risk.description ?? ""),
+      primaryRisk: String(risk.primary_risk ?? ""),
+      secondaryRisk: String(risk.secondary_risks ?? ""),
+      intent: String(risk.intent ?? ""),
+    });
+    const riskIds = matches.map((match) => match.riskId);
+    console.log("[url-ingest] top 5 strongest catalogue risk ids:", riskIds.join(", ") || "(none)");
+    console.log(
+      "[url-ingest] catalogue comparison:",
+      JSON.stringify(
+        {
+          url: value.url,
+          compared: ["primary", "secondary", "domain", "intent", "description", "risk title"],
+          riskIds,
+          matches: matches.map((match) => ({
+            riskId: match.riskId,
+            riskTitle: match.title,
+            domain: match.domain,
+            intent: match.intent,
+            description: match.description,
+            primaryRisk: match.primaryRisk,
+            secondaryRisk: match.secondaryRisk,
+            primaryPercent: match.primaryPercent,
+            secondaryPercent: match.secondaryPercent,
+            domainPercent: match.domainPercent,
+            intentPercent: match.intentPercent,
+            descriptionPercent: match.descriptionPercent,
+            titlePercent: match.titlePercent,
+          })),
+        },
+        null,
+        2,
+      ),
+    );
+  } catch (err) {
+    console.log(
+      "[url-ingest] risk extraction failed:",
+      err instanceof Error ? err.message : String(err),
+    );
+  }
+  console.log("[url-ingest] stopped after catalogue match:", value.url);
+  return { outcome: "skipped", reason: "stopped after catalogue match" };
+}
+
 function dedupeSkipReason(
   canonicalArticleId: number,
   reason: DedupeReason,
@@ -207,8 +308,15 @@ export async function processUrlToDb(
           sourceType: "pdf",
           status: "extraction_quarantine",
         });
-        return { outcome: "skipped", reason: pdfQualityReason };
       }
+
+      return extractRiskAndStop({
+        url,
+        title: result.title || title,
+        text: result.text,
+        details: result.details,
+        quality: pdfQuality,
+      });
 
       const excludedAfterExtract = getExcludedNonAiTopicSkipReason({
         url,
@@ -300,8 +408,15 @@ export async function processUrlToDb(
         sourceType: "html",
         status: "extraction_quarantine",
       });
-      return { outcome: "skipped", reason: htmlQualityReason };
     }
+
+    return extractRiskAndStop({
+      url,
+      title: pageTitle,
+      text,
+      details: htmlDetails,
+      quality: htmlQuality,
+    });
 
     const excludedAfterExtract = getExcludedNonAiTopicSkipReason({
       url,

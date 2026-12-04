@@ -10,11 +10,15 @@ from __future__ import annotations
 from pathlib import Path
 
 _PROMPT_PATH = Path(__file__).resolve().parent.parent / "llm" / "system_prompt.txt"
+_RISK_PROMPT_PATH = (
+    Path(__file__).resolve().parent.parent / "llm" / "risk_extraction_prompt.txt"
+)
 
 
 def get_active_prompt() -> str:
-    with _PROMPT_PATH.open(encoding="utf-8") as handle:
-        return handle.read()
+    """Risk extraction reads risk_extraction_prompt.txt when that file exists."""
+    path = _RISK_PROMPT_PATH if _RISK_PROMPT_PATH.is_file() else _PROMPT_PATH
+    return path.read_text(encoding="utf-8")
 
 
 def get_few_shot_block() -> str:
