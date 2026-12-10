@@ -20,6 +20,7 @@ import {
 // import { matchStrongCatalogueRisks } from "../risks/catalogueStrongMatch.service.js";
 import { matchExtractedUrlRisk } from "../risks/extractedLabelMatch.js";
 import { rememberUrlIngestCatalogue } from "./urlIngestCatalogue.js";
+import { fetchViaReader, readerFallbackEnabled } from "./readerFallback.js";
 import {
   fetchPageContentDetailed,
   formatPageFetchSkipReason,
@@ -70,6 +71,36 @@ export type ProcessUrlResult = ProcessUrlSuccess | ProcessUrlSkipped;
  * then the full text is checked and printed as correct or not correct.
  * Those risk ids are the catalogue match. A second catalogue search stays off.
  */
+/** Our v9 picker, run as a local service (picker_v9/service.py). Used only when AIRI_PICKER=v9. */
+async function pickWithV9(text: string): Promise<{
+  riskIds: string[];
+  primaryRisk: string;
+  domain: string;
+  riskTitle: string;
+  picker: Record<string, unknown>;
+}> {
+  const base = process.env.PICKER_URL?.trim() || "http://127.0.0.1:5070";
+  const res = await fetch(`${base}/pick`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ text }),
+    signal: AbortSignal.timeout(15 * 60 * 1000),
+  });
+  const body = (await res.json()) as Record<string, unknown>;
+  if (!res.ok) throw new Error(`picker ${res.status}: ${String(body.error ?? "")}`);
+  const picked = String(body.picked_risk_id ?? "");
+  const finalists = Array.isArray(body.finalists) ? body.finalists.map(String) : [];
+  const isNone = !picked || picked === "NONE";
+  console.log("[picker-v9] pick:", picked || "(none)", "| decision:", body.decision, "| reasons:", body.review_reasons);
+  return {
+    riskIds: isNone ? [] : [picked, ...finalists.filter((id) => id !== picked)],
+    primaryRisk: String(body.primary_risk ?? ""),
+    domain: String(body.mit_domain ?? ""),
+    riskTitle: String(body.risk_title ?? ""),
+    picker: body,
+  };
+}
+
 async function extractRiskAndStop(value: {
   url: string;
   title: string;
@@ -81,7 +112,22 @@ async function extractRiskAndStop(value: {
   primaryRisk: string;
   domain: string;
   riskTitle: string;
+  picker?: Record<string, unknown>;
 } | null> {
+  if (process.env.AIRI_PICKER?.trim() === "v9") {
+    try {
+      return await pickWithV9(value.text);
+    } catch (err) {
+      console.log("[picker-v9] failed:", err instanceof Error ? err.message : String(err));
+      return {
+        riskIds: [],
+        primaryRisk: "",
+        domain: "",
+        riskTitle: "",
+        picker: { decision: "REVIEW", review_reasons: [`the picker failed (${(err instanceof Error ? err.message : String(err)).slice(0, 160)}); held for a person`] },
+      };
+    }
+  }
   // Secondary-risk mapping LLM commented out.
   // const result = await pythonExtractRisk({
   //   text: value.text,
@@ -235,6 +281,7 @@ export async function processUrlToDb(
   // from the abstract HTML's <title>/citation_title before the rewrite.
   const UNTITLED = "Untitled";
   let fetched: Awaited<ReturnType<typeof fetchPageContentDetailed>>;
+  let usedReader = false;
   let arxivTitle = "";
   const arxivId = parseArxivAbsId(url);
   if (arxivId) {
@@ -271,6 +318,17 @@ export async function processUrlToDb(
     };
   } else {
     fetched = await fetchPageContentDetailed(url, 30_000, signal);
+    // Backup: when our server is blocked (bot protection, 403/406/429) try a public reader service.
+    if (
+      readerFallbackEnabled() &&
+      (!fetched.ok || (fetched.page.kind === "html" && detectBotBlockPage(fetched.page.html)))
+    ) {
+      const viaReader = await fetchViaReader(url, signal);
+      if (viaReader) {
+        fetched = { ok: true, page: viaReader };
+        usedReader = true;
+      }
+    }
   }
   if (!fetched.ok) {
     const reason = formatPageFetchSkipReason(fetched.reason);
@@ -337,7 +395,8 @@ export async function processUrlToDb(
       });
       if (urlCatalogue) rememberUrlIngestCatalogue(articleId, urlCatalogue);
 
-      const excludedAfterExtract = getExcludedNonAiTopicSkipReason({
+      // With AIRI_PICKER=v9 our picker decides AI vs not-AI; India's keyword topic gate stays off.
+      const excludedAfterExtract = process.env.AIRI_PICKER?.trim() === "v9" ? null : getExcludedNonAiTopicSkipReason({
         url,
         title: result.title || title,
         text: result.text,
@@ -378,7 +437,7 @@ export async function processUrlToDb(
       };
     }
 
-    const html = page.html;
+    let html = page.html;
     if (!html.trim()) {
       return { outcome: "skipped", reason: "empty html" };
     }
@@ -406,10 +465,48 @@ export async function processUrlToDb(
       text = extracted.text;
       htmlDetails = extracted.details;
     } catch (err) {
-      if (err instanceof SkipIngest) {
+      if (!(err instanceof SkipIngest)) throw err;
+      // Backup: page too thin or a block page after extraction -> try the reader once.
+      const viaReader = !usedReader && readerFallbackEnabled() ? await fetchViaReader(url, signal) : null;
+      if (!viaReader) {
         return { outcome: "skipped", reason: err.message };
       }
-      throw err;
+      try {
+        const extracted = await pythonIngestHtml(viaReader.html, {
+          url,
+          title: pageTitle || viaReader.title,
+          skipAiCheck: true,
+        });
+        text = extracted.text;
+        htmlDetails = extracted.details;
+        html = viaReader.html;
+        usedReader = true;
+      } catch (err2) {
+        if (err2 instanceof SkipIngest) {
+          return { outcome: "skipped", reason: err.message };
+        }
+        throw err2;
+      }
+    }
+    // Backup: the page came through but with almost no article text (e.g. a script shell of ~70 words) -> try the reader once
+    // and keep whichever text is longer.
+    const wordsOf = (t: string) => t.trim().split(/\s+/).filter(Boolean).length;
+    if (!usedReader && readerFallbackEnabled() && wordsOf(text) < 150) {
+      const viaReader = await fetchViaReader(url, signal);
+      if (viaReader) {
+        try {
+          const extracted = await pythonIngestHtml(viaReader.html, { url, title: pageTitle || viaReader.title, skipAiCheck: true });
+          if (wordsOf(extracted.text) > wordsOf(text)) {
+            console.log(`[fetch] thin page (${wordsOf(text)} words); reader gave ${wordsOf(extracted.text)} words url=${url}`);
+            text = extracted.text;
+            htmlDetails = extracted.details;
+            html = viaReader.html;
+            usedReader = true;
+          }
+        } catch {
+          // keep the original text
+        }
+      }
     }
 
     noteWebsiteExtractCompleted(text.trim().length);
@@ -445,7 +542,8 @@ export async function processUrlToDb(
     });
     if (urlCatalogue) rememberUrlIngestCatalogue(articleId, urlCatalogue);
 
-    const excludedAfterExtract = getExcludedNonAiTopicSkipReason({
+    // With AIRI_PICKER=v9 our picker decides AI vs not-AI; India's keyword topic gate stays off.
+    const excludedAfterExtract = process.env.AIRI_PICKER?.trim() === "v9" ? null : getExcludedNonAiTopicSkipReason({
       url,
       title: pageTitle,
       text,

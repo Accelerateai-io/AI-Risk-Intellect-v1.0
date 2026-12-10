@@ -3,6 +3,7 @@ import {
   integer,
   pgTable,
   serial,
+  text,
   timestamp,
   uniqueIndex,
   varchar,
@@ -17,6 +18,11 @@ export const ingestLinkItems = pgTable(
       .notNull()
       .references(() => ingestLinks.id, { onDelete: "cascade" }),
     url: varchar("url", { length: 2048 }).notNull(),
+    /** Headline and summary from the feed item, kept so links can be filtered before any model call. */
+    title: text("title"),
+    summary: text("summary"),
+    /** Why the intake filter did not queue this link (e.g. not_ai_headline, context_feed). */
+    skipReason: text("skip_reason"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),

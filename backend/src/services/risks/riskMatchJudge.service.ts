@@ -5,6 +5,7 @@ import {
 import { z } from "zod";
 import { logger } from "../../logger/logger.js";
 import type { CatalogRiskMatch } from "./riskCatalogMatch.service.js";
+import { withoutUnsupportedSampling } from "../../utils/modelSampling.js";
 
 /**
  * LLM judge for catalog matches: reads the extracted risk plus the top
@@ -157,15 +158,17 @@ async function invokeJudge(
       modelId: JUDGE_MODEL_ID,
       contentType: "application/json",
       accept: "application/json",
-      body: JSON.stringify({
-        anthropic_version: "bedrock-2023-05-31",
-        max_tokens: MAX_OUTPUT_TOKENS,
-        temperature: 0,
-        system: SYSTEM_PROMPT,
-        messages: [
-          { role: "user", content: buildUserPrompt(risk, candidates) },
-        ],
-      }),
+      body: JSON.stringify(
+        withoutUnsupportedSampling(JUDGE_MODEL_ID, {
+          anthropic_version: "bedrock-2023-05-31",
+          max_tokens: MAX_OUTPUT_TOKENS,
+          temperature: 0,
+          system: SYSTEM_PROMPT,
+          messages: [
+            { role: "user", content: buildUserPrompt(risk, candidates) },
+          ],
+        }),
+      ),
     }),
   );
   const decoded = JSON.parse(new TextDecoder().decode(response.body)) as {

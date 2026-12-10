@@ -1,16 +1,11 @@
+import { renderDomainsForPrompt } from "../../config/taxonomyV2.js";
 import bedrockService from "./bedrock.service.js";
 
 class DomainClassifierService {
   async classify(content) {
     const prompt = `
-      Categorize risks into these domains:
-      1. Discrimination and Toxicity
-      2. Privacy and Security
-      3. Misinformation
-      4. Malicious Actors
-      5. Human-Computer Interaction
-      6. Socioeconomic and Environmental
-      7. AI System Safety, Failures and Limitations
+      Categorize risks into exactly one of these domains (AI-Q taxonomy v2; use the name exactly as written):
+${renderDomainsForPrompt()}
 
       Return JSON only.
 

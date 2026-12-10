@@ -161,11 +161,11 @@ describe("defaultBedrockModel", () => {
     );
   });
 
-  it("keeps the legacy default when unset (behaviour preserved)", () => {
+  it("uses Sonnet 5.5 as the default when unset", () => {
     withEnv({}, () => {
       assert.equal(
         defaultBedrockModel(),
-        "us.anthropic.claude-3-sonnet-20240229-v1:0:200k",
+        "us.anthropic.claude-sonnet-5-5",
       );
     });
   });

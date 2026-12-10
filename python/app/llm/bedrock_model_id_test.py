@@ -121,7 +121,7 @@ class BedrockDefaultModelTest(_EnvIsolationMixin):
         # as a question for Asad.
         self.assertEqual(
             default_bedrock_model(),
-            "us.anthropic.claude-3-sonnet-20240229-v1:0:200k",
+            "us.anthropic.claude-sonnet-5-5",
         )
 
     def test_override_is_not_the_retired_id(self) -> None:

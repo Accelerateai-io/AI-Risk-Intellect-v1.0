@@ -11,6 +11,7 @@ import {
 } from "@aws-sdk/client-bedrock-runtime";
 import { backendRoot } from "./spawnBackendScript.js";
 import { formatBedrockTestError } from "../../utils/bedrockErrors.js";
+import { inferenceConfigFor } from "../../utils/modelSampling.js";
 
 export type InferenceProfile = InferenceProfileSummary & {
   profileType?: string;
@@ -447,10 +448,7 @@ async function testModelTarget(
             content: [{ text: prompt }],
           },
         ],
-        inferenceConfig: {
-          maxTokens: 256,
-          temperature: 0.7,
-        },
+        inferenceConfig: inferenceConfigFor(value, 256, 0.7),
       }),
       { abortSignal: AbortSignal.timeout(45_000) },
     );

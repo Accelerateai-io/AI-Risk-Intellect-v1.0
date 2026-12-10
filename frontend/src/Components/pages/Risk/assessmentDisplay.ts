@@ -19,7 +19,26 @@ export type AssessmentCheckView = {
   quote: string;
 };
 
+export type PickerDecisionView = {
+  /** Catalogue risk a reviewer set in Edit (sent to AI-Q instead of the pick). */
+  reviewerRiskId?: string;
+  line: string;
+  decidedBy: string;
+  pickedRiskId: string;
+  riskTitle: string;
+  agreement: string;
+  decidingFact: string;
+  quote: string;
+  reasons: string[];
+  catalogueTag: string;
+  articleTag: string;
+  domain: string;
+  rules: string;
+  costUsd: number | null;
+};
+
 export type FactsV2AssessmentView = {
+  picker?: PickerDecisionView | null;
   pipelineVersion: string;
   groundingScore: number | null;
   confidence: string | null;

@@ -23,7 +23,7 @@
   width: 3rem;
   height: 3rem;
   border-radius: 12px;
-  background: rgba(28, 176, 212, 0.12);
+  background: rgba(28,176,212, 0.12);
   color: var(--main-auth-button-color, #1cb0d4);
 }
 
@@ -44,7 +44,7 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
-  color: var(--page-header-title-color, var(--main-text-color, #0f172a));
+  color: var(--page-header-title-color, var(--main-text-color, #0b0b0c));
 }
 
 .pageHeader__subtitle {
@@ -53,7 +53,7 @@
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.45;
-  color: var(--page-header-subtitle-color, var(--main-text-muted, #64748b));
+  color: var(--page-header-subtitle-color, var(--main-text-muted, #646973));
 }
 
 .pageHeader__actions {
@@ -80,14 +80,14 @@
 }
 
 html.app-theme-dark .pageHeader__iconWrap {
-  background: rgba(28, 176, 212, 0.16);
-  color: #38bdf8;
+  background: rgba(28,176,212, 0.16);
+  color: #5cc8e4;
 }
 
 html.app-theme-dark .pageHeader__title {
-  color: var(--page-header-title-color, #f1f5f9);
+  color: var(--page-header-title-color, #eeeff1);
 }
 
 html.app-theme-dark .pageHeader__subtitle {
-  color: var(--page-header-subtitle-color, #94a3b8);
+  color: var(--page-header-subtitle-color, #a1a5ad);
 }

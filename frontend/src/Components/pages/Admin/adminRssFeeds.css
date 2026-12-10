@@ -73,7 +73,7 @@
   gap: 0.75rem;
   padding: 1rem 1.25rem;
   border-bottom: 1px solid var(--adm-border);
-  background: rgba(148, 163, 184, 0.04);
+  background: rgba(134,139,148, 0.04);
 }
 
 .adminPage__rssToolbarField {
@@ -109,7 +109,7 @@
   justify-content: flex-end;
   padding: 0.85rem 1.25rem;
   border-bottom: 1px solid var(--adm-border);
-  background: rgba(148, 163, 184, 0.04);
+  background: rgba(134,139,148, 0.04);
 }
 
 /* Filter bar — same layout as Jobs (.jobsPage__filters) */
@@ -120,7 +120,7 @@
   gap: 1rem 1.25rem;
   padding: 1.1rem 1.25rem;
   margin-bottom: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--adm-card);
   border: 1px solid var(--adm-border);
   box-sizing: border-box;
@@ -171,7 +171,7 @@
   height: 40px;
   border: 1px solid var(--adm-border);
   border-radius: 8px;
-  background: rgba(15, 23, 42, 0.25);
+  background: rgba(11,11,12, 0.25);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.65rem center;
@@ -187,8 +187,8 @@
 .adminPage__dataFilters .adminPage__logsFilter select:focus,
 .adminPage__dataFilters .adminPage__linksFilter select:focus {
   outline: none;
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.2);
 }
 
 .adminPage__logsFilter select::-ms-expand,
@@ -233,7 +233,7 @@
   box-sizing: border-box;
   border: 1px solid var(--adm-border);
   border-radius: var(--ui-border-radius, 8px);
-  background: rgba(15, 23, 42, 0.25);
+  background: rgba(11,11,12, 0.25);
   color: var(--adm-text);
   padding: 0 0.75rem 0 2.35rem;
   font-size: 0.875rem;
@@ -242,7 +242,7 @@
 
 .adminPage__dataFilters .adminPage__logsSearchInput::placeholder,
 .adminPage__dataFilters .adminPage__linksSearchInput::placeholder {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
   font-size: 0.875rem;
   opacity: 1;
 }
@@ -266,7 +266,7 @@
 
 .adminPage__dataFilters .adminPage__logsClearBtn:hover,
 .adminPage__dataFilters .adminPage__linksClearBtn:hover {
-  background: rgba(148, 163, 184, 0.14);
+  background: rgba(134,139,148, 0.14);
   color: var(--adm-text);
 }
 
@@ -277,7 +277,7 @@
   right: 0;
   z-index: 4;
   padding: 0.3rem 0.55rem;
-  border-radius: 5px;
+  border-radius: 8px;
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.2;
@@ -287,9 +287,9 @@
   visibility: hidden;
   transform: translateY(-4px);
   transition: opacity 0.15s ease, visibility 0.15s ease, transform 0.15s ease;
-  background: #1e293b;
-  color: #f8fafc;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+  background: #141518;
+  color: #f6f7f8;
+  box-shadow: 0 4px 12px rgba(11,11,12, 0.28);
 }
 
 .adminPage__linksClearBtn[data-tooltip]::after {
@@ -299,7 +299,7 @@
   right: 0;
   z-index: 4;
   padding: 0.3rem 0.55rem;
-  border-radius: 5px;
+  border-radius: 8px;
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.2;
@@ -309,9 +309,9 @@
   visibility: hidden;
   transform: translateY(-4px);
   transition: opacity 0.15s ease, visibility 0.15s ease, transform 0.15s ease;
-  background: #1e293b;
-  color: #f8fafc;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+  background: #141518;
+  color: #f6f7f8;
+  box-shadow: 0 4px 12px rgba(11,11,12, 0.28);
 }
 
 .adminPage__logsClearBtn:hover::after,
@@ -392,7 +392,7 @@
   box-sizing: border-box;
   border: 1px solid var(--adm-border);
   border-radius: var(--ui-border-radius, 8px);
-  background: rgba(15, 23, 42, 0.25);
+  background: rgba(11,11,12, 0.25);
   color: var(--adm-text);
   padding: 0 0.75rem 0 2.35rem;
   font-size: 0.875rem;
@@ -400,15 +400,15 @@
 }
 
 .adminPage__dataTableToolbarSearch .adminPage__linksSearchInput::placeholder {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
   font-size: 0.875rem;
   opacity: 1;
 }
 
 .adminPage__dataTableToolbarSearch .adminPage__linksSearchInput:focus {
   outline: none;
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.2);
 }
 
 .adminPage__th--sortable {
@@ -442,7 +442,7 @@
 
 .adminPage__sortBtn:hover {
   color: var(--adm-text);
-  background: rgba(148, 163, 184, 0.08);
+  background: rgba(134,139,148, 0.08);
 }
 
 .adminPage__sortBtn--active {
@@ -456,14 +456,14 @@
 
 .adminPage__sortBtn--active svg {
   opacity: 1;
-  color: #38bdf8;
+  color: #5cc8e4;
 }
 
 .adminPage__rssWorkspace .adminPage__tableWrap,
 .adminPage__rssWorkspace .adminPage__dataTableWrap {
   display: flex;
   flex-direction: column;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--adm-border);
   background: var(--adm-card);
   box-sizing: border-box;
@@ -574,8 +574,8 @@
   height: 2.25rem;
   padding: 0;
   border: 1px solid var(--adm-border);
-  border-radius: 6px;
-  background: rgba(148, 163, 184, 0.06);
+  border-radius: 8px;
+  background: rgba(134,139,148, 0.06);
   color: var(--adm-muted);
   cursor: pointer;
   transition:
@@ -585,22 +585,22 @@
 }
 
 .adminPage__kebabBtn:hover:not(:disabled) {
-  background: rgba(28, 176, 212, 0.12);
+  background: rgba(28,176,212, 0.12);
   color: var(--adm-text);
-  border-color: rgba(28, 176, 212, 0.35);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 .adminPage__kebabBtn[aria-expanded="true"] {
   border-color: var(--adm-primary);
   color: var(--adm-primary);
-  background: rgba(28, 176, 212, 0.14);
+  background: rgba(28,176,212, 0.14);
 }
 
 .adminPage__kebabBtn:disabled,
 .adminPage__kebabBtn:disabled:hover {
   opacity: 0.45;
   cursor: not-allowed;
-  background: rgba(148, 163, 184, 0.04);
+  background: rgba(134,139,148, 0.04);
   color: var(--adm-muted);
   border-color: var(--adm-border);
 }
@@ -631,7 +631,7 @@
   width: 100%;
   padding: 0.4rem 0.65rem;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   font: inherit;
   font-size: 0.8125rem;
@@ -643,16 +643,16 @@
 }
 
 .adminPage__rowMenuItem:hover:not(:disabled) {
-  background: rgba(28, 176, 212, 0.16);
+  background: rgba(28,176,212, 0.16);
 }
 
 .adminPage__rowMenuItem--extract {
-  color: #22d3ee;
+  color: #5cc8e4;
 }
 
 .adminPage__rowMenuItem--extract:hover {
-  background: rgba(34, 211, 238, 0.14);
-  color: #67e8f9;
+  background: rgba(92,200,228, 0.14);
+  color: #8adcef;
 }
 
 .adminPage__rowMenuItem--restore {
@@ -706,7 +706,7 @@
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--adm-muted);
-  background: #0f172a;
+  background: #0b0b0c;
   border-bottom: 1px solid var(--adm-border);
   white-space: nowrap;
   text-align: left;
@@ -744,7 +744,7 @@
 
 .adminPage__table thead .adminPage__th--actionsSticky {
   z-index: 4;
-  background: #0f172a;
+  background: #0b0b0c;
 }
 
 .adminPage__tableRow--archived .adminPage__td {
@@ -772,11 +772,11 @@
 }
 
 .adminPage__table tbody tr:hover .adminPage__td {
-  background: rgba(148, 163, 184, 0.06);
+  background: rgba(134,139,148, 0.06);
 }
 
 .adminPage__table tbody tr:hover .adminPage__td--actionsSticky {
-  background: rgba(148, 163, 184, 0.06);
+  background: rgba(134,139,148, 0.06);
 }
 
 .adminPage__emptyCell {
@@ -789,7 +789,7 @@
 .adminPage__id {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--entity-id-color, #22d3ee);
+  color: var(--entity-id-color, #5cc8e4);
 }
 
 .adminPage__cellUrl {
@@ -804,7 +804,7 @@
 }
 
 .adminPage__cellUrl:hover {
-  color: #7dd3fc;
+  color: #8adcef;
   text-decoration: underline;
 }
 
@@ -839,7 +839,7 @@
   width: 100%;
   height: 0.42rem;
   border-radius: 999px;
-  background: rgba(148, 163, 184, 0.22);
+  background: rgba(134,139,148, 0.22);
   overflow: hidden;
 }
 
@@ -847,7 +847,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #22d3ee, #34d399);
+  background: linear-gradient(90deg, #5cc8e4, #34d399);
   transition: width 0.25s ease;
 }
 
@@ -873,7 +873,7 @@
   align-items: center;
   justify-content: center;
   padding: 0.28rem 0.65rem;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.25;
@@ -952,8 +952,8 @@
   min-width: 2.5rem;
   padding: 0.2rem 0.55rem;
   border: 1px solid var(--adm-border);
-  border-radius: 6px;
-  background: rgba(148, 163, 184, 0.08);
+  border-radius: 8px;
+  background: rgba(134,139,148, 0.08);
   color: var(--adm-text);
   font: inherit;
   font-size: 0.8125rem;
@@ -964,8 +964,8 @@
 }
 
 .adminPage__itemsBtn:hover:not(:disabled) {
-  background: rgba(28, 176, 212, 0.12);
-  border-color: rgba(28, 176, 212, 0.35);
+  background: rgba(28,176,212, 0.12);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 .adminPage__itemsBtn:disabled {
@@ -974,8 +974,8 @@
 }
 
 .adminPage__itemsBtn[aria-expanded="true"] {
-  background: rgba(28, 176, 212, 0.15);
-  border-color: rgba(28, 176, 212, 0.45);
+  background: rgba(28,176,212, 0.15);
+  border-color: rgba(134,139,148, 0.45);
 }
 
 .adminPage__itemsCell {
@@ -997,8 +997,8 @@
   overflow: auto;
   padding: 0.9rem 0.95rem;
   border: 1px solid var(--adm-border);
-  border-radius: 10px;
-  background: rgba(15, 23, 42, 0.98);
+  border-radius: 12px;
+  background: rgba(11,11,12, 0.98);
   box-shadow: 0 12px 28px rgba(2, 6, 23, 0.45);
   text-align: left;
 }
@@ -1020,7 +1020,7 @@
   height: 2rem;
   padding: 0;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -1043,7 +1043,7 @@
   right: calc(100% + 8px);
   z-index: 4;
   padding: 0.3rem 0.55rem;
-  border-radius: 5px;
+  border-radius: 8px;
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.2;
@@ -1056,9 +1056,9 @@
     opacity 0.15s ease,
     visibility 0.15s ease,
     transform 0.15s ease;
-  background: #1e293b;
-  color: #f8fafc;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+  background: #141518;
+  color: #f6f7f8;
+  box-shadow: 0 4px 12px rgba(11,11,12, 0.28);
 }
 
 .adminPage__actionBtn:hover:not(:disabled)::after,
@@ -1069,21 +1069,21 @@
 }
 
 .adminPage__actionBtn--extract {
-  color: #22d3ee;
+  color: #5cc8e4;
 }
 
 .adminPage__actionBtn--extract:hover:not(:disabled) {
-  color: #67e8f9;
-  background: rgba(34, 211, 238, 0.12);
+  color: #8adcef;
+  background: rgba(92,200,228, 0.12);
 }
 
 .adminPage__actionBtn--edit {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 .adminPage__actionBtn--edit:hover:not(:disabled) {
-  color: #e2e8f0;
-  background: rgba(148, 163, 184, 0.15);
+  color: #e3e5e8;
+  background: rgba(134,139,148, 0.15);
 }
 
 .adminPage__actionBtn--archive {
@@ -1104,12 +1104,12 @@
 }
 
 .adminPage__actionBtn--cancel {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 .adminPage__itemsExpandRow .adminPage__td {
   padding: 0;
-  background: rgba(15, 23, 42, 0.35);
+  background: rgba(11,11,12, 0.35);
   border-bottom: 1px solid var(--adm-border);
 }
 
@@ -1151,7 +1151,7 @@
   border-radius: 8px;
   border: 1px solid var(--adm-border);
   overflow: hidden;
-  background: rgba(148, 163, 184, 0.03);
+  background: rgba(134,139,148, 0.03);
 }
 
 .adminPage__itemsTable th,
@@ -1183,7 +1183,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--adm-muted);
-  background: rgba(148, 163, 184, 0.08);
+  background: rgba(134,139,148, 0.08);
 }
 
 .adminPage__itemsTable th:first-child,
@@ -1200,7 +1200,7 @@
 }
 
 .adminPage__itemsTable tbody tr:hover td {
-  background: rgba(148, 163, 184, 0.08);
+  background: rgba(134,139,148, 0.08);
 }
 
 .adminPage__itemsTable .adminPage__cellUrl {
@@ -1221,7 +1221,7 @@
   align-items: center;
   justify-content: center;
   padding: 0.28rem 0.6rem;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -1252,14 +1252,14 @@
 }
 
 .adminPage__statusPill--not-processed {
-  background: rgba(148, 163, 184, 0.1);
-  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(134,139,148, 0.1);
+  border: 1px solid rgba(134,139,148, 0.35);
   color: var(--adm-muted);
 }
 
 .adminPage__statusPill--archived {
-  background: rgba(148, 163, 184, 0.14);
-  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(134,139,148, 0.14);
+  border: 1px solid rgba(134,139,148, 0.4);
   color: var(--adm-muted);
 }
 
@@ -1322,10 +1322,10 @@
   align-items: center;
   width: fit-content;
   padding: 0.1rem 0.45rem;
-  border-radius: 6px;
+  border-radius: 8px;
   font-weight: 700;
-  color: #22d3ee;
-  background: rgba(34, 211, 238, 0.14);
+  color: #5cc8e4;
+  background: rgba(92,200,228, 0.14);
 }
 
 .adminPage__executionAt {
@@ -1334,13 +1334,13 @@
 }
 
 html:not(.app-theme-dark) .adminPage__executionDuration {
-  color: #0e7490;
+  color: #149bb8;
   background: rgba(14, 116, 144, 0.1);
 }
 
 /* Box-shaped status badges in RSS feeds (override global pill radius). */
 .adminPage__rssWorkspace .adminPage__statusPill {
-  border-radius: 4px;
+  border-radius: 6px;
   justify-content: center;
   min-width: 5.6rem;
   padding: 0.28rem 0.6rem;
@@ -1372,31 +1372,31 @@ html:not(.app-theme-dark) .adminPage__executionDuration {
 }
 
 html.app-theme-dark .adminPage__kebabBtn {
-  background: #334155;
-  border-color: #475569;
-  color: #cbd5e1;
+  background: #2a2b30;
+  border-color: #50555f;
+  color: #d4d6db;
 }
 
 html.app-theme-dark .adminPage__kebabBtn:hover:not(:disabled) {
-  background: #475569;
-  color: #f1f5f9;
-  border-color: rgba(28, 176, 212, 0.35);
+  background: #50555f;
+  color: #eeeff1;
+  border-color: rgba(134,139,148, 0.35);
 }
 
 html.app-theme-dark .adminPage__kebabBtn[aria-expanded="true"] {
-  background: rgba(28, 176, 212, 0.2);
+  background: rgba(28,176,212, 0.2);
 }
 
 html.app-theme-dark .adminPage__actionBtn {
-  background: #334155;
+  background: #2a2b30;
 }
 
 html.app-theme-dark .adminPage__actionBtn--extract:hover:not(:disabled) {
-  background: rgba(34, 211, 238, 0.28);
+  background: rgba(92,200,228, 0.28);
 }
 
 html.app-theme-dark .adminPage__actionBtn--edit:hover:not(:disabled) {
-  background: rgba(148, 163, 184, 0.28);
+  background: rgba(134,139,148, 0.28);
 }
 
 html.app-theme-dark .adminPage__actionBtn--archive:hover:not(:disabled) {
@@ -1414,26 +1414,26 @@ html.app-theme-dark .adminPage__actionBtn--restore:hover:not(:disabled) {
 /* Portaled menus render on document.body — use explicit colors (not --adm-card). */
 html.app-theme-dark .adminPage__rowMenu,
 html.app-theme-dark .adminPage__rowMenu--portal {
-  background: #1e293b;
-  border-color: rgba(148, 163, 184, 0.25);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.45);
+  background: #141518;
+  border-color: rgba(134,139,148, 0.25);
+  box-shadow: 0 10px 30px rgba(11,11,12, 0.45);
 }
 
 html.app-theme-dark .adminPage__rowMenuItem {
-  color: #f1f5f9;
+  color: #eeeff1;
 }
 
 html.app-theme-dark .adminPage__rowMenuItem:hover:not(:disabled) {
-  background: rgba(28, 176, 212, 0.2);
+  background: rgba(28,176,212, 0.2);
 }
 
 html.app-theme-dark .adminPage__rowMenuItem--extract {
-  color: #22d3ee;
+  color: #5cc8e4;
 }
 
 html.app-theme-dark .adminPage__rowMenuItem--extract:hover:not(:disabled) {
-  background: rgba(34, 211, 238, 0.14);
-  color: #67e8f9;
+  background: rgba(92,200,228, 0.14);
+  color: #8adcef;
 }
 
 html.app-theme-dark .adminPage__rowMenuItem--restore {
@@ -1455,40 +1455,40 @@ html.app-theme-dark .adminPage__rowMenuItem--danger:hover:not(:disabled) {
 }
 
 html.app-theme-dark .adminPage__table tbody tr:hover .adminPage__td {
-  background: #334155;
+  background: #2a2b30;
 }
 
 html.app-theme-dark .adminPage__table tbody tr:hover .adminPage__td--actionsSticky {
-  background: #334155;
+  background: #2a2b30;
 }
 
 html:not(.app-theme-dark) .adminPage__th {
-  background: #f1f5f9;
+  background: #eeeff1;
 }
 
 html:not(.app-theme-dark) .adminPage__table thead .adminPage__th--actionsSticky {
-  background: #f1f5f9;
+  background: #eeeff1;
 }
 
 html:not(.app-theme-dark) .adminPage__td--actionsSticky {
-  background: #f8f8fc;
+  background: #f6f7f8;
 }
 
 html:not(.app-theme-dark) .adminPage__table tbody tr:hover .adminPage__td--actionsSticky {
-  background: #f8fafc;
+  background: #f6f7f8;
 }
 
 html:not(.app-theme-dark) .adminPage__rssToolbar,
 html:not(.app-theme-dark) .adminPage__rssLogsToolbar {
-  background: #f8fafc;
+  background: #f6f7f8;
 }
 
 html:not(.app-theme-dark) .adminPage__dataFilters {
-  background: #f8f8fc;
+  background: #f6f7f8;
 }
 
 html:not(.app-theme-dark) .adminPage__rssWorkspace .adminPage__tableWrap {
-  background: #f8f8fc;
+  background: #f6f7f8;
 }
 
 html:not(.app-theme-dark) .adminPage__logsFilter select,
@@ -1510,20 +1510,20 @@ html:not(.app-theme-dark) .adminPage__linksFilter select {
 }
 
 html:not(.app-theme-dark) .adminPage__discoveryProgressTrack {
-  background: #e2e8f0;
+  background: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .adminPage__table tbody tr:hover .adminPage__td {
-  background: #f8fafc;
+  background: #f6f7f8;
 }
 
 html:not(.app-theme-dark) .adminPage__itemsExpandRow .adminPage__td {
-  background: #f1f5f9;
+  background: #eeeff1;
 }
 
 html:not(.app-theme-dark) .adminPage__itemsDropdown {
   background: #ffffff;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 10px 24px rgba(11,11,12, 0.16);
 }
 
 html:not(.app-theme-dark) .adminPage__itemsTable {
@@ -1531,20 +1531,20 @@ html:not(.app-theme-dark) .adminPage__itemsTable {
 }
 
 html:not(.app-theme-dark) .adminPage__itemsTable tbody tr:hover td {
-  background: #f8fafc;
+  background: #f6f7f8;
 }
 
 html:not(.app-theme-dark) .adminPage__actionBtn[data-tooltip]::after {
-  background: #0f172a;
-  color: #f8fafc;
+  background: #0b0b0c;
+  color: #f6f7f8;
 }
 
 html:not(.app-theme-dark) .adminPage__actionBtn--extract {
-  color: #0891b2;
+  color: #149bb8;
 }
 
 html:not(.app-theme-dark) .adminPage__actionBtn--extract:hover:not(:disabled) {
-  color: #0e7490;
+  color: #149bb8;
   background: rgba(8, 145, 178, 0.1);
 }
 
@@ -1567,32 +1567,32 @@ html:not(.app-theme-dark) .adminPage__actionBtn--archive:hover:not(:disabled) {
 
 html:not(.app-theme-dark) .adminPage__kebabBtn {
   background: #fff;
-  border-color: #e5e7eb;
-  color: #64748b;
+  border-color: #e3e5e8;
+  color: #646973;
 }
 
 html:not(.app-theme-dark) .adminPage__kebabBtn:hover:not(:disabled) {
-  background: #f8fafc;
-  color: #1f2937;
-  border-color: rgba(28, 176, 212, 0.35);
+  background: #f6f7f8;
+  color: #16181b;
+  border-color: rgba(134,139,148, 0.35);
 }
 
 html:not(.app-theme-dark) .adminPage__rowMenu {
   background: #fff;
-  border-color: #e5e7eb;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  border-color: #e3e5e8;
+  box-shadow: 0 10px 30px rgba(11,11,12, 0.12);
 }
 
 html:not(.app-theme-dark) .adminPage__rowMenuItem {
-  color: #1f2937;
+  color: #16181b;
 }
 
 html:not(.app-theme-dark) .adminPage__rowMenuItem:hover:not(:disabled) {
-  background: rgba(28, 176, 212, 0.14);
+  background: rgba(28,176,212, 0.14);
 }
 
 html:not(.app-theme-dark) .adminPage__rowMenuItem--extract {
-  color: #0891b2;
+  color: #149bb8;
 }
 
 html:not(.app-theme-dark) .adminPage__rowMenuItem--restore {
@@ -1675,7 +1675,7 @@ html:not(.app-theme-dark) .adminPage__rowMenuItem--danger {
 .adminPage__discoveryDialogHint {
   margin: 0 0 1rem;
   font-size: 0.875rem;
-  color: var(--adm-muted, var(--main-text-muted, #64748b));
+  color: var(--adm-muted, var(--main-text-muted, #646973));
   line-height: 1.45;
 }
 
@@ -1683,10 +1683,10 @@ html:not(.app-theme-dark) .adminPage__rowMenuItem--danger {
   margin: 0 0 1rem;
   padding: 1rem;
   border-radius: 8px;
-  border: 1px dashed var(--adm-border, #e2e8f0);
+  border: 1px dashed var(--adm-border, #e3e5e8);
   text-align: center;
   font-size: 0.875rem;
-  color: var(--adm-muted, var(--main-text-muted, #64748b));
+  color: var(--adm-muted, var(--main-text-muted, #646973));
 }
 
 .adminPage__discoveryFeedListWrap {
@@ -1694,7 +1694,7 @@ html:not(.app-theme-dark) .adminPage__rowMenuItem--danger {
   flex-direction: column;
   gap: 0;
   margin-bottom: 0.25rem;
-  border: 1px solid var(--adm-border, #e2e8f0);
+  border: 1px solid var(--adm-border, #e3e5e8);
   border-radius: 8px;
   overflow: hidden;
   max-height: min(20rem, 50vh);
@@ -1708,12 +1708,12 @@ html:not(.app-theme-dark) .adminPage__rowMenuItem--danger {
   cursor: pointer;
   user-select: none;
   font-size: 0.875rem;
-  color: var(--adm-text, var(--main-text-color, #1f2937));
+  color: var(--adm-text, var(--main-text-color, #16181b));
 }
 
 .adminPage__discoveryFeedRow--all {
-  border-bottom: 1px solid var(--adm-border, #e2e8f0);
-  background: rgba(148, 163, 184, 0.06);
+  border-bottom: 1px solid var(--adm-border, #e3e5e8);
+  background: rgba(134,139,148, 0.06);
   font-weight: 600;
 }
 
@@ -1733,7 +1733,7 @@ html:not(.app-theme-dark) .adminPage__rowMenuItem--danger {
 .adminPage__discoveryFeedCount {
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--adm-muted, var(--main-text-muted, #64748b));
+  color: var(--adm-muted, var(--main-text-muted, #646973));
 }
 
 .adminPage__discoveryPresetActions {
@@ -1746,17 +1746,17 @@ html:not(.app-theme-dark) .adminPage__rowMenuItem--danger {
 .adminPage__discoveryPresetBtn {
   height: 1.7rem;
   padding: 0 0.5rem;
-  border: 1px solid var(--adm-border, #e2e8f0);
-  border-radius: 6px;
+  border: 1px solid var(--adm-border, #e3e5e8);
+  border-radius: 8px;
   background: transparent;
-  color: var(--adm-text, var(--main-text-color, #1f2937));
+  color: var(--adm-text, var(--main-text-color, #16181b));
   font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .adminPage__discoveryPresetBtn:hover:not(:disabled) {
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(134,139,148, 0.12);
 }
 
 .adminPage__discoveryPresetBtn:disabled {
@@ -1772,7 +1772,7 @@ html:not(.app-theme-dark) .adminPage__rowMenuItem--danger {
 }
 
 .adminPage__discoveryFeedList li {
-  border-bottom: 1px solid var(--adm-border, #e2e8f0);
+  border-bottom: 1px solid var(--adm-border, #e3e5e8);
 }
 
 .adminPage__discoveryFeedList li:last-child {
@@ -1780,7 +1780,7 @@ html:not(.app-theme-dark) .adminPage__rowMenuItem--danger {
 }
 
 .adminPage__discoveryFeedRow:hover {
-  background: rgba(148, 163, 184, 0.06);
+  background: rgba(134,139,148, 0.06);
 }
 
 .adminPage__discoveryFeedRowWrap {
@@ -1800,16 +1800,16 @@ html:not(.app-theme-dark) .adminPage__rowMenuItem--danger {
   width: 1.9rem;
   height: 1.9rem;
   margin-right: 0.45rem;
-  border: 1px solid var(--adm-border, #e2e8f0);
-  border-radius: 6px;
+  border: 1px solid var(--adm-border, #e3e5e8);
+  border-radius: 8px;
   background: transparent;
-  color: var(--adm-muted, var(--main-text-muted, #64748b));
+  color: var(--adm-muted, var(--main-text-muted, #646973));
   cursor: pointer;
 }
 
 .adminPage__discoveryFeedExpandBtn:hover:not(:disabled) {
-  color: var(--adm-text, var(--main-text-color, #1f2937));
-  background: rgba(148, 163, 184, 0.12);
+  color: var(--adm-text, var(--main-text-color, #16181b));
+  background: rgba(134,139,148, 0.12);
 }
 
 .adminPage__discoveryFeedExpandBtn:disabled {
@@ -1840,7 +1840,7 @@ html:not(.app-theme-dark) .adminPage__rowMenuItem--danger {
   margin: 0;
   padding: 0.35rem 0.5rem;
   font-size: 0.75rem;
-  color: var(--adm-muted, var(--main-text-muted, #64748b));
+  color: var(--adm-muted, var(--main-text-muted, #646973));
 }
 
 .adminPage__discoveryItemsStatus--loading {
@@ -1870,12 +1870,12 @@ html:not(.app-theme-dark) .adminPage__rowMenuItem--danger {
   align-items: center;
   gap: 0.65rem;
   padding: 0.4rem 0.5rem;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
 }
 
 .adminPage__discoveryItemRow:hover {
-  background: rgba(148, 163, 184, 0.06);
+  background: rgba(134,139,148, 0.06);
 }
 
 .adminPage__discoveryItemRow input[type="checkbox"] {
@@ -1893,18 +1893,38 @@ html:not(.app-theme-dark) .adminPage__rowMenuItem--danger {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--adm-muted, var(--main-text-muted, #64748b));
+  color: var(--adm-muted, var(--main-text-muted, #646973));
   font-size: 0.8125rem;
 }
 
 html.app-theme-dark .adminPage__discoveryFeedRow--all {
-  background: rgba(148, 163, 184, 0.08);
+  background: rgba(134,139,148, 0.08);
 }
 
 html.app-theme-dark .adminPage__discoveryFeedRow:hover {
-  background: rgba(148, 163, 184, 0.1);
+  background: rgba(134,139,148, 0.1);
 }
 
 html.app-theme-dark .adminPage__discoveryItemRow:hover {
-  background: rgba(148, 163, 184, 0.1);
+  background: rgba(134,139,148, 0.1);
+}
+
+/* Feed type selector and intake-filter note (RSS intake filter) */
+.adminPage__feedType {
+  display: block;
+  margin-top: 6px;
+  max-width: 100%;
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--ds-border, #2a2b30);
+  background: var(--ds-raised, transparent);
+  color: inherit;
+}
+.adminPage__feedItemSkip {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--ds-text-tertiary, #868b94);
 }

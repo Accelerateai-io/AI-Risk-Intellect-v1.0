@@ -10,7 +10,7 @@
   background: var(--main-auth-button-color, #1cb0d4);
   cursor: pointer;
   border-radius: var(--ui-border-radius, 5px);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 2px rgba(11,11,12, 0.08);
 }
 
 .usersPage__inviteBtn:hover {
@@ -19,7 +19,7 @@
 
 .usersPage__inviteBtn:focus-visible {
   outline: none;
-  box-shadow: var(--main-auth-focus-ring-shadow, 0 0 0 2px rgba(28, 176, 212, 0.35));
+  box-shadow: var(--main-auth-focus-ring-shadow, 0 0 0 2px rgba(28,176,212, 0.35));
 }
 
 .usersPage__inviteBtn:disabled {
@@ -35,16 +35,16 @@
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(11,11,12, 0.45);
 }
 
 .usersPage__dialog {
   width: 100%;
   max-width: 600px;
   background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.18);
-  border: 1px solid rgba(28, 176, 212, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 18px 50px rgba(11,11,12, 0.18);
+  border: 1px solid rgba(134,139,148, 0.15);
 }
 
 .usersPage__dialogHead {
@@ -52,14 +52,14 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.1rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e3e5e8;
 }
 
 .usersPage__dialogTitle {
   margin: 0;
   font-size: 1.1rem;
   font-weight: 600;
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
 }
 
 /* Dialog header close (X): neutral — Cancel/Close use .usersPage__btn--logoutTone */
@@ -71,21 +71,21 @@
   height: 2rem;
   border: none;
   border-radius: 8px;
-  background: #f1f5f9;
-  color: #64748b;
+  background: #eeeff1;
+  color: #646973;
   cursor: pointer;
 }
 
 .usersPage__dialogClose:hover:not(:disabled) {
-  background: #e2e8f0;
-  color: #475569;
+  background: #e3e5e8;
+  color: #50555f;
 }
 
 .usersPage__dialogClose:focus-visible {
   outline: none;
   box-shadow: var(
     --main-auth-focus-ring-shadow,
-    0 0 0 2px rgba(28, 176, 212, 0.35)
+    0 0 0 2px rgba(28,176,212, 0.35)
   );
 }
 
@@ -104,7 +104,7 @@
 .usersPage__label {
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--main-text-label, #475569);
+  color: var(--main-text-label, #50555f);
 }
 
 .usersPage__label--withIcon {
@@ -115,7 +115,7 @@
 
 .usersPage__labelIcon {
   flex-shrink: 0;
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
 }
 
 .usersPage__input {
@@ -125,20 +125,20 @@
   height: 40px;
   padding: 0 0.75rem;
   font-size: 0.9rem;
-  border: 1px solid rgba(28, 176, 212, 0.25);
+  border: 1px solid rgba(134,139,148, 0.25);
   border-radius: var(--ui-border-radius, 5px);
   background: #fff;
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
 }
 
 .usersPage__input::placeholder {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 .usersPage__input--readonly,
 .usersPage__input:read-only {
-  background: #f8fafc;
-  color: var(--main-text-muted, #64748b);
+  background: #f6f7f8;
+  color: var(--main-text-muted, #646973);
   cursor: default;
 }
 
@@ -169,16 +169,16 @@ textarea.usersPage__textarea {
   line-height: 1.45;
   font-family: inherit;
   resize: none;
-  border: 1px solid rgba(28, 176, 212, 0.25);
+  border: 1px solid rgba(134,139,148, 0.25);
   border-radius: var(--ui-border-radius, 5px);
   background: #fff;
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
 }
 
 textarea.usersPage__textarea:focus {
   outline: none;
   border-color: var(--main-auth-button-color, #1cb0d4);
-  box-shadow: var(--main-auth-focus-ring-shadow, 0 0 0 2px rgba(28, 176, 212, 0.35));
+  box-shadow: var(--main-auth-focus-ring-shadow, 0 0 0 2px rgba(28,176,212, 0.35));
 }
 
 .usersPage__dialogActions {
@@ -198,14 +198,14 @@ textarea.usersPage__textarea:focus {
   align-items: center;
   gap: 0.75rem;
   font-size: 0.8125rem;
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
   margin-bottom: 0.35rem;
 }
 
 .usersPage__uploadProgressTrack {
   height: 6px;
   border-radius: 999px;
-  background: #e5e7eb;
+  background: #e3e5e8;
   overflow: hidden;
 }
 
@@ -242,10 +242,10 @@ textarea.usersPage__textarea:focus {
   gap: 0.35rem;
   min-height: 7.5rem;
   padding: 1rem 0.85rem;
-  border: 1.5px dashed rgba(28, 176, 212, 0.35);
+  border: 1.5px dashed rgba(134,139,148, 0.35);
   border-radius: 8px;
-  background: #f8fafc;
-  color: var(--main-text-muted, #64748b);
+  background: #f6f7f8;
+  color: var(--main-text-muted, #646973);
   text-align: center;
   cursor: pointer;
   transition:
@@ -255,19 +255,19 @@ textarea.usersPage__textarea:focus {
 }
 
 .usersPage__fileDrop:hover:not(.usersPage__fileDrop--disabled) {
-  border-color: rgba(28, 176, 212, 0.55);
-  background: #f1f5f9;
+  border-color: rgba(134,139,148, 0.55);
+  background: #eeeff1;
 }
 
 .usersPage__fileDrop:focus-visible {
   outline: none;
   border-color: var(--main-auth-button-color, #1cb0d4);
-  box-shadow: var(--main-auth-focus-ring-shadow, 0 0 0 2px rgba(28, 176, 212, 0.35));
+  box-shadow: var(--main-auth-focus-ring-shadow, 0 0 0 2px rgba(28,176,212, 0.35));
 }
 
 .usersPage__fileDrop--active {
   border-color: var(--main-auth-button-color, #1cb0d4);
-  background: rgba(28, 176, 212, 0.06);
+  background: rgba(28,176,212, 0.06);
 }
 
 .usersPage__fileDrop--hasFile {
@@ -284,32 +284,32 @@ textarea.usersPage__textarea:focus {
 }
 
 .usersPage__fileDropIcon--selected {
-  color: #0f766e;
+  color: #149bb8;
 }
 
 .usersPage__fileDropPrompt {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
 }
 
 .usersPage__fileDropName {
   max-width: 100%;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
   word-break: break-word;
 }
 
 .usersPage__fileDropMeta {
   font-size: 0.78rem;
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
 }
 
 .usersPage__fileDropHint,
 .usersPage__fileDropAction {
   font-size: 0.78rem;
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
 }
 
 .usersPage__fileDropAction {
@@ -336,12 +336,12 @@ textarea.usersPage__textarea:focus {
 
 .usersPage__btn--ghost {
   background: #fff;
-  border-color: #e5e7eb;
-  color: var(--main-text-color, #1f2937);
+  border-color: #e3e5e8;
+  color: var(--main-text-color, #16181b);
 }
 
 .usersPage__btn--ghost:hover:not(:disabled) {
-  background: #f8fafc;
+  background: #f6f7f8;
 }
 
 /* Same tones as .mainLayout__dropdownItem--logout */
@@ -374,11 +374,11 @@ textarea.usersPage__textarea:focus {
 
 /* Invite dialog: match articles toolbar tint */
 .usersPage__btn--primary.usersPage__btn--inviteSend {
-  background: #1cb0d4a9;
+  background: #1cb0d4d9;
 }
 
 .usersPage__btn--primary.usersPage__btn--inviteSend:hover:not(:disabled) {
-  background: #1cb0d4cc;
+  background: #149bb8;
 }
 
 .usersPage__spinner {
@@ -392,48 +392,48 @@ textarea.usersPage__textarea:focus {
 }
 
 html.app-theme-dark .usersPage__dialog {
-  background: #1e293b;
-  border-color: rgba(148, 163, 184, 0.25);
+  background: #141518;
+  border-color: rgba(134,139,148, 0.25);
 }
 
 html.app-theme-dark .usersPage__dialogHead {
-  border-bottom-color: rgba(148, 163, 184, 0.2);
+  border-bottom-color: rgba(134,139,148, 0.2);
 }
 
 html.app-theme-dark .usersPage__dialogTitle {
-  color: #f1f5f9;
+  color: #eeeff1;
 }
 
 html.app-theme-dark .usersPage__label {
-  color: #cbd5e1;
+  color: #d4d6db;
 }
 
 html.app-theme-dark .usersPage__detailLabel {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 html.app-theme-dark .usersPage__label--inline {
-  color: #e2e8f0;
+  color: #e3e5e8;
 }
 
 html.app-theme-dark .usersPage__btn--ghost {
-  background: #334155;
-  border-color: #475569;
-  color: #f1f5f9;
+  background: #2a2b30;
+  border-color: #50555f;
+  color: #eeeff1;
 }
 
 html.app-theme-dark .usersPage__btn--ghost:hover:not(:disabled) {
-  background: #475569;
+  background: #50555f;
 }
 
 html.app-theme-dark .usersPage__dialogClose {
-  color: #cbd5e1;
-  background: rgba(148, 163, 184, 0.18);
+  color: #d4d6db;
+  background: rgba(134,139,148, 0.18);
 }
 
 html.app-theme-dark .usersPage__dialogClose:hover:not(:disabled) {
-  color: #f1f5f9;
-  background: rgba(148, 163, 184, 0.28);
+  color: #eeeff1;
+  background: rgba(134,139,148, 0.28);
 }
 
 html.app-theme-dark .usersPage__btn--logoutTone {
@@ -468,9 +468,9 @@ html.app-theme-dark .usersPage__btn--logoutTone:hover:not(:disabled) {
   height: 40px;
   box-sizing: border-box;
   padding: 3px;
-  border-radius: 7px;
-  background: rgba(28, 176, 212, 0.08);
-  border: 1px solid rgba(28, 176, 212, 0.18);
+  border-radius: 8px;
+  background: rgba(28,176,212, 0.08);
+  border: 1px solid rgba(134,139,148, 0.18);
 }
 
 .usersPage__tab {
@@ -482,30 +482,30 @@ html.app-theme-dark .usersPage__btn--logoutTone:hover:not(:disabled) {
   min-height: 0;
   padding: 0 0.6rem;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   font: inherit;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
   background: transparent;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .usersPage__tab:hover {
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
   background: rgba(255, 255, 255, 0.65);
 }
 
 .usersPage__tab:focus-visible {
   outline: none;
-  box-shadow: var(--main-auth-focus-ring-shadow, 0 0 0 2px rgba(28, 176, 212, 0.35));
+  box-shadow: var(--main-auth-focus-ring-shadow, 0 0 0 2px rgba(28,176,212, 0.35));
 }
 
 .usersPage__tab--selected {
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
   background: #fff;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 2px rgba(11,11,12, 0.08);
 }
 
 .usersPage__tabCount {
@@ -519,13 +519,13 @@ html.app-theme-dark .usersPage__btn--logoutTone:hover:not(:disabled) {
   font-weight: 700;
   line-height: 1.15;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.08);
+  background: rgba(11,11,12, 0.08);
   color: inherit;
   white-space: nowrap;
 }
 
 .usersPage__tab--selected .usersPage__tabCount {
-  background: rgba(28, 176, 212, 0.15);
+  background: rgba(28,176,212, 0.15);
   color: var(--main-auth-button-color, #1cb0d4);
 }
 
@@ -542,7 +542,7 @@ html.app-theme-dark .usersPage__btn--logoutTone:hover:not(:disabled) {
   left: 0.65rem;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
   pointer-events: none;
 }
 
@@ -552,27 +552,27 @@ html.app-theme-dark .usersPage__btn--logoutTone:hover:not(:disabled) {
   height: 40px;
   box-sizing: border-box;
   font-size: 0.9rem;
-  border: 1px solid rgba(28, 176, 212, 0.25);
+  border: 1px solid rgba(134,139,148, 0.25);
   border-radius: var(--ui-border-radius, 5px);
   background: #fff;
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
 }
 
 .usersPage__searchInput::placeholder {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 .usersPage__tableCard {
   background: #fff;
-  border: 1px solid rgba(28, 176, 212, 0.15);
-  border-radius: 10px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(134,139,148, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(11,11,12, 0.06);
   /* visible so row action menus are not clipped; corner radius still reads from border + bg */
   overflow: visible;
 }
 
 .usersPage__pager.dtPagination {
-  border-top-color: rgba(28, 176, 212, 0.15);
+  border-top-color: rgba(134,139,148, 0.15);
   border-radius: 0 0 9px 9px;
 }
 
@@ -591,19 +591,19 @@ html.app-theme-dark .usersPage__btn--logoutTone:hover:not(:disabled) {
   padding: 0.65rem 1rem;
   text-align: left;
   vertical-align: middle;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e3e5e8;
   font-size: 14px;
 }
 
 .usersPage__table th {
   font-weight: 600;
-  color: var(--main-text-label, #475569);
-  background: #f8fafc;
+  color: var(--main-text-label, #50555f);
+  background: #f6f7f8;
   white-space: nowrap;
 }
 
 .usersPage__table tbody tr:hover {
-  background: #f8fafc;
+  background: #f6f7f8;
 }
 
 .usersPage__table tbody tr:last-child td {
@@ -640,7 +640,7 @@ html.app-theme-dark .usersPage__btn--logoutTone:hover:not(:disabled) {
   letter-spacing: 0.02em;
   color: #fff;
   background: var(--main-auth-button-color, #1cb0d4);
-  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 0 0 1px rgba(11,11,12, 0.06);
 }
 
 .usersPage__nameText {
@@ -652,7 +652,7 @@ html.app-theme-dark .usersPage__btn--logoutTone:hover:not(:disabled) {
   font-weight: 400;
   font-size: 14px;
   line-height: 1.35;
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
 }
 
 .usersPage__emailLink {
@@ -674,7 +674,7 @@ html.app-theme-dark .usersPage__btn--logoutTone:hover:not(:disabled) {
 }
 
 .usersPage__cellMuted {
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
   white-space: nowrap;
   font-size: 14px;
 }
@@ -684,7 +684,7 @@ html.app-theme-dark .usersPage__btn--logoutTone:hover:not(:disabled) {
   padding: 0.2rem 0.5rem;
   font-size: 14px;
   font-weight: 600;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .usersPage__badge--active {
@@ -703,8 +703,8 @@ html.app-theme-dark .usersPage__btn--logoutTone:hover:not(:disabled) {
 }
 
 .usersPage__badge--acctCompleted {
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: #e9f7fb;
+  color: #149bb8;
 }
 
 .usersPage__badge--acctExpired {
@@ -719,7 +719,7 @@ html.app-theme-dark .usersPage__btn--logoutTone:hover:not(:disabled) {
   justify-content: center;
   gap: 0.75rem;
   padding: 2.5rem 1.5rem;
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
   font-size: 0.95rem;
 }
 
@@ -732,69 +732,69 @@ html.app-theme-dark .usersPage__btn--logoutTone:hover:not(:disabled) {
 }
 
 html.app-theme-dark .usersPage__tabs {
-  background: rgba(28, 176, 212, 0.12);
-  border-color: rgba(148, 163, 184, 0.25);
+  background: rgba(28,176,212, 0.12);
+  border-color: rgba(134,139,148, 0.25);
 }
 
 html.app-theme-dark .usersPage__tab {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 html.app-theme-dark .usersPage__tab:hover {
-  color: #f1f5f9;
-  background: rgba(51, 65, 85, 0.6);
+  color: #eeeff1;
+  background: rgba(42,43,48, 0.6);
 }
 
 html.app-theme-dark .usersPage__tab--selected {
-  color: #f1f5f9;
-  background: #334155;
+  color: #eeeff1;
+  background: #2a2b30;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 html.app-theme-dark .usersPage__tabCount {
-  background: rgba(148, 163, 184, 0.2);
+  background: rgba(134,139,148, 0.2);
 }
 
 html.app-theme-dark .usersPage__tab--selected .usersPage__tabCount {
-  background: rgba(28, 176, 212, 0.25);
-  color: #67e8f9;
+  background: rgba(28,176,212, 0.25);
+  color: #8adcef;
 }
 
 html.app-theme-dark .usersPage__searchInput {
-  background: #0f172a;
-  border-color: rgba(148, 163, 184, 0.35);
-  color: #f1f5f9;
+  background: #0b0b0c;
+  border-color: rgba(134,139,148, 0.35);
+  color: #eeeff1;
 }
 
 html.app-theme-dark .usersPage__tableCard {
-  background: #1e293b;
-  border-color: rgba(148, 163, 184, 0.25);
+  background: #141518;
+  border-color: rgba(134,139,148, 0.25);
 }
 
 html.app-theme-dark .usersPage__pager.dtPagination {
-  border-top-color: rgba(148, 163, 184, 0.2);
+  border-top-color: rgba(134,139,148, 0.2);
 }
 
 html.app-theme-dark .usersPage__table th {
-  background: #0f172a;
-  color: #cbd5e1;
+  background: #0b0b0c;
+  color: #d4d6db;
 }
 
 html.app-theme-dark .usersPage__table th,
 html.app-theme-dark .usersPage__table td {
-  border-bottom-color: rgba(148, 163, 184, 0.2);
+  border-bottom-color: rgba(134,139,148, 0.2);
 }
 
 html.app-theme-dark .usersPage__table tbody tr:hover {
-  background: #334155;
+  background: #2a2b30;
 }
 
 html.app-theme-dark .usersPage__nameText {
-  color: #f1f5f9;
+  color: #eeeff1;
 }
 
 html.app-theme-dark .usersPage__avatar {
-  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.25);
+  box-shadow: 0 0 0 1px rgba(134,139,148, 0.25);
 }
 
 html.app-theme-dark .usersPage__badge--active {
@@ -813,13 +813,13 @@ html.app-theme-dark .usersPage__badge--acctPending {
 }
 
 html.app-theme-dark .usersPage__badge--acctCompleted {
-  background: rgba(59, 130, 246, 0.2);
-  color: #93c5fd;
+  background: rgba(28,176,212, 0.2);
+  color: #8adcef;
 }
 
 html.app-theme-dark .usersPage__badge--acctExpired {
-  background: rgba(148, 163, 184, 0.15);
-  color: #cbd5e1;
+  background: rgba(134,139,148, 0.15);
+  color: #d4d6db;
 }
 
 .usersPage__thActions {
@@ -846,17 +846,17 @@ html.app-theme-dark .usersPage__badge--acctExpired {
   width: 2.25rem;
   height: 2.25rem;
   padding: 0;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
+  border: 1px solid #e3e5e8;
+  border-radius: 8px;
   background: #fff;
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
   cursor: pointer;
 }
 
 .usersPage__kebabBtn:hover {
-  background: #f8fafc;
-  color: var(--main-text-color, #1f2937);
-  border-color: rgba(28, 176, 212, 0.35);
+  background: #f6f7f8;
+  color: var(--main-text-color, #16181b);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 .usersPage__kebabBtn[aria-expanded="true"] {
@@ -868,9 +868,9 @@ html.app-theme-dark .usersPage__badge--acctExpired {
 .usersPage__kebabBtn:disabled:hover {
   opacity: 0.45;
   cursor: not-allowed;
-  background: #f8fafc;
-  color: #94a3b8;
-  border-color: #e5e7eb;
+  background: #f6f7f8;
+  color: var(--ds-muted, #a1a5ad);
+  border-color: #e3e5e8;
 }
 
 .usersPage__rowMenu {
@@ -881,9 +881,9 @@ html.app-theme-dark .usersPage__badge--acctExpired {
   min-width: 11rem;
   padding: 0.25rem 0.2rem;
   background: #fff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e3e5e8;
   border-radius: 8px;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 10px 30px rgba(11,11,12, 0.12);
 }
 
 /* Portaled to document.body so overflow on .usersPage__tableScroll does not clip the menu */
@@ -905,25 +905,25 @@ html.app-theme-dark .usersPage__badge--acctExpired {
   width: 100%;
   padding: 0.4rem 0.65rem;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   font: inherit;
   font-size: 14px;
   font-weight: 500;
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
   text-align: left;
   cursor: pointer;
 }
 
 /* Match .mainLayout__dropdownItem:hover (e.g. My account) */
 .usersPage__rowMenuItem:hover:not(:disabled) {
-  background: rgba(28, 176, 212, 0.2);
+  background: rgba(28,176,212, 0.2);
 }
 
 .usersPage__rowMenuItem:disabled {
   opacity: 0.45;
   cursor: not-allowed;
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
 }
 
 .usersPage__rowMenuItem:disabled:hover {
@@ -964,7 +964,7 @@ html.app-theme-dark .usersPage__badge--acctExpired {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
 }
 
 .usersPage__detailLabel .usersPage__labelIcon {
@@ -974,7 +974,7 @@ html.app-theme-dark .usersPage__badge--acctExpired {
 .usersPage__detailList dd {
   margin: 0;
   font-size: 0.95rem;
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
   word-break: break-word;
 }
 
@@ -1020,7 +1020,7 @@ html.app-theme-dark .usersPage__badge--acctExpired {
   margin-top: 0.35rem;
   cursor: pointer;
   font-weight: 500;
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
 }
 
 .usersPage__label--inline input[type="checkbox"] {
@@ -1030,36 +1030,36 @@ html.app-theme-dark .usersPage__badge--acctExpired {
 }
 
 html.app-theme-dark .usersPage__kebabBtn {
-  background: #334155;
-  border-color: #475569;
-  color: #cbd5e1;
+  background: #2a2b30;
+  border-color: #50555f;
+  color: #d4d6db;
 }
 
 html.app-theme-dark .usersPage__kebabBtn:hover {
-  background: #475569;
-  color: #f1f5f9;
+  background: #50555f;
+  color: #eeeff1;
 }
 
 html.app-theme-dark .usersPage__kebabBtn:disabled,
 html.app-theme-dark .usersPage__kebabBtn:disabled:hover {
   opacity: 0.45;
   cursor: not-allowed;
-  background: #1e293b;
-  color: #64748b;
-  border-color: #475569;
+  background: #141518;
+  color: #646973;
+  border-color: #50555f;
 }
 
 html.app-theme-dark .usersPage__rowMenu {
-  background: #1e293b;
-  border-color: rgba(148, 163, 184, 0.3);
+  background: #141518;
+  border-color: rgba(134,139,148, 0.3);
 }
 
 html.app-theme-dark .usersPage__rowMenuItem {
-  color: #f1f5f9;
+  color: #eeeff1;
 }
 
 html.app-theme-dark .usersPage__rowMenuItem:disabled {
-  color: #64748b;
+  color: #646973;
 }
 
 html.app-theme-dark .usersPage__rowMenuItem:disabled:hover {
@@ -1067,30 +1067,30 @@ html.app-theme-dark .usersPage__rowMenuItem:disabled:hover {
 }
 
 html.app-theme-dark .usersPage__detailList dd {
-  color: #f1f5f9;
+  color: #eeeff1;
 }
 
 /* Page shell + gaps when app dark theme does not match OS prefers-color-scheme */
 html.app-theme-dark .usersPage {
-  color: #cbd5e1;
+  color: #d4d6db;
 }
 
 html.app-theme-dark .usersPage__overlay {
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(11,11,12, 0.72);
 }
 
 html.app-theme-dark .usersPage__searchInput::placeholder {
-  color: #64748b;
+  color: #646973;
 }
 
 html.app-theme-dark .usersPage__input {
-  background: #0f172a;
-  border-color: rgba(148, 163, 184, 0.35);
-  color: #f1f5f9;
+  background: #0b0b0c;
+  border-color: rgba(134,139,148, 0.35);
+  color: #eeeff1;
 }
 
 html.app-theme-dark .usersPage__input::placeholder {
-  color: #64748b;
+  color: #646973;
 }
 
 html.app-theme-dark .usersPage__input:disabled {
@@ -1099,13 +1099,13 @@ html.app-theme-dark .usersPage__input:disabled {
 
 html.app-theme-dark .usersPage__input--readonly,
 html.app-theme-dark .usersPage__input:read-only {
-  background: #020617;
-  color: #94a3b8;
-  border-color: rgba(148, 163, 184, 0.22);
+  background: #0b0b0c;
+  color: var(--ds-muted, #a1a5ad);
+  border-color: rgba(134,139,148, 0.22);
 }
 
 html.app-theme-dark .usersPage__input.usersPage__select {
-  background-color: #0f172a;
+  background-color: #0b0b0c;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.65rem center;
@@ -1113,21 +1113,21 @@ html.app-theme-dark .usersPage__input.usersPage__select {
 }
 
 html.app-theme-dark .usersPage__input.usersPage__select:focus {
-  background-color: #0f172a;
+  background-color: #0b0b0c;
 }
 
 html.app-theme-dark textarea.usersPage__textarea {
-  background: #0f172a;
-  border-color: rgba(148, 163, 184, 0.35);
-  color: #f1f5f9;
+  background: #0b0b0c;
+  border-color: rgba(134,139,148, 0.35);
+  color: #eeeff1;
 }
 
 html.app-theme-dark .usersPage__table td {
-  color: #e2e8f0;
+  color: #e3e5e8;
 }
 
 html.app-theme-dark .usersPage__tableState {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 html.app-theme-dark .usersPage__tableState--error {
@@ -1135,11 +1135,11 @@ html.app-theme-dark .usersPage__tableState--error {
 }
 
 html.app-theme-dark .usersPage__detailList dt {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 html.app-theme-dark .usersPage__label--inline {
-  color: #e2e8f0;
+  color: #e3e5e8;
 }
 
 html.app-theme-dark .usersPage__label--inline input[type="checkbox"] {
@@ -1147,30 +1147,30 @@ html.app-theme-dark .usersPage__label--inline input[type="checkbox"] {
 }
 
 html.app-theme-dark .usersPage__labelIcon {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 html.app-theme-dark .usersPage__fileDrop {
-  background: #0f172a;
-  border-color: rgba(148, 163, 184, 0.35);
-  color: #94a3b8;
+  background: #0b0b0c;
+  border-color: rgba(134,139,148, 0.35);
+  color: var(--ds-muted, #a1a5ad);
 }
 
 html.app-theme-dark .usersPage__fileDrop:hover:not(.usersPage__fileDrop--disabled) {
-  background: #1e293b;
-  border-color: rgba(56, 189, 248, 0.45);
+  background: #141518;
+  border-color: rgba(134,139,148, 0.45);
 }
 
 html.app-theme-dark .usersPage__fileDrop--active {
-  background: rgba(56, 189, 248, 0.08);
-  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(92,200,228, 0.08);
+  border-color: rgba(134,139,148, 0.55);
 }
 
 html.app-theme-dark .usersPage__fileDropPrompt,
 html.app-theme-dark .usersPage__fileDropName {
-  color: #f1f5f9;
+  color: #eeeff1;
 }
 
 html.app-theme-dark .usersPage__fileDropIcon--selected {
-  color: #5eead4;
+  color: #8adcef;
 }

@@ -1,4 +1,4 @@
-import { and, count, desc, eq, inArray, ne } from "drizzle-orm";
+import { and, count, desc, eq, inArray, isNull, ne } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { ingestLinkItems } from "../../schema/ingestLinks/ingestLinkItems.js";
 import { ingestLinks } from "../../schema/ingestLinks/ingestLinks.js";
@@ -9,13 +9,15 @@ import {
   validateUrlBasic,
   UrlFetchError,
 } from "../../utils/fetchUtils.js";
-import { parseFeedItemLinks } from "./parseFeedItemLinks.js";
+import { parseFeedItems } from "./parseFeedItemLinks.js";
+import { INTAKE_MODES, type IntakeMode } from "./rssIntakeFilter.js";
 
 export type IngestLinkDto = {
   id: number;
   url: string;
   suggestedName: string | null;
   archived: boolean;
+  intakeMode: string;
   itemCount: number;
   createdAt: string;
   updatedAt: string;
@@ -25,6 +27,8 @@ export type IngestLinkItemDto = {
   id: number;
   ingestLinkId: number;
   url: string;
+  title: string | null;
+  skipReason: string | null;
   createdAt: string;
 };
 
@@ -100,6 +104,7 @@ function toDto(
     url: row.url,
     suggestedName: row.suggestedName ?? null,
     archived: row.archived,
+    intakeMode: row.intakeMode ?? "all",
     itemCount,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
@@ -111,6 +116,8 @@ function toItemDto(row: typeof ingestLinkItems.$inferSelect): IngestLinkItemDto 
     id: row.id,
     ingestLinkId: row.ingestLinkId,
     url: row.url,
+    title: row.title ?? null,
+    skipReason: row.skipReason ?? null,
     createdAt: row.createdAt.toISOString(),
   };
 }
@@ -214,6 +221,9 @@ export type ExtractedItemRef = {
   id: number;
   ingestLinkId: number;
   url: string;
+  title?: string | null;
+  summary?: string | null;
+  intakeMode?: string;
 };
 
 /** Resolve extracted item refs by selected item IDs on active (non-archived) feeds. */
@@ -230,6 +240,9 @@ export async function resolveExtractedItemRefsByIds(
       id: ingestLinkItems.id,
       ingestLinkId: ingestLinkItems.ingestLinkId,
       url: ingestLinkItems.url,
+      title: ingestLinkItems.title,
+      summary: ingestLinkItems.summary,
+      intakeMode: ingestLinks.intakeMode,
     })
     .from(ingestLinkItems)
     .innerJoin(ingestLinks, eq(ingestLinks.id, ingestLinkItems.ingestLinkId))
@@ -253,6 +266,9 @@ export async function resolveExtractedItemRefsByIds(
         id: row.id,
         ingestLinkId: row.ingestLinkId,
         url: normalizeUrl(row.url),
+        title: row.title,
+        summary: row.summary,
+        intakeMode: row.intakeMode,
       });
     } catch {
       // skip invalid stored URLs
@@ -281,6 +297,9 @@ export async function getExtractedItemRefsByIngestLinkIds(
       id: ingestLinkItems.id,
       ingestLinkId: ingestLinkItems.ingestLinkId,
       url: ingestLinkItems.url,
+      title: ingestLinkItems.title,
+      summary: ingestLinkItems.summary,
+      intakeMode: ingestLinks.intakeMode,
     })
     .from(ingestLinkItems)
     .innerJoin(ingestLinks, eq(ingestLinks.id, ingestLinkItems.ingestLinkId))
@@ -298,6 +317,9 @@ export async function getExtractedItemRefsByIngestLinkIds(
         id: row.id,
         ingestLinkId: row.ingestLinkId,
         url: normalizeUrl(row.url),
+        title: row.title,
+        summary: row.summary,
+        intakeMode: row.intakeMode,
       });
     } catch {
       // skip invalid stored URLs
@@ -475,9 +497,9 @@ export async function extractIngestLink(
 
   await validateIngestLinkUrl(current.url);
 
-  let itemUrls: string[];
+  let feedItems: Awaited<ReturnType<typeof parseFeedItems>>;
   try {
-    itemUrls = await parseFeedItemLinks(current.url);
+    feedItems = await parseFeedItems(current.url);
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     throw HttpError.badRequest(
@@ -485,6 +507,8 @@ export async function extractIngestLink(
     );
   }
 
+  const itemUrls = feedItems.map((item) => item.url);
+  const itemByUrl = new Map(feedItems.map((item) => [item.url, item]));
   const discovered = itemUrls.length;
 
   if (discovered === 0) {
@@ -515,7 +539,14 @@ export async function extractIngestLink(
       ? []
       : await db
           .insert(ingestLinkItems)
-          .values(newItemUrls.map((url) => ({ ingestLinkId: id, url })))
+          .values(
+            newItemUrls.map((url) => ({
+              ingestLinkId: id,
+              url,
+              title: itemByUrl.get(url)?.title ?? null,
+              summary: itemByUrl.get(url)?.summary ?? null,
+            })),
+          )
           .onConflictDoNothing({
             target: [ingestLinkItems.ingestLinkId, ingestLinkItems.url],
           })
@@ -523,6 +554,22 @@ export async function extractIngestLink(
 
   const inserted = insertedRows.length;
   const skipped = discovered - inserted;
+
+  // Links saved before headlines were kept: fill in the headline the feed still shows.
+  for (const url of existingSet) {
+    const item = itemByUrl.get(url);
+    if (!item?.title) continue;
+    await db
+      .update(ingestLinkItems)
+      .set({ title: item.title, summary: item.summary })
+      .where(
+        and(
+          eq(ingestLinkItems.ingestLinkId, id),
+          eq(ingestLinkItems.url, url),
+          isNull(ingestLinkItems.title),
+        ),
+      );
+  }
 
   const [countRow] = await db
     .select({ itemCount: count(ingestLinkItems.id) })
@@ -574,4 +621,39 @@ export async function restoreIngestLink(id: number): Promise<IngestLinkDto> {
     .where(eq(ingestLinkItems.ingestLinkId, id));
 
   return toDto(updated, Number(countRow?.itemCount ?? 0));
+}
+
+/** Set how links from a feed are queued (see rssIntakeFilter.ts). */
+export async function setIngestLinkIntakeMode(
+  id: number,
+  mode: string,
+): Promise<IngestLinkDto> {
+  if (!(INTAKE_MODES as readonly string[]).includes(mode)) {
+    throw HttpError.badRequest(`Intake mode must be one of: ${INTAKE_MODES.join(", ")}.`);
+  }
+  const [updated] = await db
+    .update(ingestLinks)
+    .set({ intakeMode: mode as IntakeMode, updatedAt: new Date() })
+    .where(eq(ingestLinks.id, id))
+    .returning();
+  if (!updated) {
+    throw HttpError.notFound("Ingest link not found.");
+  }
+  const [countRow] = await db
+    .select({ itemCount: count(ingestLinkItems.id) })
+    .from(ingestLinkItems)
+    .where(eq(ingestLinkItems.ingestLinkId, id));
+  return toDto(updated, Number(countRow?.itemCount ?? 0));
+}
+
+/** Record why the intake filter did not queue these links (shown on the RSS Feeds tab). */
+export async function markIngestLinkItemsSkipped(
+  skipped: Array<{ id: number; reason: string }>,
+): Promise<void> {
+  for (const item of skipped) {
+    await db
+      .update(ingestLinkItems)
+      .set({ skipReason: item.reason })
+      .where(eq(ingestLinkItems.id, item.id));
+  }
 }

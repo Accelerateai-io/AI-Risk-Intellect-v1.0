@@ -18,7 +18,7 @@ import {
 import { persistProcessingFailureRisk } from "../risks/processingFailure.service.js";
 
 /** Default skip window. Live runs use the Controls execution-time setting. */
-export const JOB_MAX_RUNTIME_MS = 5 * 60 * 1000;
+export const JOB_MAX_RUNTIME_MS = Number(process.env.JOB_MAX_RUNTIME_MS) || 5 * 60 * 1000; // our build sets 8 min (AIRI_PICKER=v9 adds ~1 min per article)
 
 export const JOB_TIMEOUT_SKIP_REASON =
   "Skipped because this URL took more than 5 minutes without finishing — it was taking too long.";

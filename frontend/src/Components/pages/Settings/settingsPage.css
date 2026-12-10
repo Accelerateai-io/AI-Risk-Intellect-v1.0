@@ -1,14 +1,14 @@
 .settingsPage {
   --page-header-title-color: var(--set-text);
   --page-header-subtitle-color: var(--set-muted);
-  --set-surface: #0f1419;
-  --set-card: #151b24;
-  --set-border: rgba(148, 163, 184, 0.12);
-  --set-text: #f8fafc;
-  --set-muted: #94a3b8;
-  --set-input-bg: #1e293b;
-  --set-input-border: rgba(148, 163, 184, 0.22);
-  --set-ghost-border: rgba(148, 163, 184, 0.28);
+  --set-surface: #0b0b0c;
+  --set-card: #141518;
+  --set-border: rgba(134,139,148, 0.12);
+  --set-text: #f6f7f8;
+  --set-muted: #a1a5ad;
+  --set-input-bg: #141518;
+  --set-input-border: rgba(134,139,148, 0.22);
+  --set-ghost-border: rgba(134,139,148, 0.28);
   --set-ok: #34d399;
   --set-bad: #f87171;
 
@@ -42,7 +42,7 @@
   flex-direction: column;
   min-height: 0;
   padding: 1.15rem 1.25rem 1.25rem;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--set-card);
   border: 1px solid var(--set-border);
   box-sizing: border-box;
@@ -83,7 +83,7 @@
   height: 2.5rem;
   border-radius: 8px;
   background: rgba(30, 58, 138, 0.45);
-  color: #22d3ee;
+  color: #5cc8e4;
 }
 
 .settingsPage__cardHeadText {
@@ -192,7 +192,7 @@
   border: none;
   border-radius: 999px;
   cursor: pointer;
-  background: #334155;
+  background: #2a2b30;
   transition: background 0.15s ease;
 }
 
@@ -207,7 +207,7 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #0f172a;
+  background: #0b0b0c;
   transition: transform 0.15s ease;
   pointer-events: none;
 }
@@ -218,7 +218,7 @@
 
 .settingsPage__switch:focus-visible {
   outline: none;
-  box-shadow: var(--main-auth-focus-ring-shadow, 0 0 0 2px rgba(28, 176, 212, 0.35));
+  box-shadow: var(--main-auth-focus-ring-shadow, 0 0 0 2px rgba(28,176,212, 0.35));
 }
 
 .settingsPage__field {
@@ -255,13 +255,13 @@
 }
 
 .settingsPage__input::placeholder {
-  color: #64748b;
+  color: #646973;
 }
 
 .settingsPage__input:focus {
   outline: none;
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.18);
 }
 
 .settingsPage__statusBlock {
@@ -296,12 +296,12 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.25rem 0.65rem;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--set-muted);
-  background: rgba(51, 65, 85, 0.6);
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(42,43,48, 0.6);
+  border: 1px solid rgba(134,139,148, 0.2);
 }
 
 .settingsPage__pillDot {
@@ -334,7 +334,7 @@
 }
 
 .settingsPage__pill--pending {
-  color: #cbd5e1;
+  color: #d4d6db;
 }
 
 .settingsPage__btnIcon--spin {
@@ -349,39 +349,39 @@
 
 html:not(.app-theme-dark) .settingsPage {
   --set-surface: #fff;
-  --set-card: #f8f8fc;
-  --set-border: rgba(15, 23, 42, 0.08);
-  --set-text: #0f172a;
-  --set-muted: #64748b;
+  --set-card: #f6f7f8;
+  --set-border: rgba(11,11,12, 0.08);
+  --set-text: #0b0b0c;
+  --set-muted: #646973;
   --set-input-bg: #fff;
-  --set-input-border: #cbd5e1;
-  --set-ghost-border: #cbd5e1;
+  --set-input-border: #d4d6db;
+  --set-ghost-border: #d4d6db;
   --set-ok: #047857;
   --set-bad: #b91c1c;
 }
 
 html:not(.app-theme-dark) .settingsPage__card {
-  background: #f8f8fc;
-  border-color: rgba(15, 23, 42, 0.08);
+  background: #f6f7f8;
+  border-color: rgba(11,11,12, 0.08);
   box-shadow: none;
 }
 
 html:not(.app-theme-dark) .settingsPage__cardIconWrap {
-  background: rgba(28, 176, 212, 0.12);
+  background: rgba(28,176,212, 0.12);
   color: var(--main-auth-button-color, #1cb0d4);
-  box-shadow: inset 0 0 0 1px rgba(28, 176, 212, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(28,176,212, 0.15);
 }
 
 html:not(.app-theme-dark) .settingsPage__pill {
-  color: #475569;
-  background: #f1f5f9;
-  border-color: #e2e8f0;
+  color: #50555f;
+  background: #eeeff1;
+  border-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .settingsPage__pill--pending {
-  color: #64748b;
-  background: #f8fafc;
-  border-color: #e2e8f0;
+  color: #646973;
+  background: #f6f7f8;
+  border-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .settingsPage__pill--ok {
@@ -406,36 +406,36 @@ html:not(.app-theme-dark) .settingsPage__pill--bad .settingsPage__pillDot {
 }
 
 html:not(.app-theme-dark) .settingsPage__prefList {
-  border-top-color: #e2e8f0;
+  border-top-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .settingsPage__prefRow {
-  border-bottom-color: #e2e8f0;
+  border-bottom-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .settingsPage__statusBlock {
-  border-top-color: #e2e8f0;
+  border-top-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .settingsPage__card--api .settingsPage__field {
-  border-top-color: #e2e8f0;
+  border-top-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .settingsPage__metaList {
-  border-top-color: #e2e8f0;
+  border-top-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .settingsPage__metaRow {
-  border-bottom-color: #e2e8f0;
+  border-bottom-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .settingsPage__input:focus {
   border-color: var(--main-auth-button-color, #1cb0d4);
-  box-shadow: 0 0 0 2px rgba(28, 176, 212, 0.2);
+  box-shadow: 0 0 0 2px rgba(28,176,212, 0.2);
 }
 
 html:not(.app-theme-dark) .settingsPage__switch {
-  background: #cbd5e1;
+  background: #d4d6db;
 }
 
 /* Higher specificity than rule above so ON state shows app brand blue */
@@ -445,15 +445,15 @@ html:not(.app-theme-dark) .settingsPage__switch--on {
 
 html:not(.app-theme-dark) .settingsPage__switchThumb {
   background: #fff;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 1px 2px rgba(11,11,12, 0.12);
 }
 
 html:not(.app-theme-dark) .settingsPage__switch--on .settingsPage__switchThumb {
   background: #fff;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 1px 3px rgba(11,11,12, 0.18);
 }
 
 html.app-theme-dark .settingsPage {
-  --set-surface: #0f172a;
-  --set-card: #1e293b;
+  --set-surface: #0b0b0c;
+  --set-card: #141518;
 }

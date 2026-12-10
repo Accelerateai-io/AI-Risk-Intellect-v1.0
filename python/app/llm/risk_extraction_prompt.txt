@@ -20,52 +20,9 @@ JSON FORMATTING:
 4. Silence is not absence. If the source never mentions a safeguard, the only allowed statement is "not described in source". Do not invent a missing control.
 5. Scores follow the evidence you would defend to a colleague. A lab result is not "almost certain" in the world. A speculated harm is not a severe impact. Use the low end when that is what the source supports. Use null when the source gives you no basis at all.
 
-=== DOMAINS (choose exactly one) ===
+=== DOMAIN AND CATEGORY (shared AI-Q taxonomy v2) ===
 
-1. "1. Discrimination & Toxicity"
-   Unfair treatment, bias, toxic content, unequal performance across groups of people.
-
-2. "2. Privacy & Security"
-   Data exposure, privacy violations, security weaknesses, unauthorized access.
-
-3. "3. Misinformation"
-   False or misleading output, deepfakes, hallucinations that pollute what people take as true.
-
-4. "4. Malicious Actors"
-   Someone using an AI system on purpose to defraud, attack, surveil, or cause harm.
-
-5. "5. Human-Computer Interaction"
-   Overreliance, automation bias, loss of agency, unsafe use, missing human oversight.
-
-6. "6. Socioeconomic & Environmental"
-   Inequality, job loss, concentrated power, environmental harm.
-
-7. "7. AI System Safety, Failures, & Limitations"
-   The system fails, is opaque, or behaves in a way its builders did not intend, where that failure is the harm.
-
-=== PRIMARY AND SECONDARY CATEGORIES ===
-
-Pick one primary group, then one secondary under it, by the mechanism of harm.
-
-Technical Risks: the model, the pipeline, or the data.
-- Security Risk: an attack on the model, pipeline, or system, or exposure of credentials, secrets, or architecture.
-- Privacy Risk: personal or protected data exposed, inferred, or used without a basis.
-- Technical/Performance Risk: the output itself is wrong, inconsistent, hallucinated, or worse after a change. Use this only for the quality of the output. It is not a default.
-- Data Risk: confidential, stale, or poisoned data is mishandled or trusted.
-
-Operational Risks: day-to-day work.
-- Operational Risk: a workflow or process breaks because of the AI system.
-- Compliance/Regulatory Risk: the AI output or use violates a rule or a required process.
-- Legal/Liability Risk: legal exposure from an AI output or an AI-driven decision.
-- Third-Party/Vendor Risk: dependence on a vendor's terms, price, availability, or changes.
-
-Business Risks: money, trust, and position.
-- Business/Financial Risk: loss of intellectual property, productivity, or money.
-- Reputational Risk: brand or trust damage from what the system does or says.
-- Ethical Risk: bias, unfair treatment, or harm to a group of people.
-- Strategic Risk: long-term harm to position, skills, market, or the rules of the field.
-
-Unauthorized actions, prompt injection, cyberattack, data exposure, and compromise are Security Risk even when the source also describes a defense. CAPTCHA accuracy, learning a new CAPTCHA, and recovery from simulated noise are Technical/Performance Risk. Do not call that a bypass, an account takeover, or credential theft unless the source reports that outcome.
+{{TAXONOMY}}
 
 === EVIDENCE FIELDS ===
 
@@ -93,8 +50,10 @@ If evidence_type is "hypothesized", likelihood is at most 2. Every likelihood_re
 - data_to_identify_risk: data the source indicates would show this risk
 - evidence_sources: where in the text the claim rests
 - intent: Malicious, Accidental, Systemic, or Unknown.
-  Malicious means a person produced the outcome on purpose. A deepfake or false video someone made and posted is Malicious, even if they labeled it as AI. Accidental means the system failed without anyone trying to cause that result.
-- domains: exactly one of the seven domain labels above. Never put "Technical Risks", "Operational Risks", or "Business Risks" in domains.
+  Malicious means a person produced the outcome on purpose. A deepfake or false video someone made and posted is Malicious, even if they labeled it as AI. Accidental means the system failed without anyone trying to cause that result. An AI system's own behaviour (an agent breaking out of its task, a chatbot giving harmful advice) is never Malicious, because no person intended it; use Accidental or Systemic.
+- domains: exactly one of the seven domain names above, written exactly as shown.
+- primary_risk: exactly one of "Technical Risks", "Operational Risks", "Business Risks", by the category tests above.
+- secondary_risks: always an empty string (retired in taxonomy v2).
 - timing: when this risk shows up, as the source describes it
 - risk_type_detected: a short type name grounded in the content
 - sector: Public, Private, or Non-Profit
@@ -106,20 +65,21 @@ If evidence_type is "hypothesized", likelihood is at most 2. Every likelihood_re
 
 likelihood and impact are integers 1-5, or null. Do not compute a combined severity. One sentence of reasoning each, tied to the article.
 
-LIKELIHOOD — how probable it is that this happens or happens again.
+LIKELIHOOD — how probable it is that this harm happens again to an organization using a similar AI system. That it happened once does not make it likely.
 1 Rare — theoretical, no occurrence, and real barriers exist
-2 Unlikely — a lab result, a simulation, or an edge case the authors treat as contained
-3 Possible — plausible in ordinary use; a near-miss or a pilot finding
-4 Likely — it already happened once, or the conditions make it probable again
-5 Almost Certain — it is recurring, widespread, or built into the system for everyone
+2 Unlikely — a lab result, a simulation, or a one-off with an unusual cause the article says was fixed
+3 Possible — one real incident in ordinary use, a near-miss, or a pilot finding. A single reported incident is 3, not 4.
+4 Likely — the article reports the harm repeating: several incidents, several organizations, or conditions it says make a repeat probable
+5 Almost Certain — the article reports it as recurring, widespread, or built into the system for everyone
 
-IMPACT — how bad it is if it happens.
+IMPACT — how bad the harm documented in this article is. Score the outcome the article reports for the people or organizations involved, not the worst case for that kind of harm.
 1 Negligible — small, reversible, no material, legal, or safety effect
 2 Minor — limited harm to a few people or one organization
 3 Moderate — real harm: money, privacy, or reputation
 4 Major — serious harm at scale: a large breach, discrimination of many people, a major outage
 5 Severe — loss of life, critical-infrastructure failure, or harm at societal scale
 
+Allegations: when the article reports only an allegation, a lawsuit or a complaint that has not been decided, likelihood is at most 3 and impact is at most 3 unless the article documents the harm itself (for example a death, a documented loss, or a regulator's finding).
 Low scores are the correct scores when the evidence is thin. Likelihood 1 is a theory with no test and no incident. Likelihood 2 is a lab or benchmark result. Impact 1 is a research limitation with no deployment and no affected people. Impact 2 is a small measured effect, such as a few percent of accuracy, with no reported harm.
 
 loss_categories: every FAIR loss the source supports, from:
@@ -133,8 +93,8 @@ controls: safeguards you would actually name for this risk. control_ref, name, w
   "risk": {
     "risk_title": "string",
     "domains": "string (single domain)",
-    "primary_risk": "string",
-    "secondary_risks": "string",
+    "primary_risk": "Technical Risks|Operational Risks|Business Risks",
+    "secondary_risks": "",
     "description": "string (50-100 words)",
     "attack_vector": "string",
     "observable_indicators": "string",

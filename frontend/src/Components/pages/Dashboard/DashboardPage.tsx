@@ -58,11 +58,11 @@ const METRIC_DEFS: MetricDef[] = [
 ];
 
 const ACCENT_COLORS: Record<MetricAccent, string> = {
-  blue: "#3B82F6",
-  orange: "#F59E0B",
-  green: "#10B981",
-  slate: "#64748b",
-  zinc: "#64748b",
+  blue: "var(--ds-spark)",
+  orange: "var(--ds-spark)",
+  green: "var(--ds-spark)",
+  slate: "var(--ds-spark)",
+  zinc: "var(--ds-spark)",
 };
 
 const HEATMAP_DAY_LABELS = ["S", "M", "T", "W", "T", "F", "S"] as const;
@@ -215,43 +215,43 @@ const TAXONOMY_DOMAIN_META: Omit<TaxonomyDomain, "count">[] = [
     key: "discrimination",
     order: 1,
     label: "Discrimination & Toxicity",
-    color: "#ef4444",
+    color: "var(--ds-accent)",
   },
   {
     key: "privacy",
     order: 2,
     label: "Privacy & Security",
-    color: "#a855f7",
+    color: "var(--ds-accent)",
   },
   {
     key: "misinformation",
     order: 3,
     label: "Misinformation",
-    color: "#f97316",
+    color: "var(--ds-accent)",
   },
   {
     key: "malicious",
     order: 4,
     label: "Malicious Actors",
-    color: "#fb7185",
+    color: "var(--ds-accent)",
   },
   {
     key: "hci",
     order: 5,
     label: "Human-Computer Interaction",
-    color: "#38bdf8",
+    color: "var(--ds-accent)",
   },
   {
     key: "socioeconomic",
     order: 6,
     label: "Socioeconomic & Environmental",
-    color: "#22c55e",
+    color: "var(--ds-accent)",
   },
   {
     key: "ai_safety",
     order: 7,
     label: "AI System Safety, Failures, & Limitations",
-    color: "#8b5cf6",
+    color: "var(--ds-accent)",
   },
 ];
 
@@ -388,6 +388,11 @@ function SectorIndustryPanel({
 
 const SEVERITY_DONUT_ORDER = ["critical", "high", "medium", "low"] as const;
 
+const sevColor = (row: { key: string; color: string }): string =>
+  `var(--sev-${row.key}, ${row.color})`;
+
+const DONUT_GAP_TURN = 0.008;
+
 function parseSeverityCount(count: string): number {
   const parsed = Number(String(count).replace(/,/g, "").trim());
   return Number.isFinite(parsed) ? parsed : 0;
@@ -408,7 +413,7 @@ function buildSeverityDonutGradient(
   const sliceTotal = countedTotal > 0 ? countedTotal : total;
 
   if (sliceTotal <= 0) {
-    return "conic-gradient(from -90deg, #64748b 0turn 1turn)";
+    return "conic-gradient(from -90deg, var(--ds-track) 0turn 1turn)";
   }
 
   const stops: string[] = [];
@@ -419,11 +424,13 @@ function buildSeverityDonutGradient(
     if (count <= 0) continue;
     const start = cursor;
     cursor += count / sliceTotal;
-    stops.push(`${row.color} ${start}turn ${cursor}turn`);
+    const gap = cursor - start > DONUT_GAP_TURN * 2 ? DONUT_GAP_TURN : 0;
+    stops.push(`${sevColor(row)} ${start}turn ${cursor - gap}turn`);
+    if (gap > 0) stops.push(`var(--ds-card) ${cursor - gap}turn ${cursor}turn`);
   }
 
   if (stops.length === 0) {
-    return "conic-gradient(from -90deg, #64748b 0turn 1turn)";
+    return "conic-gradient(from -90deg, var(--ds-track) 0turn 1turn)";
   }
 
   // Snap the last stop to a full turn so floating-point gaps never appear.
@@ -477,7 +484,10 @@ function RiskSeverityDistributionCard({
           style={{ background: donutGradient }}
           aria-hidden
         >
-          <div className="dashDonut__hole" />
+          <div className="dashDonut__hole">
+            <span className="dashDonut__total">{totalFormatted}</span>
+            <span className="dashDonut__caption">risks</span>
+          </div>
         </div>
 
         <div className="dashSeverityLegend">
@@ -487,7 +497,7 @@ function RiskSeverityDistributionCard({
                 <span className="dashSeverityLegend__label">
                   <span
                     className="dashSeverityLegend__dot"
-                    style={{ background: row.color }}
+                    style={{ background: sevColor(row) }}
                   />
                   {row.label}
                 </span>
@@ -571,7 +581,10 @@ function RiskRatingDistributionCard({
           style={{ background: donutGradient }}
           aria-hidden
         >
-          <div className="dashDonut__hole" />
+          <div className="dashDonut__hole">
+            <span className="dashDonut__total">{scoredFormatted}</span>
+            <span className="dashDonut__caption">rated</span>
+          </div>
         </div>
 
         <div className="dashSeverityLegend">
@@ -581,7 +594,7 @@ function RiskRatingDistributionCard({
                 <span className="dashSeverityLegend__label">
                   <span
                     className="dashSeverityLegend__dot"
-                    style={{ background: row.color }}
+                    style={{ background: sevColor(row) }}
                   />
                   {row.label}
                 </span>
@@ -816,7 +829,7 @@ const RISK_CATEGORY_META = [
   {
     key: "technical",
     label: "Technical",
-    dotColor: "#22d3ee",
+    dotColor: "var(--ds-accent)",
     subcategories: [
       { key: "security", label: "Security Risk" },
       { key: "privacy", label: "Privacy Risk" },
@@ -827,7 +840,7 @@ const RISK_CATEGORY_META = [
   {
     key: "operational",
     label: "Operational",
-    dotColor: "#f97316",
+    dotColor: "var(--ds-accent)",
     subcategories: [
       { key: "compliance", label: "Compliance/Regulatory Risk" },
       { key: "legal", label: "Legal/Liability Risk" },
@@ -837,7 +850,7 @@ const RISK_CATEGORY_META = [
   {
     key: "business",
     label: "Business",
-    dotColor: "#a855f7",
+    dotColor: "var(--ds-accent)",
     subcategories: [
       { key: "financial", label: "Business/Financial Risk" },
       { key: "reputation", label: "Reputational Risk" },

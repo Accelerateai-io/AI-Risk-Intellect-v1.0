@@ -21,6 +21,7 @@ import {
   printModelFulfillmentToTerminal,
   type ModelFulfillmentResponse,
 } from "../../utils/modelFulfillmentResponse.js";
+import { inferenceConfigFor } from "../../utils/modelSampling.js";
 
 const TEST_PROMPT = "Hi";
 const PROFILE_TEST_PROMPT = "Hi";
@@ -238,10 +239,7 @@ export async function invokeBedrockModelPrompt(input: {
             content: [{ text: prompt }],
           },
         ],
-        inferenceConfig: {
-          maxTokens,
-          temperature,
-        },
+        inferenceConfig: inferenceConfigFor(invokeId, maxTokens, temperature),
       }),
       { abortSignal: AbortSignal.timeout(INVOKE_TIMEOUT_MS) },
     );
@@ -367,10 +365,7 @@ export async function invokeBedrockModelTest(modelId: string): Promise<{
             content: [{ text: TEST_PROMPT }],
           },
         ],
-        inferenceConfig: {
-          maxTokens: 16,
-          temperature: 0,
-        },
+        inferenceConfig: inferenceConfigFor(invokeId, 16, 0),
       }),
       { abortSignal: AbortSignal.timeout(TEST_TIMEOUT_MS) },
     );

@@ -72,6 +72,11 @@ END $$`,
   `ALTER TABLE "url_execution_blocks" ADD COLUMN IF NOT EXISTS "model_name" varchar(128)`,
   `ALTER TABLE "url_execution_blocks" ADD COLUMN IF NOT EXISTS "model_label" text`,
   `ALTER TABLE "batch_runs" ADD COLUMN IF NOT EXISTS "disabled" boolean DEFAULT false NOT NULL`,
+  // RSS intake filter: feed type plus the item headline/summary it reads.
+  `ALTER TABLE "ingest_links" ADD COLUMN IF NOT EXISTS "intake_mode" text DEFAULT 'all' NOT NULL`,
+  `ALTER TABLE "ingest_link_items" ADD COLUMN IF NOT EXISTS "title" text`,
+  `ALTER TABLE "ingest_link_items" ADD COLUMN IF NOT EXISTS "summary" text`,
+  `ALTER TABLE "ingest_link_items" ADD COLUMN IF NOT EXISTS "skip_reason" text`,
   `DO $$ BEGIN
   ALTER TABLE "jobs"
     ADD CONSTRAINT "jobs_batch_run_id_batch_runs_id_fk"

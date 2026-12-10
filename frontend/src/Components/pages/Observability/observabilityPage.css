@@ -2,18 +2,18 @@
 .observabilityPage {
   --page-header-title-color: var(--obs-text);
   --page-header-subtitle-color: var(--obs-muted);
-  --obs-surface: #0f1419;
-  --obs-card: #151b24;
-  --obs-border: rgba(148, 163, 184, 0.12);
-  --obs-text: #f8fafc;
-  --obs-muted: #94a3b8;
-  --obs-input-bg: #1e293b;
-  --obs-input-border: rgba(148, 163, 184, 0.2);
-  --obs-btn-border: rgba(148, 163, 184, 0.25);
-  --obs-btn-hover: rgba(148, 163, 184, 0.12);
-  --obs-th-bg: #0f172a;
+  --obs-surface: #0b0b0c;
+  --obs-card: #141518;
+  --obs-border: rgba(134,139,148, 0.12);
+  --obs-text: #f6f7f8;
+  --obs-muted: #a1a5ad;
+  --obs-input-bg: #141518;
+  --obs-input-border: rgba(134,139,148, 0.2);
+  --obs-btn-border: rgba(134,139,148, 0.25);
+  --obs-btn-hover: rgba(134,139,148, 0.12);
+  --obs-th-bg: #0b0b0c;
   --obs-accent: var(--main-auth-button-color, #1cb0d4);
-  --obs-section-accent: #7dd3fc;
+  --obs-section-accent: #8adcef;
 
   flex: 1;
   box-sizing: border-box;
@@ -26,15 +26,15 @@
 /* Light theme — match Jobs / Risks */
 html:not(.app-theme-dark) .observabilityPage {
   --obs-surface: #fff;
-  --obs-card: #f8f8fc;
-  --obs-border: rgba(15, 23, 42, 0.08);
-  --obs-text: #0f172a;
-  --obs-muted: #64748b;
+  --obs-card: #f6f7f8;
+  --obs-border: rgba(11,11,12, 0.08);
+  --obs-text: #0b0b0c;
+  --obs-muted: #646973;
   --obs-input-bg: #fff;
-  --obs-input-border: #cbd5e1;
-  --obs-btn-border: #cbd5e1;
-  --obs-btn-hover: rgba(15, 23, 42, 0.04);
-  --obs-th-bg: #f1f5f9;
+  --obs-input-border: #d4d6db;
+  --obs-btn-border: #d4d6db;
+  --obs-btn-hover: rgba(11,11,12, 0.04);
+  --obs-th-bg: #eeeff1;
   --obs-section-accent: var(--main-auth-button-color, #1cb0d4);
 }
 
@@ -44,16 +44,16 @@ html:not(.app-theme-dark) .mainLayout__content.observabilityPage {
 
 /* Dark theme — match shell + Jobs */
 html.app-theme-dark .observabilityPage {
-  --obs-surface: #0f172a;
-  --obs-card: #1e293b;
-  --obs-border: rgba(148, 163, 184, 0.12);
-  --obs-text: #f8fafc;
-  --obs-muted: #94a3b8;
-  --obs-input-bg: #1e293b;
-  --obs-input-border: rgba(148, 163, 184, 0.2);
-  --obs-btn-border: rgba(148, 163, 184, 0.25);
-  --obs-btn-hover: rgba(148, 163, 184, 0.12);
-  --obs-th-bg: #0f172a;
+  --obs-surface: #0b0b0c;
+  --obs-card: #141518;
+  --obs-border: rgba(134,139,148, 0.12);
+  --obs-text: #f6f7f8;
+  --obs-muted: #a1a5ad;
+  --obs-input-bg: #141518;
+  --obs-input-border: rgba(134,139,148, 0.2);
+  --obs-btn-border: rgba(134,139,148, 0.25);
+  --obs-btn-hover: rgba(134,139,148, 0.12);
+  --obs-th-bg: #0b0b0c;
 }
 
 html.app-theme-dark .mainLayout__content.observabilityPage {
@@ -96,7 +96,7 @@ html.app-theme-dark .mainLayout__content.observabilityPage {
   gap: 1rem 1.25rem;
   padding: 1.1rem 1.25rem;
   margin-bottom: 1.5rem;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--obs-card);
   border: 1px solid var(--obs-border);
   box-sizing: border-box;
@@ -106,7 +106,7 @@ html:not(.app-theme-dark) .observabilityPage__filters,
 html:not(.app-theme-dark) .obsMetricCard,
 html:not(.app-theme-dark) .obsChart,
 html:not(.app-theme-dark) .observabilityPage__tablePanel {
-  background: #f8f8fc;
+  background: #f6f7f8;
 }
 
 .observabilityPage__filtersRow {
@@ -146,8 +146,8 @@ html:not(.app-theme-dark) .observabilityPage__tablePanel {
 
 .observabilityPage__dateInput:focus {
   outline: none;
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.2);
 }
 
 .observabilityPage__quickDates {
@@ -176,12 +176,12 @@ html:not(.app-theme-dark) .observabilityPage__tablePanel {
 .observabilityPage__quickBtn:hover {
   color: var(--obs-text);
   background: var(--obs-btn-hover);
-  border-color: rgba(148, 163, 184, 0.35);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 .observabilityPage__quickBtn--active {
-  background: rgba(28, 176, 212, 0.14);
-  border-color: rgba(28, 176, 212, 0.45);
+  background: rgba(28,176,212, 0.14);
+  border-color: rgba(134,139,148, 0.45);
   color: var(--obs-accent);
 }
 
@@ -217,7 +217,7 @@ html:not(.app-theme-dark) .observabilityPage__tablePanel {
   min-width: 0;
   max-width: 100%;
   padding: 1.15rem 1.2rem;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--obs-card);
   border: 1px solid var(--obs-border);
   box-sizing: border-box;
@@ -232,12 +232,12 @@ html:not(.app-theme-dark) .observabilityPage__tablePanel {
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 .obsMetricCard__icon--blue {
-  background: rgba(59, 130, 246, 0.18);
-  color: #60a5fa;
+  background: rgba(28,176,212, 0.18);
+  color: #5cc8e4;
 }
 
 .obsMetricCard__icon--amber {
@@ -246,8 +246,8 @@ html:not(.app-theme-dark) .observabilityPage__tablePanel {
 }
 
 .obsMetricCard__icon--violet {
-  background: rgba(139, 92, 246, 0.18);
-  color: #a78bfa;
+  background: rgba(92,200,228, 0.18);
+  color: #8adcef;
 }
 
 .obsMetricCard__icon--green {
@@ -256,8 +256,8 @@ html:not(.app-theme-dark) .observabilityPage__tablePanel {
 }
 
 .obsMetricCard__icon--cyan {
-  background: rgba(34, 211, 238, 0.16);
-  color: #22d3ee;
+  background: rgba(92,200,228, 0.16);
+  color: #5cc8e4;
 }
 
 @container (max-width: 170px) {
@@ -361,9 +361,9 @@ html:not(.app-theme-dark) .observabilityPage__tablePanel {
 }
 
 .obsChart {
-  --obs-chart-color: #3b82f6;
+  --obs-chart-color: #1cb0d4;
   padding: 1.15rem 1.2rem 1rem;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--obs-card);
   border: 1px solid var(--obs-border);
   min-height: 11rem;
@@ -439,13 +439,13 @@ html:not(.app-theme-dark) .observabilityPage__tablePanel {
 }
 
 .obsChart__grid {
-  stroke: rgba(148, 163, 184, 0.12);
+  stroke: rgba(134,139,148, 0.12);
   stroke-width: 0.35;
   vector-effect: non-scaling-stroke;
 }
 
 html:not(.app-theme-dark) .obsChart__grid {
-  stroke: rgba(15, 23, 42, 0.08);
+  stroke: rgba(11,11,12, 0.08);
 }
 
 .obsChart__area {
@@ -476,12 +476,12 @@ html:not(.app-theme-dark) .obsChart__grid {
 .obsChart__skeleton {
   width: 100%;
   height: 100%;
-  border-radius: 6px;
+  border-radius: 8px;
   background: linear-gradient(
     90deg,
-    rgba(148, 163, 184, 0.08) 0%,
-    rgba(148, 163, 184, 0.16) 50%,
-    rgba(148, 163, 184, 0.08) 100%
+    rgba(134,139,148, 0.08) 0%,
+    rgba(134,139,148, 0.16) 50%,
+    rgba(134,139,148, 0.08) 100%
   );
   background-size: 200% 100%;
   animation: obsShimmer 1.2s ease-in-out infinite;
@@ -499,7 +499,7 @@ html:not(.app-theme-dark) .obsChart__grid {
 .observabilityPage__tablePanel {
   display: flex;
   flex-direction: column;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--obs-border);
   background: var(--obs-card);
   overflow: hidden;
@@ -549,9 +549,9 @@ html:not(.app-theme-dark) .obsChart__grid {
   display: inline-block;
   max-width: 14rem;
   padding: 0.2rem 0.5rem;
-  border-radius: 6px;
-  background: rgba(139, 92, 246, 0.14);
-  color: #c4b5fd;
+  border-radius: 8px;
+  background: rgba(92,200,228, 0.14);
+  color: #b5ebf6;
   font-size: 0.78rem;
   font-weight: 600;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -573,7 +573,7 @@ html:not(.app-theme-dark) .obsChart__grid {
 }
 
 html:not(.app-theme-dark) .observabilityPage__modelBadge {
-  background: rgba(139, 92, 246, 0.1);
+  background: rgba(92,200,228, 0.1);
   color: #6d28d9;
 }
 
@@ -625,7 +625,7 @@ html:not(.app-theme-dark) .observabilityPage__modelBadge {
   width: 52px;
   height: 52px;
   border-radius: 12px;
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(134,139,148, 0.12);
   color: var(--obs-muted);
 }
 
@@ -649,8 +649,8 @@ html:not(.app-theme-dark) .observabilityPage__modelBadge {
 
 .observabilityPage__skeletonBar {
   height: 12px;
-  border-radius: 4px;
-  background: rgba(148, 163, 184, 0.12);
+  border-radius: 6px;
+  background: rgba(134,139,148, 0.12);
   animation: obsShimmer 1.2s ease-in-out infinite;
 }
 
@@ -682,7 +682,7 @@ html:not(.app-theme-dark) .observabilityPage__table td {
 
 html:not(.app-theme-dark) .observabilityPage__table th {
   background: var(--obs-th-bg);
-  color: #475569;
+  color: #50555f;
 }
 
 html:not(.app-theme-dark) .observabilityPage__tablePanel .dtPagination {

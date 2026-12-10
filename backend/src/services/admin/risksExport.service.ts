@@ -8,6 +8,7 @@ import { risks } from "../../schema/risks/risks.js";
 import { mapRiskRowToDto } from "../risks/riskDto.js";
 import { fetchGlobalRiskDisplayIdMap } from "../risks/riskSequence.js";
 import { decodeDisplayTitle } from "../../utils/decodeHtmlEntities.js";
+import { currentRiskCountsByArticle } from "../articles/articles.service.js";
 
 /** Rows pulled from the DB per batch so the whole table is never in memory. */
 const EXPORT_BATCH = 500;
@@ -317,6 +318,7 @@ export async function streamRisksExportExcel(output: Writable): Promise<void> {
   articlesSheet
     .addRow(["ID", "URL", "Title", "Risk Count", "Created At", "Updated At"])
     .commit();
+  const currentCounts = await currentRiskCountsByArticle();
   for await (const article of iterateInBatches(fetchArticlePage)) {
     throwIfAborted();
     articlesSheet
@@ -324,7 +326,7 @@ export async function streamRisksExportExcel(output: Writable): Promise<void> {
         article.id,
         article.url,
         decodeDisplayTitle(article.title, ""),
-        article.riskCount,
+        currentCounts.get(article.id) ?? 0,
         formatExportDateTime(article.createdAt),
         formatExportDateTime(article.updatedAt),
       ])

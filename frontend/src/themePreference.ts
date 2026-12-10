@@ -14,7 +14,7 @@ function resolveTheme(mode: ThemeChoice): "light" | "dark" {
 export function getStoredTheme(): ThemeChoice {
   const v = localStorage.getItem(STORAGE_KEY);
   if (v === "light" || v === "dark" || v === "system") return v;
-  return "system";
+  return "dark";
 }
 
 export function applyTheme(mode: ThemeChoice): void {

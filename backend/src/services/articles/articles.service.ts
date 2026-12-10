@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gt, ilike, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, desc, ilike, or, sql, type SQL } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { articles } from "../../schema/articles/articles.js";
 import { decodeDisplayTitle } from "../../utils/decodeHtmlEntities.js";
@@ -26,6 +26,21 @@ export type ArticleListPagination = {
   pageCount: number;
 };
 
+/**
+ * Risks currently shown for an article: not rejected, not retired, and not replaced by a newer version.
+ * articles.risk_count only ever goes up (every reprocess adds to it), so it overstates the count.
+ */
+const CURRENT_RISK_COUNT = sql<number>`(SELECT count(*)::int FROM risks r WHERE r.article_id = ${sql.raw('"articles"."id"')} AND lower(coalesce(trim(r.extraction_json ->> 'review_status'), '')) <> 'rejected' AND lower(coalesce(trim(r.extraction_json ->> 'publication_status'), '')) <> 'retired' AND NOT EXISTS (SELECT 1 FROM risks s WHERE s.supersedes_id = r.id))`;
+
+/** Current risk count per article id, for exports (same rule as CURRENT_RISK_COUNT). */
+export async function currentRiskCountsByArticle(): Promise<Map<number, number>> {
+  const rows = await db.execute(
+    sql`SELECT r.article_id AS id, count(*)::int AS n FROM risks r WHERE lower(coalesce(trim(r.extraction_json ->> 'review_status'), '')) <> 'rejected' AND lower(coalesce(trim(r.extraction_json ->> 'publication_status'), '')) <> 'retired' AND NOT EXISTS (SELECT 1 FROM risks s WHERE s.supersedes_id = r.id) GROUP BY r.article_id`,
+  );
+  const list = (Array.isArray(rows) ? rows : (rows as { rows?: unknown[] }).rows ?? []) as Array<{ id: number | string; n: number | string }>;
+  return new Map(list.map((row) => [Number(row.id), Number(row.n)]));
+}
+
 function buildArticleFilters(query: ListArticlesQuery): SQL | undefined {
   const parts: SQL[] = [];
   const search = query.search.trim();
@@ -38,8 +53,8 @@ function buildArticleFilters(query: ListArticlesQuery): SQL | undefined {
     );
     if (textMatch) parts.push(textMatch);
   }
-  if (query.risks === "with") parts.push(gt(articles.riskCount, 0));
-  if (query.risks === "none") parts.push(eq(articles.riskCount, 0));
+  if (query.risks === "with") parts.push(sql`${CURRENT_RISK_COUNT} > 0`);
+  if (query.risks === "none") parts.push(sql`${CURRENT_RISK_COUNT} = 0`);
   if (parts.length === 0) return undefined;
   return parts.length === 1 ? parts[0] : and(...parts);
 }
@@ -64,7 +79,7 @@ async function unfilteredArticleMetrics(): Promise<ArticleListMetrics> {
   const [agg] = await db
     .select({
       total: sql<number>`count(*)::int`,
-      risksExtracted: sql<number>`coalesce(sum(${articles.riskCount}), 0)::int`,
+      risksExtracted: sql<number>`coalesce(sum(${CURRENT_RISK_COUNT}), 0)::int`,
     })
     .from(articles);
   const total = agg?.total ?? 0;
@@ -96,7 +111,7 @@ export async function listArticles(query: ListArticlesQuery): Promise<{
       id: articles.id,
       title: articles.title,
       url: articles.url,
-      riskCount: articles.riskCount,
+      riskCount: CURRENT_RISK_COUNT,
       createdAt: articles.createdAt,
       updatedAt: articles.updatedAt,
     })

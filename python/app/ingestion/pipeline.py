@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from typing import Any
 
 from .extract_text import extract_from_pdf, extract_from_raw
@@ -15,6 +16,11 @@ from .language_detect import require_detected_language
 
 # Titles fall back to "Untitled", never the raw URL (titles / B-5).
 UNTITLED_TITLE = "Untitled"
+
+
+def _our_picker_decides() -> bool:
+    """With AIRI_PICKER=v9 our picker decides AI vs not-AI, so the keyword topic gate is off."""
+    return os.getenv("AIRI_PICKER", "").strip().lower() == "v9"
 
 
 def prepare_pdf_ingest(
@@ -31,7 +37,7 @@ def prepare_pdf_ingest(
     if len(text.strip()) < 500:
         raise SkipIngest("pdf text too small")
 
-    exclude_reason = excluded_non_ai_topic_skip_reason(
+    exclude_reason = None if _our_picker_decides() else excluded_non_ai_topic_skip_reason(
         url=url, title=title, text=text
     )
     if exclude_reason:
@@ -65,7 +71,7 @@ def prepare_html_ingest(
             raise SkipIngest(block_reason)
         raise SkipIngest("html text too small")
 
-    exclude_reason = excluded_non_ai_topic_skip_reason(
+    exclude_reason = None if _our_picker_decides() else excluded_non_ai_topic_skip_reason(
         url=url, title=title, text=text
     )
     if exclude_reason:
@@ -88,7 +94,7 @@ def prepare_raw_ingest(
     if len(text.strip()) < 200:
         raise SkipIngest("raw text too small")
 
-    exclude_reason = excluded_non_ai_topic_skip_reason(
+    exclude_reason = None if _our_picker_decides() else excluded_non_ai_topic_skip_reason(
         url=url, title=title, text=text
     )
     if exclude_reason:

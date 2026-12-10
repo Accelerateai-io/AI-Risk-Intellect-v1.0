@@ -381,7 +381,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
       pending: sql<number>`count(*) filter (where ${jobs.status} = 'pending')::int`,
       done: sql<number>`count(*) filter (where ${jobs.status} in ('done', 'completed'))::int`,
       done24h: sql<number>`count(*) filter (where ${jobs.status} in ('done', 'completed') and ${jobs.updatedAt} >= ${since24h})::int`,
-      avgSeconds: sql<number | null>`avg(extract(epoch from (${jobs.updatedAt} - ${jobs.createdAt}))) filter (where ${jobs.status} in ('done', 'completed'))`,
+      avgSeconds: sql<number | null>`avg(extract(epoch from (coalesce(${jobs.finishedAt}, ${jobs.updatedAt}) - coalesce(${jobs.startedAt}, ${jobs.createdAt})))) filter (where ${jobs.status} in ('done', 'completed'))`,
     })
     .from(jobs);
 

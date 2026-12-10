@@ -144,6 +144,7 @@ export function UsersPage() {
   const [email, setEmail] = useState("");
   const [inviteRole, setInviteRole] = useState<UserRole>("user");
   const [sending, setSending] = useState(false);
+  const [inviteLink, setInviteLink] = useState("");
 
   const [search, setSearch] = useState("");
   const [statusTab, setStatusTab] = useState<"active" | "inactive">("active");
@@ -445,6 +446,7 @@ export function UsersPage() {
       setEmail("");
       setInviteRole("user");
       setSending(false);
+      setInviteLink("");
     }
   }, [inviteOpen]);
 
@@ -460,6 +462,7 @@ export function UsersPage() {
   ): Promise<{
     ok: boolean;
     message?: string;
+    setPasswordUrl?: string;
     error?: string;
   }> {
     const trimmed = targetEmail.trim();
@@ -487,6 +490,7 @@ export function UsersPage() {
       const data = (await res.json().catch(() => ({}))) as {
         ok?: boolean;
         message?: string;
+        setPasswordUrl?: string;
         error?: { message?: string };
       };
       if (res.status === 401) {
@@ -501,6 +505,7 @@ export function UsersPage() {
       return {
         ok: true,
         message: data.message ?? `Invitation sent to ${trimmed}.`,
+        setPasswordUrl: data.setPasswordUrl,
       };
     } catch {
       return { ok: false, error: "Could not reach the server." };
@@ -525,6 +530,12 @@ export function UsersPage() {
         toast.error(result.error ?? "Could not send invitation.", {
           autoClose: 6000,
         });
+        return;
+      }
+      if (result.setPasswordUrl) {
+        // No email on this server: keep the dialog open and show the link to copy.
+        setInviteLink(result.setPasswordUrl);
+        toast.info(result.message ?? "Copy the link and send it yourself.", { autoClose: 6000 });
         return;
       }
       toast.success(result.message ?? `Invitation sent to ${trimmed}.`, {
@@ -854,6 +865,33 @@ export function UsersPage() {
               </button>
             </div>
             <form className="usersPage__dialogBody" onSubmit={submitInvite}>
+              {inviteLink ? (
+                <div style={{ marginBottom: 12 }}>
+                  <p style={{ margin: "0 0 6px" }}>
+                    Email isn't set up here. Send this link to the person; they choose their own password (valid 7 days).
+                  </p>
+                  <input
+                    className="usersPage__input"
+                    readOnly
+                    value={inviteLink}
+                    onFocus={(e) => e.currentTarget.select()}
+                    aria-label="Set-password link"
+                  />
+                  <button
+                    type="button"
+                    className="usersPage__inviteBtn"
+                    style={{ marginTop: 8 }}
+                    onClick={() => {
+                      void navigator.clipboard?.writeText(inviteLink).then(
+                        () => toast.success("Link copied.", { autoClose: 2000 }),
+                        () => toast.info("Select the link and copy it.", { autoClose: 3000 }),
+                      );
+                    }}
+                  >
+                    Copy link
+                  </button>
+                </div>
+              ) : null}
               <label
                 className="usersPage__label usersPage__label--withIcon"
                 htmlFor="invite-email"

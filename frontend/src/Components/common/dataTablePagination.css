@@ -5,9 +5,9 @@
   justify-content: space-between;
   gap: 0.65rem 1rem;
   padding: 0.65rem 1rem;
-  border-top: 1px solid rgba(148, 163, 184, 0.22);
+  border-top: 1px solid rgba(134,139,148, 0.22);
   font-size: 0.8125rem;
-  color: var(--dt-pager-fg, #64748b);
+  color: var(--dt-pager-fg, #646973);
   background: var(--dt-pager-bg, #fff);
 }
 
@@ -22,7 +22,7 @@
 
 .dtPagination__range strong {
   font-weight: 700;
-  color: var(--dt-pager-strong, #334155);
+  color: var(--dt-pager-strong, #2a2b30);
 }
 
 .dtPagination__controls {
@@ -60,14 +60,14 @@
   font-size: 0.78rem;
   font-weight: 600;
   line-height: 1.5;
-  border-radius: 6px;
-  border: 1px solid var(--dt-pager-border, #cbd5e1);
+  border-radius: 8px;
+  border: 1px solid var(--dt-pager-border, #d4d6db);
   background-color: var(--dt-pager-input-bg, #fff);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.45rem center;
   background-size: 12px;
-  color: var(--dt-pager-strong, #334155);
+  color: var(--dt-pager-strong, #2a2b30);
   cursor: pointer;
   box-sizing: border-box;
 }
@@ -82,7 +82,7 @@
   padding: 0 0.45rem;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
-  color: var(--dt-pager-strong, #334155);
+  color: var(--dt-pager-strong, #2a2b30);
   min-width: 6.5rem;
   text-align: center;
 }
@@ -94,16 +94,16 @@
   width: 2rem;
   height: 2rem;
   padding: 0;
-  border: 1px solid var(--dt-pager-border, #cbd5e1);
-  border-radius: 6px;
+  border: 1px solid var(--dt-pager-border, #d4d6db);
+  border-radius: 8px;
   background: var(--dt-pager-input-bg, #fff);
-  color: var(--dt-pager-strong, #334155);
+  color: var(--dt-pager-strong, #2a2b30);
   cursor: pointer;
 }
 
 .dtPagination__btn:hover:not(:disabled) {
-  background: var(--dt-pager-btn-hover, #f1f5f9);
-  border-color: var(--dt-pager-border-hover, #94a3b8);
+  background: var(--dt-pager-btn-hover, #eeeff1);
+  border-color: var(--dt-pager-border-hover, #a1a5ad);
 }
 
 .dtPagination__btn:disabled {
@@ -113,16 +113,16 @@
 
 .dtPagination__btn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(28, 176, 212, 0.35);
+  box-shadow: 0 0 0 2px rgba(28,176,212, 0.35);
 }
 
 html.app-theme-dark .dtPagination {
-  --dt-pager-fg: #94a3b8;
-  --dt-pager-strong: #e2e8f0;
-  --dt-pager-border: rgba(148, 163, 184, 0.35);
-  --dt-pager-border-hover: rgba(148, 163, 184, 0.55);
-  --dt-pager-input-bg: rgba(15, 23, 42, 0.6);
-  --dt-pager-btn-hover: rgba(30, 41, 59, 0.85);
+  --dt-pager-fg: #a1a5ad;
+  --dt-pager-strong: #e3e5e8;
+  --dt-pager-border: rgba(134,139,148, 0.35);
+  --dt-pager-border-hover: rgba(134,139,148, 0.55);
+  --dt-pager-input-bg: rgba(11,11,12, 0.6);
+  --dt-pager-btn-hover: rgba(20,21,24, 0.85);
 }
 
 html.app-theme-dark .dtPagination .dtPagination__sizeSelect {

@@ -411,6 +411,9 @@ async function buildPersistedExtraction(input: {
     },
     catalogMatches,
   );
+  if (knownCatalogue?.picker) {
+    extractionJson.picker_v9 = knownCatalogue.picker;
+  }
   if (catalogueFirst.current) {
     extractionJson.catalogue_first = catalogueFirst.current.record;
     if (catalogueFirst.current.record.contentSummary) {

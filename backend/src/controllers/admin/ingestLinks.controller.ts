@@ -6,6 +6,7 @@ import {
   listIngestLinkItems,
   restoreIngestLink,
   updateIngestLink,
+  setIngestLinkIntakeMode,
 } from "../../services/admin/ingestLinks.service.js";
 import { buildIngestLinkItemsExcel } from "../../services/admin/ingestLinkExport.service.js";
 import type { UpdateIngestLinkInput } from "../../validators/admin.validators.js";
@@ -16,6 +17,16 @@ export async function listIngestLinksHandler(
 ): Promise<void> {
   const links = await listIngestLinks();
   res.json({ links });
+}
+
+export async function setIngestLinkIntakeModeHandler(
+  req: Request,
+  res: Response,
+): Promise<void> {
+  const id = Number(req.params.id);
+  const mode = String((req.body as { intakeMode?: unknown })?.intakeMode ?? "").trim().toLowerCase();
+  const link = await setIngestLinkIntakeMode(id, mode);
+  res.json({ ok: true, message: "Feed type updated.", link });
 }
 
 export async function updateIngestLinkHandler(

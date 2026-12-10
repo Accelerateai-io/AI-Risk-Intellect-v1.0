@@ -68,8 +68,12 @@ function buildCache(): void {
 
   // Include LEGACY models in the picker (e.g. Claude 3 Sonnet). That is generally
   // not recommended — AWS may block or retire those endpoints.
+  // Models our AWS account can no longer call (Asad, 8 Dec: Opus 4.1). BEDROCK_HIDDEN_MODELS (regex) extends it.
+  const hiddenExtra = process.env.BEDROCK_HIDDEN_MODELS?.trim();
+  const hidden = new RegExp(hiddenExtra ? `claude-opus-4-1|${hiddenExtra}` : "claude-opus-4-1", "i");
   for (const model of parsed.models) {
     if (!isTextGenerationModel(model)) continue;
+    if (hidden.test(model.modelId)) continue;
 
     const resolvedId = withUsModelPrefix(model.modelId);
     byId.set(model.modelId, model);

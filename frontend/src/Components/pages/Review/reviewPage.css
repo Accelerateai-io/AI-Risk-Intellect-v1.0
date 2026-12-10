@@ -1,18 +1,18 @@
 .reviewPage {
   --page-header-title-color: var(--rev-text);
   --page-header-subtitle-color: var(--rev-muted);
-  --rev-surface: #0f1419;
-  --rev-card: #151b24;
-  --rev-border: rgba(148, 163, 184, 0.12);
-  --rev-text: #f8fafc;
-  --rev-muted: #94a3b8;
-  --rev-input-bg: #1e293b;
+  --rev-surface: #0b0b0c;
+  --rev-card: #141518;
+  --rev-border: rgba(134,139,148, 0.12);
+  --rev-text: #f6f7f8;
+  --rev-muted: #a1a5ad;
+  --rev-input-bg: #141518;
   --rev-teal: var(--main-auth-button-color, #1cb0d4);
-  --rev-teal-glow: rgba(28, 176, 212, 0.35);
+  --rev-teal-glow: rgba(28,176,212, 0.35);
   --rev-approve: #22c55e;
   --rev-approve-bg: rgba(34, 197, 94, 0.14);
-  --rev-correct: #3b82f6;
-  --rev-correct-bg: rgba(59, 130, 246, 0.16);
+  --rev-correct: #1cb0d4;
+  --rev-correct-bg: rgba(28,176,212, 0.16);
   --rev-reject: #ef4444;
   --rev-reject-bg: rgba(239, 68, 68, 0.14);
   --rev-score-bg: rgba(239, 68, 68, 0.18);
@@ -70,7 +70,7 @@
   flex: 0 0 7.5rem;
   padding: 0 1.75rem 0 0.65rem;
   border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  border: 1px solid rgba(134,139,148, 0.2);
   background: var(--rev-input-bg);
   color: var(--rev-text);
   font: inherit;
@@ -84,14 +84,14 @@
 
 .reviewPage__whySelect:focus {
   outline: none;
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.2);
 }
 
 html:not(.app-theme-dark) .reviewPage__whySelect {
   background-color: #fff;
-  border-color: #cbd5e1;
-  color: #0f172a;
+  border-color: #d4d6db;
+  color: #0b0b0c;
 }
 
 .reviewPage__assigneePicker {
@@ -170,7 +170,7 @@ html:not(.app-theme-dark) .reviewPage__whySelect {
   padding: 0 2.15rem 0 0.75rem;
   border-radius: 8px;
   border: 1px solid var(--rev-border);
-  background: rgba(30, 41, 59, 0.45);
+  background: rgba(20,21,24, 0.45);
   color: var(--rev-text);
   font: inherit;
   font-size: var(--rev-font-body);
@@ -184,8 +184,8 @@ html:not(.app-theme-dark) .reviewPage__whySelect {
 }
 
 .reviewPage__feedbackSelect:hover {
-  background: rgba(51, 65, 85, 0.55);
-  border-color: rgba(148, 163, 184, 0.22);
+  background: rgba(42,43,48, 0.55);
+  border-color: rgba(134,139,148, 0.22);
 }
 
 .reviewPage__feedbackSelect:focus-visible {
@@ -219,9 +219,9 @@ html:not(.app-theme-dark) .reviewPage__whySelect {
   align-items: center;
   gap: 0.35rem;
   padding: 0.25rem;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--rev-border);
-  background: rgba(30, 41, 59, 0.2);
+  background: rgba(20,21,24, 0.2);
   width: fit-content;
 }
 
@@ -247,14 +247,14 @@ html:not(.app-theme-dark) .reviewPage__whySelect {
 
 .reviewPage__feedbackTab:hover {
   color: var(--rev-text);
-  background: rgba(148, 163, 184, 0.08);
+  background: rgba(134,139,148, 0.08);
 }
 
 .reviewPage__feedbackTab--selected {
   color: var(--rev-text);
   background: var(--rev-card);
   border-color: var(--rev-border);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 2px rgba(11,11,12, 0.08);
 }
 
 .reviewPage__feedbackTabCount {
@@ -265,7 +265,7 @@ html:not(.app-theme-dark) .reviewPage__whySelect {
   height: 1.15rem;
   padding: 0 0.3rem;
   border-radius: 999px;
-  background: rgba(148, 163, 184, 0.18);
+  background: rgba(134,139,148, 0.18);
   color: inherit;
   font-size: var(--rev-font-meta);
   font-weight: 700;
@@ -357,15 +357,15 @@ html:not(.app-theme-dark) .reviewPage__whySelect {
   z-index: 1200;
   transform: translate(-100%, -50%);
   padding: 0.3rem 0.55rem;
-  border-radius: 5px;
-  background: #0f172a;
-  color: #f8fafc;
+  border-radius: 8px;
+  background: #0b0b0c;
+  color: #f6f7f8;
   font-size: var(--rev-font-meta);
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
   pointer-events: none;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+  box-shadow: 0 4px 12px rgba(11,11,12, 0.28);
 }
 
 .reviewPage__feedbackActionSlot {
@@ -383,7 +383,7 @@ html:not(.app-theme-dark) .reviewPage__whySelect {
   padding: 0;
   border-radius: 8px;
   border: 1px solid var(--rev-border);
-  background: rgba(148, 163, 184, 0.08);
+  background: rgba(134,139,148, 0.08);
   color: var(--rev-muted);
   cursor: pointer;
   text-decoration: none;
@@ -395,7 +395,7 @@ html:not(.app-theme-dark) .reviewPage__whySelect {
 
 .reviewPage__feedbackActionBtn:hover:not(:disabled) {
   color: var(--rev-text);
-  background: rgba(148, 163, 184, 0.16);
+  background: rgba(134,139,148, 0.16);
 }
 
 .reviewPage__feedbackActionBtn--move:hover:not(:disabled) {
@@ -406,8 +406,8 @@ html:not(.app-theme-dark) .reviewPage__whySelect {
 
 .reviewPage__feedbackActionBtn--link:hover {
   color: var(--rev-teal);
-  border-color: rgba(28, 176, 212, 0.35);
-  background: rgba(28, 176, 212, 0.1);
+  border-color: rgba(134,139,148, 0.35);
+  background: rgba(28,176,212, 0.1);
 }
 
 .reviewPage__feedbackActionBtn:disabled {
@@ -417,8 +417,8 @@ html:not(.app-theme-dark) .reviewPage__whySelect {
 
 html:not(.app-theme-dark) .reviewPage__feedbackActionBtn {
   background: #fff;
-  border-color: #cbd5e1;
-  color: #64748b;
+  border-color: #d4d6db;
+  color: #646973;
 }
 
 html:not(.app-theme-dark) .reviewPage__feedbackActionBtn--move:hover:not(:disabled) {
@@ -429,8 +429,8 @@ html:not(.app-theme-dark) .reviewPage__feedbackActionBtn--move:hover:not(:disabl
 
 html:not(.app-theme-dark) .reviewPage__feedbackActionBtn--link:hover {
   color: var(--rev-teal);
-  border-color: rgba(28, 176, 212, 0.35);
-  background: rgba(28, 176, 212, 0.08);
+  border-color: rgba(134,139,148, 0.35);
+  background: rgba(28,176,212, 0.08);
 }
 
 .reviewPage__feedbackList {
@@ -455,15 +455,15 @@ html:not(.app-theme-dark) .reviewPage__feedbackActionBtn--link:hover {
 }
 
 .reviewPage__pill--onRisks {
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.14);
-  border-color: rgba(56, 189, 248, 0.35);
+  color: #5cc8e4;
+  background: rgba(92,200,228, 0.14);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 .reviewPage__pill--awaitingMove {
-  color: #a78bfa;
-  background: rgba(167, 139, 250, 0.14);
-  border-color: rgba(167, 139, 250, 0.35);
+  color: #8adcef;
+  background: rgba(138,220,239, 0.14);
+  border-color: rgba(138,220,239, 0.35);
 }
 
 .reviewPage__pill--why {
@@ -493,10 +493,10 @@ html:not(.app-theme-dark) .reviewPage__feedbackActionBtn--link:hover {
   width: min(18rem, 70vw);
   padding: 0.7rem 0.8rem;
   border-radius: 8px;
-  border: 1px solid var(--rev-border, rgba(148, 163, 184, 0.28));
-  background: var(--rev-card, #1e293b);
-  color: var(--rev-text, #f8fafc);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+  border: 1px solid var(--rev-border, rgba(134,139,148, 0.28));
+  background: var(--rev-card, #141518);
+  color: var(--rev-text, #f6f7f8);
+  box-shadow: 0 8px 24px rgba(11,11,12, 0.35);
   text-align: left;
   text-transform: none;
   letter-spacing: normal;
@@ -517,7 +517,7 @@ html:not(.app-theme-dark) .reviewPage__feedbackActionBtn--link:hover {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--rev-muted, #94a3b8);
+  color: var(--rev-muted, #a1a5ad);
 }
 
 .reviewPage__whyTipBody {
@@ -525,29 +525,29 @@ html:not(.app-theme-dark) .reviewPage__feedbackActionBtn--link:hover {
   font-size: 0.8125rem;
   line-height: 1.45;
   white-space: pre-line;
-  color: var(--rev-text, #f8fafc);
+  color: var(--rev-text, #f6f7f8);
 }
 
 html:not(.app-theme-dark) .reviewPage__whyTipPanel {
   background: #fff;
-  border-color: #e2e8f0;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  border-color: #e3e5e8;
+  box-shadow: 0 8px 24px rgba(11,11,12, 0.12);
 }
 
 html:not(.app-theme-dark) .reviewPage__whyTipBody {
-  color: #0f172a;
+  color: #0b0b0c;
 }
 
 .reviewPage__pill--whyLanguage {
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.14);
-  border-color: rgba(56, 189, 248, 0.35);
+  color: #5cc8e4;
+  background: rgba(92,200,228, 0.14);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 .reviewPage__pill--whyDuplicate {
-  color: #a78bfa;
-  background: rgba(167, 139, 250, 0.14);
-  border-color: rgba(167, 139, 250, 0.35);
+  color: #8adcef;
+  background: rgba(138,220,239, 0.14);
+  border-color: rgba(138,220,239, 0.35);
 }
 
 .reviewPage__pill--whyCatalog {
@@ -632,14 +632,14 @@ html:not(.app-theme-dark) .reviewPage__moveStatus--onRisks {
 
 html:not(.app-theme-dark) .reviewPage__pill--onRisks {
   color: #0369a1;
-  background: #e0f2fe;
-  border-color: #7dd3fc;
+  background: #e9f7fb;
+  border-color: #8adcef;
 }
 
 html:not(.app-theme-dark) .reviewPage__pill--awaitingMove {
   color: #6d28d9;
-  background: #ede9fe;
-  border-color: #c4b5fd;
+  background: #e9f7fb;
+  border-color: #b5ebf6;
 }
 
 html:not(.app-theme-dark) .reviewPage__moveToRisksBtn {
@@ -679,13 +679,13 @@ html:not(.app-theme-dark) .reviewPage__moveToRisksBtn:hover:not(:disabled) {
 }
 
 html:not(.app-theme-dark) .reviewPage__feedbackTabs {
-  background: #f8fafc;
-  border-color: #e2e8f0;
+  background: #f6f7f8;
+  border-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .reviewPage__feedbackTab--selected {
   background: #fff;
-  border-color: #e2e8f0;
+  border-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .reviewPage__pill--raw {
@@ -702,14 +702,14 @@ html:not(.app-theme-dark) .reviewPage__pill--structured {
 
 html:not(.app-theme-dark) .reviewPage__pill--whyLanguage {
   color: #0369a1;
-  background: #e0f2fe;
-  border-color: #7dd3fc;
+  background: #e9f7fb;
+  border-color: #8adcef;
 }
 
 html:not(.app-theme-dark) .reviewPage__pill--whyDuplicate {
   color: #6d28d9;
-  background: #ede9fe;
-  border-color: #c4b5fd;
+  background: #e9f7fb;
+  border-color: #b5ebf6;
 }
 
 html:not(.app-theme-dark) .reviewPage__pill--whyCatalog {
@@ -739,7 +739,7 @@ html:not(.app-theme-dark) .reviewPage__pill--whyReview {
   justify-content: space-between;
   gap: 1rem;
   padding: 1.1rem 1.2rem;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--rev-card);
   border: 1px solid var(--rev-border);
   box-sizing: border-box;
@@ -854,7 +854,7 @@ html:not(.app-theme-dark) .reviewPage__pill--whyReview {
   padding: 0.35rem 0.65rem;
   border-radius: 8px;
   border: 1px solid var(--rev-border);
-  background: rgba(30, 41, 59, 0.45);
+  background: rgba(20,21,24, 0.45);
   color: var(--rev-text);
   font: inherit;
   font-size: var(--rev-font-small);
@@ -891,7 +891,7 @@ html:not(.app-theme-dark) .reviewPage__pill--whyReview {
   justify-content: center;
   gap: 0.28rem;
   padding: 0.22rem 0.55rem;
-  border-radius: 5px;
+  border-radius: 8px;
   border: 1px solid transparent;
   font: inherit;
   font-size: var(--rev-font-small);
@@ -913,9 +913,9 @@ html:not(.app-theme-dark) .reviewPage__pill--whyReview {
 }
 
 .reviewPage__actionBtn--view {
-  background: rgba(28, 176, 212, 0.14);
+  background: rgba(28,176,212, 0.14);
   color: var(--rev-teal);
-  border-color: rgba(28, 176, 212, 0.35);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 .reviewPage__actionBtn--approve {
@@ -926,8 +926,8 @@ html:not(.app-theme-dark) .reviewPage__pill--whyReview {
 
 .reviewPage__actionBtn--correct {
   background: var(--rev-correct-bg);
-  color: #93c5fd;
-  border-color: rgba(59, 130, 246, 0.4);
+  color: #8adcef;
+  border-color: rgba(134,139,148, 0.4);
 }
 
 .reviewPage__actionBtn--reject {
@@ -945,7 +945,7 @@ html:not(.app-theme-dark) .reviewPage__pill--whyReview {
   padding: 0;
   border-radius: 8px;
   border: 1px solid var(--rev-border);
-  background: rgba(15, 23, 42, 0.35);
+  background: rgba(11,11,12, 0.35);
   color: var(--rev-muted);
   cursor: pointer;
   transition:
@@ -955,7 +955,7 @@ html:not(.app-theme-dark) .reviewPage__pill--whyReview {
 
 .reviewPage__moreBtn:hover {
   color: var(--rev-text);
-  background: rgba(51, 65, 85, 0.45);
+  background: rgba(42,43,48, 0.45);
 }
 
 .reviewPage__moreBtn:focus-visible {
@@ -966,9 +966,9 @@ html:not(.app-theme-dark) .reviewPage__pill--whyReview {
 html:not(.app-theme-dark) .reviewPage {
   --rev-surface: #fff;
   --rev-card: #fff;
-  --rev-border: rgba(15, 23, 42, 0.08);
-  --rev-text: #0f172a;
-  --rev-muted: #64748b;
+  --rev-border: rgba(11,11,12, 0.08);
+  --rev-text: #0b0b0c;
+  --rev-muted: #646973;
   --rev-input-bg: #fff;
   --rev-score-bg: rgba(254, 226, 226, 0.95);
   --rev-priority-bg: rgba(254, 249, 195, 0.9);
@@ -977,13 +977,13 @@ html:not(.app-theme-dark) .reviewPage {
 
 html:not(.app-theme-dark) .reviewPage__feedbackSelect {
   background: #fff;
-  border-color: #e2e8f0;
+  border-color: #e3e5e8;
   color: var(--rev-text);
 }
 
 html:not(.app-theme-dark) .reviewPage__feedbackSelect:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: #f6f7f8;
+  border-color: #d4d6db;
 }
 
 html:not(.app-theme-dark) .reviewPage__feedbackSelectChevron {
@@ -1003,9 +1003,9 @@ html:not(.app-theme-dark) .reviewPage__actionBtn--approve {
 }
 
 html:not(.app-theme-dark) .reviewPage__actionBtn--correct {
-  color: #1d4ed8;
+  color: #149bb8;
   background: #dbeafe;
-  border-color: #93c5fd;
+  border-color: #8adcef;
 }
 
 html:not(.app-theme-dark) .reviewPage__actionBtn--reject {
@@ -1017,23 +1017,23 @@ html:not(.app-theme-dark) .reviewPage__actionBtn--reject {
 html:not(.app-theme-dark) .reviewPage__domainSelect,
 html:not(.app-theme-dark) .reviewPage__domainCustomInput {
   background: #fff;
-  border-color: #e2e8f0;
+  border-color: #e3e5e8;
   color: var(--rev-text);
 }
 
 html:not(.app-theme-dark) .reviewPage__cardUrl {
-  color: #0e7490;
+  color: #149bb8;
 }
 
 html:not(.app-theme-dark) .reviewPage__moreBtn {
-  background: #f8fafc;
-  border-color: #e2e8f0;
-  color: #64748b;
+  background: #f6f7f8;
+  border-color: #e3e5e8;
+  color: #646973;
 }
 
 html.app-theme-dark .reviewPage {
-  --rev-surface: #0f172a;
-  --rev-card: #1e293b;
+  --rev-surface: #0b0b0c;
+  --rev-card: #141518;
 }
 
 html.app-theme-dark .reviewPage__feedbackSelect {
@@ -1071,7 +1071,7 @@ html.app-theme-dark .reviewPage__feedbackSelect {
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.35;
-  color: var(--rev-muted, #64748b);
+  color: var(--rev-muted, #646973);
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
@@ -1092,7 +1092,7 @@ html.app-theme-dark .reviewPage__feedbackSelect {
   flex-shrink: 0;
   padding: 0.75rem 1.1rem 1.35rem;
   margin-top: 0;
-  border-top: 1px solid var(--rev-border, rgba(148, 163, 184, 0.25));
+  border-top: 1px solid var(--rev-border, rgba(134,139,148, 0.25));
 }
 
 .reviewFeedbackDialog .usersPage__dialogActions {
@@ -1104,15 +1104,15 @@ html.app-theme-dark .reviewPage__feedbackSelect {
   margin: 0;
   font-size: 0.8125rem;
   line-height: 1.45;
-  color: var(--rev-muted, #64748b);
+  color: var(--rev-muted, #646973);
 }
 
 .reviewFeedbackDialog__why {
   margin: 0;
   padding: 0.65rem 0.75rem;
   border-radius: 8px;
-  border: 1px solid var(--rev-border, rgba(148, 163, 184, 0.25));
-  background: rgba(30, 41, 59, 0.12);
+  border: 1px solid var(--rev-border, rgba(134,139,148, 0.25));
+  background: rgba(20,21,24, 0.12);
 }
 
 .reviewFeedbackDialog__whyLabel {
@@ -1121,7 +1121,7 @@ html.app-theme-dark .reviewPage__feedbackSelect {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--rev-muted, #64748b);
+  color: var(--rev-muted, #646973);
 }
 
 .reviewFeedbackDialog__whyBody {
@@ -1138,7 +1138,7 @@ html.app-theme-dark .reviewPage__feedbackSelect {
   font-size: 0.8125rem;
   line-height: 1.45;
   white-space: pre-line;
-  color: var(--rev-text, #f8fafc);
+  color: var(--rev-text, #f6f7f8);
 }
 
 .reviewFeedbackDialog__domainMap {
@@ -1152,17 +1152,17 @@ html.app-theme-dark .reviewPage__feedbackSelect {
   box-sizing: border-box;
   padding: 0.55rem 0.7rem;
   border-radius: 8px;
-  border: 1px solid var(--rev-border, rgba(148, 163, 184, 0.28));
-  background: var(--rev-input-bg, #1e293b);
-  color: var(--rev-text, #f8fafc);
+  border: 1px solid var(--rev-border, rgba(134,139,148, 0.28));
+  background: var(--rev-input-bg, #141518);
+  color: var(--rev-text, #f6f7f8);
   font: inherit;
   font-size: 0.875rem;
 }
 
 html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
   background: #fff;
-  border-color: #e2e8f0;
-  color: #0f172a;
+  border-color: #e3e5e8;
+  color: #0b0b0c;
 }
 
 .reviewFeedbackDialog__meta {
@@ -1172,8 +1172,8 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
   margin: 0;
   padding: 0.65rem 0.75rem;
   border-radius: 8px;
-  border: 1px solid var(--rev-border, rgba(148, 163, 184, 0.25));
-  background: rgba(30, 41, 59, 0.12);
+  border: 1px solid var(--rev-border, rgba(134,139,148, 0.25));
+  background: rgba(20,21,24, 0.12);
 }
 
 .reviewFeedbackDialog__metaRow {
@@ -1189,7 +1189,7 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--rev-muted, #64748b);
+  color: var(--rev-muted, #646973);
 }
 
 .reviewFeedbackDialog__metaRow dd {
@@ -1218,17 +1218,17 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--rev-muted, #64748b);
+  color: var(--rev-muted, #646973);
 }
 
 .reviewFeedbackDialog__textarea {
   width: 100%;
   min-height: 7rem;
   padding: 0.65rem 0.75rem;
-  border: 1px solid var(--rev-border, rgba(148, 163, 184, 0.2));
+  border: 1px solid var(--rev-border, rgba(134,139,148, 0.2));
   border-radius: 8px;
-  background: var(--rev-input-bg, #1e293b);
-  color: var(--rev-text, #f8fafc);
+  background: var(--rev-input-bg, #141518);
+  color: var(--rev-text, #f6f7f8);
   font: inherit;
   font-size: 0.875rem;
   line-height: 1.45;
@@ -1238,7 +1238,7 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
 
 .reviewFeedbackDialog__textarea:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--rev-teal-glow, rgba(28, 176, 212, 0.35));
+  box-shadow: 0 0 0 2px var(--rev-teal-glow, rgba(28,176,212, 0.35));
 }
 
 .reviewFeedbackDialog__fieldset {
@@ -1254,9 +1254,9 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
   gap: 0.35rem;
   margin-bottom: 1rem;
   padding: 0.25rem;
-  border-radius: 10px;
-  border: 1px solid var(--rev-border, rgba(148, 163, 184, 0.2));
-  background: rgba(30, 41, 59, 0.2);
+  border-radius: 12px;
+  border: 1px solid var(--rev-border, rgba(134,139,148, 0.2));
+  background: rgba(20,21,24, 0.2);
 }
 
 .reviewFeedbackDialog__tab {
@@ -1267,7 +1267,7 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
-  color: var(--rev-muted, #64748b);
+  color: var(--rev-muted, #646973);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
@@ -1279,15 +1279,15 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
 }
 
 .reviewFeedbackDialog__tab:hover:not(:disabled) {
-  color: var(--rev-text, #f8fafc);
-  background: rgba(148, 163, 184, 0.08);
+  color: var(--rev-text, #f6f7f8);
+  background: rgba(134,139,148, 0.08);
 }
 
 .reviewFeedbackDialog__tab--selected {
-  color: var(--rev-text, #f8fafc);
-  background: var(--rev-card, #151b24);
-  border-color: var(--rev-border, rgba(148, 163, 184, 0.2));
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  color: var(--rev-text, #f6f7f8);
+  background: var(--rev-card, #141518);
+  border-color: var(--rev-border, rgba(134,139,148, 0.2));
+  box-shadow: 0 1px 2px rgba(11,11,12, 0.08);
 }
 
 .reviewFeedbackDialog__tab:disabled {
@@ -1302,9 +1302,9 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
   gap: 1rem;
   margin-top: 1rem;
   padding: 0.75rem 0.85rem;
-  border-radius: 10px;
-  border: 1px solid var(--rev-border, rgba(148, 163, 184, 0.2));
-  background: rgba(30, 41, 59, 0.18);
+  border-radius: 12px;
+  border: 1px solid var(--rev-border, rgba(134,139,148, 0.2));
+  background: rgba(20,21,24, 0.18);
 }
 
 .reviewFeedbackDialog__moveText {
@@ -1316,14 +1316,14 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
   display: block;
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--rev-text, #f8fafc);
+  color: var(--rev-text, #f6f7f8);
 }
 
 .reviewFeedbackDialog__moveDesc {
   margin: 0.2rem 0 0;
   font-size: 0.8125rem;
   line-height: 1.4;
-  color: var(--rev-muted, #64748b);
+  color: var(--rev-muted, #646973);
 }
 
 .reviewFeedbackDialog__switch {
@@ -1333,7 +1333,7 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
   height: 1.5rem;
   margin: 0;
   padding: 0;
-  border: 1px solid rgba(148, 163, 184, 0.35);
+  border: 1px solid rgba(134,139,148, 0.35);
   border-radius: 999px;
   background: rgba(100, 116, 139, 0.45);
   cursor: pointer;
@@ -1344,7 +1344,7 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
 
 .reviewFeedbackDialog__switch--on {
   background: var(--rev-teal, #1cb0d4);
-  border-color: rgba(28, 176, 212, 0.55);
+  border-color: rgba(134,139,148, 0.55);
 }
 
 .reviewFeedbackDialog__switchThumb {
@@ -1355,7 +1355,7 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
   height: 1.15rem;
   border-radius: 999px;
   background: #fff;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 1px 3px rgba(11,11,12, 0.22);
   transition: transform 0.15s ease;
 }
 
@@ -1365,7 +1365,7 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
 
 .reviewFeedbackDialog__switch:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--rev-teal-glow, rgba(28, 176, 212, 0.35));
+  box-shadow: 0 0 0 2px var(--rev-teal-glow, rgba(28,176,212, 0.35));
 }
 
 .reviewFeedbackDialog__switch:disabled {
@@ -1379,7 +1379,7 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
 
 .reviewFeedbackDialog__moveRow--disabled .reviewFeedbackDialog__moveLabel,
 .reviewFeedbackDialog__moveRow--disabled .reviewFeedbackDialog__moveDesc {
-  color: var(--rev-muted, #64748b);
+  color: var(--rev-muted, #646973);
 }
 
 .reviewFeedbackDialog__tabPanel {
@@ -1392,7 +1392,7 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
   margin: 0;
   font-size: 0.75rem;
   line-height: 1.4;
-  color: var(--rev-muted, #64748b);
+  color: var(--rev-muted, #646973);
 }
 
 .reviewFeedbackDialog__panelHint--move {
@@ -1400,7 +1400,7 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
   border-radius: 8px;
   border: 1px solid rgba(34, 197, 94, 0.28);
   background: rgba(34, 197, 94, 0.08);
-  color: var(--rev-text, #f8fafc);
+  color: var(--rev-text, #f6f7f8);
 }
 
 .reviewFeedbackDialog__panelHint--info {
@@ -1409,15 +1409,15 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
   gap: 0.4rem;
   padding: 0.5rem 0.65rem;
   border-radius: 8px;
-  border: 1px solid rgba(59, 130, 246, 0.28);
-  background: rgba(59, 130, 246, 0.08);
-  color: var(--rev-text, #f8fafc);
+  border: 1px solid rgba(134,139,148, 0.28);
+  background: rgba(28,176,212, 0.08);
+  color: var(--rev-text, #f6f7f8);
 }
 
 .reviewFeedbackDialog__panelHint--info svg {
   flex-shrink: 0;
   margin-top: 0.1rem;
-  color: #60a5fa;
+  color: #5cc8e4;
 }
 
 .reviewFeedbackDialog__moveRow--onRisks {
@@ -1430,7 +1430,7 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__domainSelect {
 }
 
 .reviewFeedbackDialog__moveRow--onRisks .reviewFeedbackDialog__moveDesc {
-  color: var(--rev-muted, #64748b);
+  color: var(--rev-muted, #646973);
 }
 
 html:not(.app-theme-dark) .reviewFeedbackDialog__moveRow--onRisks {
@@ -1450,7 +1450,7 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__moveRow--onRisks .reviewFeedbac
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(11,11,12, 0.55);
 }
 
 .reviewFeedbackDialog__confirm {
@@ -1466,32 +1466,32 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__moveRow--onRisks .reviewFeedbac
 }
 
 html:not(.app-theme-dark) .reviewFeedbackDialog__why {
-  background: #f8fafc;
-  border-color: #e2e8f0;
+  background: #f6f7f8;
+  border-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .reviewFeedbackDialog__whyReason {
-  color: #0f172a;
+  color: #0b0b0c;
 }
 
 html:not(.app-theme-dark) .reviewFeedbackDialog__tabs {
-  background: #f8fafc;
-  border-color: #e2e8f0;
+  background: #f6f7f8;
+  border-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .reviewFeedbackDialog__tab--selected {
   background: #fff;
-  border-color: #e2e8f0;
-  color: #0f172a;
+  border-color: #e3e5e8;
+  color: #0b0b0c;
 }
 
 html:not(.app-theme-dark) .reviewFeedbackDialog__moveRow {
-  background: #f8fafc;
-  border-color: #e2e8f0;
+  background: #f6f7f8;
+  border-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .reviewFeedbackDialog__moveLabel {
-  color: #0f172a;
+  color: #0b0b0c;
 }
 
 html:not(.app-theme-dark) .reviewFeedbackDialog__panelHint--move {
@@ -1501,13 +1501,13 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__panelHint--move {
 }
 
 html:not(.app-theme-dark) .reviewFeedbackDialog__panelHint--info {
-  background: #eff6ff;
-  border-color: #93c5fd;
+  background: #e9f7fb;
+  border-color: #8adcef;
   color: #1e3a8a;
 }
 
 html:not(.app-theme-dark) .reviewFeedbackDialog__panelHint--info svg {
-  color: #2563eb;
+  color: #1cb0d4;
 }
 
 .reviewFeedbackDialog__legend {
@@ -1517,7 +1517,7 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__panelHint--info svg {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--rev-muted, #64748b);
+  color: var(--rev-muted, #646973);
 }
 
 .reviewFeedbackDialog__options {
@@ -1535,8 +1535,8 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__panelHint--info svg {
   min-width: 0;
   padding: 0.65rem 0.75rem;
   border-radius: 8px;
-  border: 1px solid var(--rev-border, rgba(148, 163, 184, 0.2));
-  background: rgba(30, 41, 59, 0.25);
+  border: 1px solid var(--rev-border, rgba(134,139,148, 0.2));
+  background: rgba(20,21,24, 0.25);
   cursor: pointer;
   transition:
     border-color 0.12s ease,
@@ -1544,14 +1544,14 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__panelHint--info svg {
 }
 
 .reviewFeedbackDialog__option--selected {
-  border-color: rgba(28, 176, 212, 0.45);
-  background: rgba(28, 176, 212, 0.08);
+  border-color: rgba(134,139,148, 0.45);
+  background: rgba(28,176,212, 0.08);
 }
 
 .reviewFeedbackDialog__optionLabel {
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--rev-text, #f8fafc);
+  color: var(--rev-text, #f6f7f8);
 }
 
 .reviewFeedbackDialog__optionHead {
@@ -1565,7 +1565,7 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__panelHint--info svg {
   margin: 0;
   font-size: 0.8125rem;
   line-height: 1.4;
-  color: var(--rev-muted, #64748b);
+  color: var(--rev-muted, #646973);
 }
 
 @media (max-width: 680px) {
@@ -1575,19 +1575,19 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__panelHint--info svg {
 }
 
 html:not(.app-theme-dark) .reviewFeedbackDialog__option {
-  background: #f8fafc;
-  border-color: #e2e8f0;
+  background: #f6f7f8;
+  border-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .reviewFeedbackDialog__option--selected {
-  background: #ecfeff;
-  border-color: #67e8f9;
+  background: #e9f7fb;
+  border-color: #8adcef;
 }
 
 /* --- Human Review: table select + sticky columns --- */
 .reviewPage {
   --rev-row-selected: #f0f9ff;
-  --rev-row-selected-accent: #0284c7;
+  --rev-row-selected-accent: #149bb8;
   --rev-bulk-bg: #f0f9ff;
   --rev-bulk-border: #bae6fd;
   --rev-bulk-text: #0c4a6e;
@@ -1670,9 +1670,9 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__option--selected {
   box-sizing: border-box;
   margin-bottom: 0.5rem;
   padding: 0.4rem 0.75rem;
-  border: 1px solid var(--rev-bulk-border, rgba(28, 176, 212, 0.28));
+  border: 1px solid var(--rev-bulk-border, rgba(134,139,148, 0.28));
   border-radius: 8px;
-  background: var(--rev-bulk-bg, rgba(14, 165, 233, 0.1));
+  background: var(--rev-bulk-bg, rgba(28,176,212, 0.1));
   color: var(--rev-bulk-text, var(--rev-text));
 }
 .reviewPage__bulkCount {
@@ -1705,8 +1705,8 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__option--selected {
   max-width: none;
   padding: 0 1.5rem 0 0.45rem;
   font-size: var(--rev-font-small);
-  border: 1px solid var(--rev-bulk-border, rgba(148, 163, 184, 0.28));
-  border-radius: 6px;
+  border: 1px solid var(--rev-bulk-border, rgba(134,139,148, 0.28));
+  border-radius: 8px;
   background: #fff;
   color: inherit;
 }
@@ -1728,7 +1728,7 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__option--selected {
   text-decoration: underline;
 }
 .reviewPage__unassigned {
-  color: var(--main-text-muted, #94a3b8);
+  color: var(--main-text-muted, #a1a5ad);
   font-style: italic;
 }
 .reviewPage .riskPage__table tbody tr.riskPage__row--selected > td,
@@ -1742,16 +1742,16 @@ html:not(.app-theme-dark) .reviewFeedbackDialog__option--selected {
 }
 
 html.app-theme-dark .reviewPage {
-  --rev-row-selected: rgba(14, 165, 233, 0.14);
-  --rev-row-selected-accent: #38bdf8;
-  --rev-bulk-bg: rgba(14, 165, 233, 0.12);
-  --rev-bulk-border: rgba(56, 189, 248, 0.35);
-  --rev-bulk-text: #e0f2fe;
+  --rev-row-selected: rgba(28,176,212, 0.14);
+  --rev-row-selected-accent: #5cc8e4;
+  --rev-bulk-bg: rgba(28,176,212, 0.12);
+  --rev-bulk-border: rgba(92,200,228, 0.35);
+  --rev-bulk-text: #e9f7fb;
 }
 
 html.app-theme-dark .reviewPage__bulkActions select {
-  background: #0f172a;
-  color: #e0f2fe;
+  background: #0b0b0c;
+  color: #e9f7fb;
 }
 
 .reviewFeedbackDialog__analysisActions {
@@ -1778,7 +1778,7 @@ html.app-theme-dark .reviewPage__bulkActions select {
   margin: 0.2rem 0 0;
   font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
 }
 
 .assignReviewsDialog__body {
@@ -1794,10 +1794,10 @@ html.app-theme-dark .reviewPage__bulkActions select {
   flex-direction: column;
   min-height: 0;
   flex: 1 1 auto;
-  border: 1px solid rgba(148, 163, 184, 0.22);
+  border: 1px solid rgba(134,139,148, 0.22);
   border-radius: 8px;
   overflow: hidden;
-  background: #f8fafc;
+  background: #f6f7f8;
 }
 
 .assignReviewsDialog__toolbar {
@@ -1806,10 +1806,10 @@ html.app-theme-dark .reviewPage__bulkActions select {
   gap: 0.55rem;
   flex-shrink: 0;
   padding: 0.6rem 0.75rem;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  border-bottom: 1px solid rgba(134,139,148, 0.18);
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--main-text-label, #475569);
+  color: var(--main-text-label, #50555f);
 }
 
 .assignReviewsDialog__toolbar input[type="checkbox"],
@@ -1836,7 +1836,7 @@ html.app-theme-dark .reviewPage__bulkActions select {
   align-items: center;
   column-gap: 0.7rem;
   padding: 0.65rem 0.75rem;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  border-bottom: 1px solid rgba(134,139,148, 0.14);
 }
 
 .assignReviewsDialog__item:last-child {
@@ -1844,7 +1844,7 @@ html.app-theme-dark .reviewPage__bulkActions select {
 }
 
 .assignReviewsDialog__item--selected {
-  background: rgba(28, 176, 212, 0.06);
+  background: rgba(28,176,212, 0.06);
 }
 
 .assignReviewsDialog__link {
@@ -1877,7 +1877,7 @@ html.app-theme-dark .reviewPage__bulkActions select {
   max-width: 100%;
   font-size: 0.8125rem;
   line-height: 1.4;
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
 }
 
 .assignReviewsDialog__assignee {
@@ -1887,17 +1887,17 @@ html.app-theme-dark .reviewPage__bulkActions select {
   text-overflow: ellipsis;
   padding: 0.15rem 0.45rem;
   /* border-radius: 999px; */
-  /* background: rgba(148, 163, 184, 0.14); */
+  /* background: rgba(134,139,148, 0.14); */
   font-size: 0.6875rem;
   font-weight: 500;
-  /* color: #475569; */
-  color:#94a3b8;
+  /* color: #50555f; */
+  color:var(--ds-muted, #a1a5ad);
   white-space: nowrap;
 }
 
 .assignReviewsDialog__assignee--empty {
   font-weight: 500;
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
   background: transparent;
 }
 
@@ -1907,7 +1907,7 @@ html.app-theme-dark .reviewPage__bulkActions select {
   align-items: center;
   gap: 0.65rem;
   padding: 0.85rem 1.1rem 1.25rem;
-  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  border-top: 1px solid rgba(134,139,148, 0.18);
 }
 
 .assignReviewsDialog__picker {
@@ -1922,17 +1922,17 @@ html.app-theme-dark .reviewPage__bulkActions select {
 }
 
 html.app-theme-dark .assignReviewsDialog__subtitle {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 html.app-theme-dark .assignReviewsDialog__panel {
-  border-color: rgba(148, 163, 184, 0.2);
-  background: rgba(15, 23, 42, 0.45);
+  border-color: rgba(134,139,148, 0.2);
+  background: rgba(11,11,12, 0.45);
 }
 
 html.app-theme-dark .assignReviewsDialog__toolbar {
-  border-bottom-color: rgba(148, 163, 184, 0.16);
-  color: #cbd5e1;
+  border-bottom-color: rgba(134,139,148, 0.16);
+  color: #d4d6db;
 }
 
 html.app-theme-dark .assignReviewsDialog__list {
@@ -1940,29 +1940,29 @@ html.app-theme-dark .assignReviewsDialog__list {
 }
 
 html.app-theme-dark .assignReviewsDialog__item {
-  border-bottom-color: rgba(148, 163, 184, 0.12);
+  border-bottom-color: rgba(134,139,148, 0.12);
 }
 
 html.app-theme-dark .assignReviewsDialog__item--selected {
-  background: rgba(28, 176, 212, 0.1);
+  background: rgba(28,176,212, 0.1);
 }
 
 html.app-theme-dark .assignReviewsDialog__title {
-  color: #e2e8f0;
+  color: #e3e5e8;
 }
 
 html.app-theme-dark .assignReviewsDialog__assignee {
-  background: rgba(148, 163, 184, 0.16);
-  color: #cbd5e1;
+  background: rgba(134,139,148, 0.16);
+  color: #d4d6db;
 }
 
 html.app-theme-dark .assignReviewsDialog__assignee--empty {
   background: transparent;
-  color: #64748b;
+  color: #646973;
 }
 
 html.app-theme-dark .assignReviewsDialog__footer {
-  border-top-color: rgba(148, 163, 184, 0.16);
+  border-top-color: rgba(134,139,148, 0.16);
 }
 
 
@@ -1985,8 +1985,8 @@ html.app-theme-dark .assignReviewsDialog__footer {
   height: 40px;
   padding: 0 0.55rem 0 0.65rem;
   border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  background: var(--rev-input-bg, #1e293b);
+  border: 1px solid rgba(134,139,148, 0.2);
+  background: var(--rev-input-bg, #141518);
   color: inherit;
   font: inherit;
   font-size: var(--rev-font-body, 0.8125rem);
@@ -1997,7 +1997,7 @@ html.app-theme-dark .assignReviewsDialog__footer {
   height: 1.85rem;
   min-height: 1.85rem;
   padding: 0 0.4rem 0 0.55rem;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: var(--rev-font-small);
 }
 
@@ -2009,8 +2009,8 @@ html.app-theme-dark .assignReviewsDialog__footer {
 .assigneePicker__trigger:focus-visible,
 .assigneePicker--open .assigneePicker__trigger {
   outline: none;
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.2);
 }
 
 .assigneePicker__value {
@@ -2026,9 +2026,9 @@ html.app-theme-dark .assignReviewsDialog__footer {
   flex-direction: column;
   max-height: 18rem;
   border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.28);
+  border: 1px solid rgba(134,139,148, 0.28);
   background: #fff;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 10px 28px rgba(11,11,12, 0.18);
   overflow: hidden;
 }
 
@@ -2038,9 +2038,9 @@ html.app-theme-dark .assignReviewsDialog__footer {
   gap: 0.4rem;
   margin: 0.45rem 0.45rem 0;
   padding: 0.35rem 0.5rem;
-  border-radius: 6px;
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  color: #64748b;
+  border-radius: 8px;
+  border: 1px solid rgba(134,139,148, 0.28);
+  color: #646973;
 }
 
 .assigneePicker__search input {
@@ -2083,56 +2083,56 @@ html.app-theme-dark .assignReviewsDialog__footer {
 
 .assigneePicker__option:hover,
 .assigneePicker__option--selected {
-  background: rgba(14, 165, 233, 0.1);
+  background: rgba(28,176,212, 0.1);
 }
 
 .assigneePicker__meta {
   font-size: 0.6875rem;
-  color: #64748b;
+  color: #646973;
 }
 
 .assigneePicker__empty {
   padding: 0.65rem 0.7rem;
-  color: #64748b;
+  color: #646973;
   font-size: 0.8125rem;
 }
 
 html:not(.app-theme-dark) .assigneePicker__trigger {
   background: #fff;
-  border-color: #cbd5e1;
-  color: #0f172a;
+  border-color: #d4d6db;
+  color: #0b0b0c;
 }
 
 html.app-theme-dark .assigneePicker__trigger {
-  background: #0f172a;
-  border-color: rgba(148, 163, 184, 0.28);
-  color: #e2e8f0;
+  background: #0b0b0c;
+  border-color: rgba(134,139,148, 0.28);
+  color: #e3e5e8;
 }
 
 html.app-theme-dark .assigneePicker__panel {
-  background: #0f172a;
-  border-color: rgba(148, 163, 184, 0.28);
-  color: #e2e8f0;
+  background: #0b0b0c;
+  border-color: rgba(134,139,148, 0.28);
+  color: #e3e5e8;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
 }
 
 html.app-theme-dark .assigneePicker__search {
-  border-color: rgba(148, 163, 184, 0.28);
-  color: #94a3b8;
+  border-color: rgba(134,139,148, 0.28);
+  color: var(--ds-muted, #a1a5ad);
 }
 
 html.app-theme-dark .assigneePicker__search input {
-  color: #e2e8f0;
+  color: #e3e5e8;
 }
 
 html.app-theme-dark .assigneePicker__option:hover,
 html.app-theme-dark .assigneePicker__option--selected {
-  background: rgba(56, 189, 248, 0.12);
+  background: rgba(92,200,228, 0.12);
 }
 
 html.app-theme-dark .assigneePicker__meta,
 html.app-theme-dark .assigneePicker__empty {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 .reviewPage__editMenuWrap {
@@ -2144,10 +2144,10 @@ html.app-theme-dark .assigneePicker__empty {
   min-width: 11.5rem;
   padding: 0.25rem 0.2rem;
   border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  background: #1e293b;
-  color: #f8fafc;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.28);
+  border: 1px solid rgba(134,139,148, 0.25);
+  background: #141518;
+  color: #f6f7f8;
+  box-shadow: 0 10px 30px rgba(11,11,12, 0.28);
 }
 
 .reviewPage__editMenu--portal {
@@ -2166,7 +2166,7 @@ html.app-theme-dark .assigneePicker__empty {
   width: 100%;
   padding: 0.4rem 0.65rem;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   font: inherit;
   font-size: 14px;
@@ -2177,7 +2177,7 @@ html.app-theme-dark .assigneePicker__empty {
 }
 
 .reviewPage__editMenuItem:hover:not(:disabled) {
-  background: rgba(28, 176, 212, 0.22);
+  background: rgba(28,176,212, 0.22);
 }
 
 .reviewPage__editMenuItem:disabled {
@@ -2187,11 +2187,11 @@ html.app-theme-dark .assigneePicker__empty {
 
 html:not(.app-theme-dark) .reviewPage__editMenu {
   background: #fff;
-  border-color: #e5e7eb;
-  color: #0f172a;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  border-color: #e3e5e8;
+  color: #0b0b0c;
+  box-shadow: 0 10px 30px rgba(11,11,12, 0.12);
 }
 
 html:not(.app-theme-dark) .reviewPage__editMenuItem:hover:not(:disabled) {
-  background: rgba(28, 176, 212, 0.16);
+  background: rgba(28,176,212, 0.16);
 }

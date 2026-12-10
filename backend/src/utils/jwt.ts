@@ -27,6 +27,10 @@ export function jwtExpiresIn(raw: string): SignOptions["expiresIn"] {
 export function signAccessToken(payload: AccessTokenPayload): string {
   const opts: SignOptions = {
     expiresIn: jwtExpiresIn(env.ACCESS_TOKEN_TTL),
+    // A unique id per token. Without it, two tokens issued for the same user in
+    // the same second are identical, their hashes collide on
+    // refresh_tokens.access_token_hash, and the refresh returns 500.
+    jwtid: crypto.randomUUID(),
   };
   return jwt.sign(payload, env.JWT_ACCESS_SECRET, opts);
 }

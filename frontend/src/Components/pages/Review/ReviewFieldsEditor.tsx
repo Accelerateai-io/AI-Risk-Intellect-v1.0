@@ -28,6 +28,7 @@ type FormState = {
   impact: string;
   aiProductName: string;
   aiProductVendor: string;
+  catalogueRiskId: string;
 };
 
 function initialFrom(risk: RiskDetail): FormState {
@@ -44,6 +45,7 @@ function initialFrom(risk: RiskDetail): FormState {
     impact: risk.riskScoring?.impact != null ? String(risk.riskScoring.impact) : "",
     aiProductName: clean(risk.product?.name ?? ""),
     aiProductVendor: clean(risk.product?.vendor ?? ""),
+    catalogueRiskId: clean(risk.assessment?.picker?.reviewerRiskId || (risk.assessment?.picker?.pickedRiskId === "NONE" ? "" : risk.assessment?.picker?.pickedRiskId) || ""),
   };
 }
 
@@ -191,6 +193,11 @@ export const ReviewFieldsEditor = memo(function ReviewFieldsEditor({
         <label>
           <span className="reviewFeedbackDialog__label">AI product vendor</span>
           <input type="text" value={form.aiProductVendor} onChange={(e) => set("aiProductVendor", e.target.value)} disabled={saving} />
+        </label>
+
+        <label>
+          <span className="reviewFeedbackDialog__label">Catalogue risk sent to AI-Q (e.g. RISK-413)</span>
+          <input type="text" value={form.catalogueRiskId} onChange={(e) => set("catalogueRiskId", e.target.value)} disabled={saving} placeholder="RISK-…" />
         </label>
 
         <label style={full}>

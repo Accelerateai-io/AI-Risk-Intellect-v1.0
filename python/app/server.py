@@ -346,7 +346,10 @@ def extract_risk(body: ExtractRiskBody) -> dict[str, object]:
     # The deterministic gate fires only when the content carries zero AI signal
     # at all; the optional LLM pre-check (behind AI_RELEVANCE_LLM_PRECHECK) can
     # confirm the skip but never drops content on its own (it is fail-open).
-    if _ai_relevance_gate_enabled() and has_no_ai_signal(
+    # With AIRI_PICKER=v9 our picker has already decided the page carries an AI risk
+    # (or held it as NONE for a person), so this keyword gate must not drop it.
+    our_picker_decides = os.getenv("AIRI_PICKER", "").strip().lower() == "v9"
+    if not our_picker_decides and _ai_relevance_gate_enabled() and has_no_ai_signal(
         body.text, title=body.title or "", url=body.url or ""
     ):
         if not (

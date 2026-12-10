@@ -708,10 +708,15 @@ describe("locked catalogue fields", () => {
         rationale: "same mechanism",
       },
     };
-    applyPreSaveFieldValidation(
-      extraction,
-      "The attacker deliberately used the hiring model to reject qualified applicants from one neighborhood.",
-    );
+    process.env.AIRI_KEYWORD_INTENT = "1"; // old keyword intent rule; off by default under taxonomy v2
+    try {
+      applyPreSaveFieldValidation(
+        extraction,
+        "The attacker deliberately used the hiring model to reject qualified applicants from one neighborhood.",
+      );
+    } finally {
+      delete process.env.AIRI_KEYWORD_INTENT;
+    }
     const risk = extraction.risk as { intent: string; primary_risk: string; domains: string };
     assert.equal(risk.intent, "Accidental");
     assert.equal(risk.primary_risk, "Technical");

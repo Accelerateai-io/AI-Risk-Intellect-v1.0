@@ -1,3 +1,4 @@
+import { taxonomyV2 } from "./taxonomyV2.js";
 /**
  * AI-Q Risk Domain & Taxonomy definitions (scoring backbone).
  * Source: `AI-Q Risk Domain and Taxonomy Definitions` document.
@@ -243,6 +244,17 @@ export const AIQ_RISK_DOMAIN_DEFINITIONS: readonly AiqDomainDefinition[] = [
     ],
   },
 ] as const;
+
+// Taxonomy v2: summary and description come from the shared file, so this list can't drift from Asad's doc.
+// The keyword lists stay only as a scoring aid for older paths.
+try {
+  for (const d of taxonomyV2().domains) {
+    const def = (AIQ_RISK_DOMAIN_DEFINITIONS as unknown as AiqDomainDefinition[]).find((x) => x.catalogDomain === d.name);
+    if (def) Object.assign(def, { aiqName: d.name, summary: d.one_line, description: `${d.definition} Includes: ${d.includes}. Excludes: ${d.excludes}.` });
+  }
+} catch {
+  /* shared file missing: keep the built-in text rather than fail at startup */
+}
 
 export function listTaxonomyDomains(): readonly TaxonomyDomain[] {
   return CATALOG_DOMAINS;

@@ -623,4 +623,5 @@ def test_assessor_prompt_has_nine_checks_and_accepts_paraphrase() -> None:
     assert "does not support a harm rationale" in VERIFIER_SYSTEM_PROMPT
     assert "potential health or physical-safety harm" in VERIFIER_SYSTEM_PROMPT
     assert "return repair null" in VERIFIER_SYSTEM_PROMPT
-    assert "account takeover" in VERIFIER_SYSTEM_PROMPT
+    # taxonomy v2 (Asad, 7 Dec): secondary categories retired; the checker reads the shared definitions instead
+    assert "There are no secondary categories" in VERIFIER_SYSTEM_PROMPT

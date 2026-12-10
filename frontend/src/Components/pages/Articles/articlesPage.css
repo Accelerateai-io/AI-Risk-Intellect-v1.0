@@ -1,15 +1,15 @@
 .articlesPage {
   --page-header-title-color: var(--art-text);
   --page-header-subtitle-color: var(--art-muted);
-  --art-surface: #0f1419;
-  --art-card: #151b24;
-  --art-border: rgba(148, 163, 184, 0.12);
-  --art-text: #f8fafc;
-  --art-muted: #94a3b8;
-  --art-input-bg: #1e293b;
-  --art-input-border: rgba(148, 163, 184, 0.2);
-  --art-refresh-border: rgba(148, 163, 184, 0.25);
-  --art-refresh-hover: rgba(148, 163, 184, 0.12);
+  --art-surface: #0b0b0c;
+  --art-card: #141518;
+  --art-border: rgba(134,139,148, 0.12);
+  --art-text: #f6f7f8;
+  --art-muted: #a1a5ad;
+  --art-input-bg: #141518;
+  --art-input-border: rgba(134,139,148, 0.2);
+  --art-refresh-border: rgba(134,139,148, 0.25);
+  --art-refresh-hover: rgba(134,139,148, 0.12);
 
   flex: 1;
   box-sizing: border-box;
@@ -47,14 +47,14 @@
 
 .articlesPage__metric {
   padding: 1.15rem 1.2rem;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--art-card);
   border: 1px solid var(--art-border);
   box-sizing: border-box;
 }
 
 .articlesPage__metric--total {
-  border-color: rgba(59, 130, 246, 0.28);
+  border-color: rgba(134,139,148, 0.28);
 }
 
 .articlesPage__metric--risks {
@@ -62,7 +62,7 @@
 }
 
 .articlesPage__metric--avg {
-  border-color: rgba(148, 163, 184, 0.35);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 .articlesPage__metricInner {
@@ -86,12 +86,12 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 .articlesPage__metricIcon--blue {
-  background: rgba(59, 130, 246, 0.18);
-  color: #60a5fa;
+  background: rgba(28,176,212, 0.18);
+  color: #5cc8e4;
 }
 
 .articlesPage__metricIcon--orange {
@@ -101,9 +101,9 @@
 }
 
 .articlesPage__metricIcon--slate {
-  background: rgba(148, 163, 184, 0.1);
-  color: #cbd5e1;
-  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.22);
+  background: rgba(134,139,148, 0.1);
+  color: #d4d6db;
+  box-shadow: inset 0 0 0 1px rgba(134,139,148, 0.22);
 }
 
 .articlesPage__metricLabel {
@@ -134,7 +134,7 @@
 .articlesPage__tableWrap {
   display: flex;
   flex-direction: column;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--art-border);
   background: var(--art-card);
   box-sizing: border-box;
@@ -165,7 +165,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--art-muted);
-  background: #0f172a;
+  background: #0b0b0c;
   border-bottom: 1px solid var(--art-border);
   white-space: nowrap;
   position: sticky;
@@ -230,7 +230,7 @@
 
 .articlesPage__id {
   font-weight: 600;
-  color: var(--entity-id-color, #22d3ee);
+  color: var(--entity-id-color, #5cc8e4);
 }
 
 .articlesPage__url {
@@ -254,7 +254,7 @@
   gap: 0.35rem;
   font-size: 14px;
   font-weight: 600;
-  color: var(--main-auth-button-color, #22d3ee);
+  color: var(--main-auth-button-color, #5cc8e4);
   text-decoration: none;
 }
 
@@ -265,14 +265,14 @@
 /* Light theme: match Jobs page */
 html:not(.app-theme-dark) .articlesPage {
   --art-surface: #fff;
-  --art-card: #f8f8fc;
-  --art-border: rgba(15, 23, 42, 0.08);
-  --art-text: #0f172a;
-  --art-muted: #64748b;
+  --art-card: #f6f7f8;
+  --art-border: rgba(11,11,12, 0.08);
+  --art-text: #0b0b0c;
+  --art-muted: #646973;
   --art-input-bg: #fff;
-  --art-input-border: #cbd5e1;
-  --art-refresh-border: #cbd5e1;
-  --art-refresh-hover: rgba(15, 23, 42, 0.04);
+  --art-input-border: #d4d6db;
+  --art-refresh-border: #d4d6db;
+  --art-refresh-hover: rgba(11,11,12, 0.04);
 }
 
 html:not(.app-theme-dark) .mainLayout__content.articlesPage {
@@ -280,16 +280,16 @@ html:not(.app-theme-dark) .mainLayout__content.articlesPage {
 }
 
 html:not(.app-theme-dark) .articlesPage__metric {
-  background: #f8f8fc;
+  background: #f6f7f8;
 }
 
 html:not(.app-theme-dark) .articlesPage__th {
-  background: #f1f5f9;
-  color: #64748b;
+  background: #eeeff1;
+  color: #646973;
 }
 
 html:not(.app-theme-dark) .articlesPage__metric--total {
-  border-color: rgba(59, 130, 246, 0.35);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 html:not(.app-theme-dark) .articlesPage__metric--risks {
@@ -297,12 +297,12 @@ html:not(.app-theme-dark) .articlesPage__metric--risks {
 }
 
 html:not(.app-theme-dark) .articlesPage__metric--avg {
-  border-color: #e2e8f0;
+  border-color: #e3e5e8;
 }
 
 html.app-theme-dark .articlesPage {
-  --art-surface: #0f172a;
-  --art-card: #1e293b;
+  --art-surface: #0b0b0c;
+  --art-card: #141518;
 }
 
 html.app-theme-dark .mainLayout__content.articlesPage {

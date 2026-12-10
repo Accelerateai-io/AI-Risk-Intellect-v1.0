@@ -42,7 +42,9 @@ export function isReservedIp(ip: string): boolean {
     if (a === 0) return true;
     if (a >= 224 && a <= 239) return true;
     if (a >= 240) return true;
-    if (a === 192 && b === 0) return true;
+    // 192.0.0.0/24 (IETF) and 192.0.2.0/24 (TEST-NET-1) only. The old /16 check blocked
+    // real news sites on WordPress VIP (192.0.64.0/18), e.g. CSO Online, PYMNTS.
+    if (a === 192 && b === 0 && (c === 0 || c === 2)) return true;
     if (a === 198 && b >= 18 && b <= 19) return true;
     if (a === 127) return false;
     if (d === 255) return true;

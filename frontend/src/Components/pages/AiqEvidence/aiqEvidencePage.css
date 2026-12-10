@@ -1,0 +1,20 @@
+/* Only what the shared Observability / Jobs styles don't already cover. Theme-aware through --obs-* tokens. */
+.aiqEv__section { margin-bottom: 1.75rem; }
+.aiqEv__row--click { cursor: pointer; }
+.aiqEv__mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.8rem; }
+.aiqEv__muted { color: var(--obs-muted); }
+.aiqEv__wrap { max-width: 28rem; white-space: normal; line-height: 1.35; }
+.aiqEv__badge { display: inline-block; padding: 0.18rem 0.5rem; border-radius: 8px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.aiqEv__badge--ok { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+.aiqEv__badge--bad { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+.aiqEv__badge--warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+.aiqEv__badge--info { background: rgba(28,176,212, 0.16); color: #5cc8e4; }
+.aiqEv__badge--muted { background: rgba(134,139,148, 0.14); color: var(--obs-muted); }
+html:not(.app-theme-dark) .aiqEv__badge--ok { color: #15803d; }
+html:not(.app-theme-dark) .aiqEv__badge--bad { color: #b91c1c; }
+html:not(.app-theme-dark) .aiqEv__badge--warn { color: #b45309; }
+html:not(.app-theme-dark) .aiqEv__badge--info { color: #149bb8; }
+.aiqEv__empty { padding: 1.5rem 1rem; text-align: center; color: var(--obs-muted); font-size: 0.85rem; }
+.aiqEv__alert { margin: 0 0 1rem; padding: 0.75rem 1rem; border-radius: 12px; border: 1px solid rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.1); color: #f87171; font-size: 0.85rem; }
+.aiqEv__closeBtn { margin-left: auto; }
+.aiqEv__tabs { display: inline-flex; gap: 0.35rem; flex-wrap: wrap; }

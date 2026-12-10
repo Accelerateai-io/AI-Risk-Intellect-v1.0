@@ -12,9 +12,9 @@
   height: 40px;
   margin: 0;
   padding: 0;
-  border: 1px solid rgba(28, 176, 212, 0.2);
-  border-radius: 10px;
-  background: rgba(28, 176, 212, 0.12);
+  border: 1px solid rgba(134,139,148, 0.2);
+  border-radius: 12px;
+  background: rgba(28,176,212, 0.12);
   color: var(--main-auth-button-color, #1cb0d4);
   cursor: pointer;
   transition:
@@ -26,8 +26,8 @@
 .notifications__trigger:hover,
 .notifications__trigger--active {
   color: var(--main-auth-button-color, #1cb0d4);
-  background: rgba(28, 176, 212, 0.12);
-  border-color: rgba(28, 176, 212, 0.2);
+  background: rgba(28,176,212, 0.12);
+  border-color: rgba(134,139,148, 0.2);
 }
 
 .notifications__trigger:focus-visible {
@@ -61,11 +61,11 @@
   display: flex;
   flex-direction: column;
   background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  border: 1px solid #e3e5e8;
+  border-radius: 12px;
   box-shadow:
-    0 4px 6px -1px rgba(15, 23, 42, 0.08),
-    0 10px 24px -4px rgba(15, 23, 42, 0.12);
+    0 4px 6px -1px rgba(11,11,12, 0.08),
+    0 10px 24px -4px rgba(11,11,12, 0.12);
   z-index: 50;
   overflow: hidden;
 }
@@ -76,14 +76,14 @@
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.75rem 0.85rem 0.5rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #eeeff1;
 }
 
 .notifications__panelTitle {
   margin: 0;
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
 }
 
 .notifications__panelActions {
@@ -97,7 +97,7 @@
   margin: 0;
   padding: 0.25rem 0.45rem;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--main-auth-button-color, #1cb0d4);
   font-size: 0.75rem;
@@ -107,7 +107,7 @@
 
 .notifications__markAllBtn:hover,
 .notifications__refreshBtn:hover:not(:disabled) {
-  background: rgba(28, 176, 212, 0.1);
+  background: rgba(28,176,212, 0.1);
 }
 
 .notifications__refreshBtn:disabled {
@@ -120,7 +120,7 @@
   padding: 1.25rem 0.85rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
   text-align: center;
 }
 
@@ -132,7 +132,7 @@
 }
 
 .notifications__item {
-  border-bottom: 1px solid #f8fafc;
+  border-bottom: 1px solid #f6f7f8;
 }
 
 .notifications__item:last-child {
@@ -155,7 +155,7 @@
 }
 
 .notifications__itemLink:hover {
-  background: rgba(28, 176, 212, 0.06);
+  background: rgba(28,176,212, 0.06);
 }
 
 .notifications__item--unread .notifications__itemTitle {
@@ -168,7 +168,7 @@
   height: 8px;
   margin-top: 0.35rem;
   border-radius: 50%;
-  background: #94a3b8;
+  background: #a1a5ad;
 }
 
 .notifications__itemKind--success {
@@ -184,11 +184,11 @@
 }
 
 .notifications__itemKind--running {
-  background: #3b82f6;
+  background: #1cb0d4;
 }
 
 .notifications__itemKind--pending {
-  background: #8b5cf6;
+  background: #5cc8e4;
 }
 
 .notifications__itemKind--extracted {
@@ -210,50 +210,50 @@
 .notifications__itemTitle {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
 }
 
 .notifications__itemTime {
   flex-shrink: 0;
   font-size: 0.6875rem;
   font-weight: 500;
-  color: var(--main-text-muted, #94a3b8);
+  color: var(--main-text-muted, #a1a5ad);
 }
 
 .notifications__itemMessage {
   margin: 0.2rem 0 0;
   font-size: 0.75rem;
   line-height: 1.4;
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
   word-break: break-word;
 }
 
 html.app-theme-dark .notifications__trigger,
 html.app-theme-dark .notifications__trigger:hover,
 html.app-theme-dark .notifications__trigger--active {
-  color: #5eead4;
-  background: rgba(28, 176, 212, 0.16);
-  border-color: rgba(56, 189, 248, 0.24);
+  color: #8adcef;
+  background: rgba(28,176,212, 0.16);
+  border-color: rgba(134,139,148, 0.24);
 }
 
 html.app-theme-dark .notifications__panel {
-  background: #1e293b;
-  border-color: #334155;
+  background: #141518;
+  border-color: #2a2b30;
 }
 
 html.app-theme-dark .notifications__panelHead {
-  border-bottom-color: #334155;
+  border-bottom-color: #2a2b30;
 }
 
 html.app-theme-dark .notifications__panelTitle,
 html.app-theme-dark .notifications__itemTitle {
-  color: #f1f5f9;
+  color: #eeeff1;
 }
 
 html.app-theme-dark .notifications__itemLink:hover {
-  background: rgba(28, 176, 212, 0.12);
+  background: rgba(28,176,212, 0.12);
 }
 
 html.app-theme-dark .notifications__item {
-  border-bottom-color: #334155;
+  border-bottom-color: #2a2b30;
 }

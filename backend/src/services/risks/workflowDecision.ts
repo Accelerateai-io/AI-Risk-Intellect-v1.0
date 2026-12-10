@@ -9,6 +9,7 @@
  * Older rows have neither, and this module does not change how they publish.
  */
 
+import { v9PickerHolds } from "./v9PickerHolds.js";
 import { applyClaimSupportGuard, applyLimitedEvidenceLabel } from "./claimSupportGuard.js";
 import { failedCheckExplanation, failedCheckNote } from "./checkExplanation.js";
 import { alignSecondaryClassification } from "./classificationAlignment.js";
@@ -100,6 +101,10 @@ export type AssessmentCheck = {
   corrected?: string;
   corrected_primary?: string;
   corrected_secondary?: string;
+  /** Score repair (7 Dec): the checker's lower scores when only a number was too high. */
+  score_only?: boolean;
+  corrected_likelihood?: number;
+  corrected_impact?: number;
   best_id?: string;
   verdict?: string;
   percent?: number | null;
@@ -197,6 +202,47 @@ export function reconcileDomainCheck(
   };
 }
 
+/**
+ * Asad's 7 Dec review (bug 2): REPAIR_FAILED caught inflated scores but could not fix them. When the checker
+ * says the only problem is a number above what the evidence supports, lower the score to its figure and
+ * settle the check. Scores only ever go down; a rationale that overclaims still fails and is held.
+ */
+export function applyScoreRepair(
+  extractionJson: Record<string, unknown>,
+  assessment: RiskAssessment,
+): RiskAssessment {
+  const entry = assessment.checks?.severity_within_evidence;
+  if (!entry || entry.pass !== false || entry.score_only !== true) return assessment;
+  const scoring = (extractionJson.risk_scoring ?? {}) as Record<string, unknown>;
+  const L = Number(scoring.likelihood);
+  const I = Number(scoring.impact);
+  if (!Number.isInteger(L) || !Number.isInteger(I)) return assessment;
+  const ok = (v: unknown) => Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 5;
+  // A real, reported incident never drops below likelihood 3 (graders, 7 Dec: R-128 was cut to 2).
+  const evidenceType = String(((extractionJson.risk ?? {}) as Record<string, unknown>).evidence_type ?? "");
+  const floorL = evidenceType === "demonstrated" ? Math.min(L, 3) : 1;
+  const newL = ok(entry.corrected_likelihood) ? Math.max(floorL, Math.min(L, entry.corrected_likelihood as number)) : L;
+  const newI = ok(entry.corrected_impact) ? Math.min(I, entry.corrected_impact as number) : I;
+  if (newL === L && newI === I) return assessment;
+  extractionJson.risk_scoring = {
+    ...scoring,
+    likelihood: newL,
+    impact: newI,
+    score_repair: `Lowered from ${L}/${I} to ${newL}/${newI} to stay within the evidence.`,
+  };
+  return {
+    ...assessment,
+    checks: {
+      ...assessment.checks,
+      severity_within_evidence: {
+        ...entry,
+        pass: true,
+        reason: `Scores lowered from likelihood ${L} / impact ${I} to ${newL} / ${newI} to stay within the evidence.`,
+      },
+    },
+  };
+}
+
 function checkOf(
   assessment: RiskAssessment | null | undefined,
   name: (typeof ASSESSMENT_CHECKS)[number],
@@ -279,9 +325,11 @@ function evidenceHoldReason(
  * VERIFIED means every check passed (Workflow v2 rule 6).
  * catalog_match decides VERIFIED versus CATALOG_SUGGESTED.
  */
-function allChecksPass(assessment: RiskAssessment | null | undefined): boolean {
+function allChecksPass(assessment: RiskAssessment | null | undefined, catalogSettledByPicker = false): boolean {
   return ASSESSMENT_CHECKS.every((name) => {
     if (name === "catalog_match") {
+      // Our v9 picker's 5 judges decide the catalogue match; every other check must still pass on its own.
+      if (catalogSettledByPicker) return true;
       // Catalogue-first no longer treats catalog_match as advisory.
       // if (isCatalogueFirstEnabled()) return true;
       return catalogStatus(assessment) === "established";
@@ -351,6 +399,8 @@ export function decideWorkflow(input: {
   assessment?: RiskAssessment | null;
   evidenceType?: string | null;
   repaired?: boolean;
+  /** AIRI_PICKER=v9: our picker auto-picked this risk, so the keyword catalogue rule does not apply. */
+  catalogSettledByPicker?: boolean;
 }): WorkflowDecision {
   const stage = input.stage ?? "extracted";
   const finish = (
@@ -429,7 +479,7 @@ export function decideWorkflow(input: {
   // if (!isCatalogueFirstEnabled()) {
   const match = checkOf(assessment, "catalog_match");
   const percent = catalogPercent(assessment);
-  if (!match.best_id || percent == null || percent < CATALOG_SUGGEST_BELOW) {
+  if (!input.catalogSettledByPicker && (!match.best_id || percent == null || percent < CATALOG_SUGGEST_BELOW)) {
     return finish("CATALOG_SUGGESTED", "publish", nonHoldingNotes(assessment));
   }
   // }
@@ -443,7 +493,7 @@ export function decideWorkflow(input: {
     return finish("PUBLISHED_LABELLED", "publish", nonHoldingNotes(assessment));
   }
 
-  if (!allChecksPass(assessment)) {
+  if (!allChecksPass(assessment, input.catalogSettledByPicker)) {
     return finish("PUBLISHED_WITH_NOTES", "publish", nonHoldingNotes(assessment));
   }
   return finish("VERIFIED", "publish", nonHoldingNotes(assessment));
@@ -550,7 +600,44 @@ export function applyAssessorCorrections(
       assessment.checks = checks;
     }
   }
+  // (Taxonomy v2: secondary categories are retired, so the old "group follows the subcategory" step is gone.)
+  settleCorrectedChecks(risk, assessment);
   extractionJson.risk = risk;
+}
+
+/**
+ * A check that asked for a correction the record now has is settled, not failed: the domain or
+ * categories were corrected (or were the same value spelled differently). Before this, records showed
+ * "domain does not match" next to the very domain the check asked for (R-97, R-98, R-102).
+ */
+function settleCorrectedChecks(
+  risk: Record<string, unknown>,
+  assessment: RiskAssessment | null | undefined,
+): void {
+  if (!assessment?.checks) return;
+  const checks = assessment.checks;
+  const d = checks.domain_correct;
+  if (d && d.pass === false) {
+    const want = approvedDomain(d.corrected);
+    const have = approvedDomain(String(risk.domains ?? ""));
+    if (want && have && want === have) {
+      checks.domain_correct = { ...d, pass: true, reason: `Domain corrected to ${have}.` };
+    }
+  }
+  const c = checks.primary_secondary_correct;
+  if (c && c.pass === false) {
+    const wantS = approvedSecondary(c.corrected_secondary);
+    const haveS = String(risk.secondary_risks ?? "");
+    if (wantS && wantS === haveS) {
+      checks.primary_secondary_correct = {
+        ...c,
+        pass: true,
+        corrected_primary: String(risk.primary_risk ?? ""),
+        corrected_secondary: haveS,
+        reason: `Categories corrected to ${String(risk.primary_risk ?? "")} / ${haveS}.`,
+      };
+    }
+  }
 }
 
 function storedChecks(
@@ -580,6 +667,15 @@ function storedChecks(
   return checks;
 }
 
+/** The picker's readers all said the article shows no AI risk, and nothing was set aside for review. */
+export function notAiByAllReaders(extractionJson: Record<string, unknown>): boolean {
+  const p = extractionJson.picker_v9 as Record<string, unknown> | undefined;
+  if (!p) return false;
+  const pick = String(p.picked_risk_id ?? "");
+  const notes = String(p.reviewer_notes ?? "");
+  return pick === "NONE" && !String(p.set_aside_pick ?? "").trim() && /readers?: no AI risk/i.test(notes);
+}
+
 export function applyDecisionToExtraction(
   extractionJson: Record<string, unknown>,
   decision: WorkflowDecision,
@@ -587,12 +683,23 @@ export function applyDecisionToExtraction(
   sourceText = "",
 ): void {
   applyAssessorCorrections(extractionJson, assessment, sourceText);
-  const published = decision.publication === "publish";
+  const pickerHolds = v9PickerHolds(extractionJson);
+  const heldByPicker = decision.publication === "publish" && pickerHolds.length > 0;
+  const published = decision.publication === "publish" && !heldByPicker;
   extractionJson.pipeline_version = FACTS_V2_PIPELINE_VERSION;
-  extractionJson.decision_reason = decision.reason;
+  extractionJson.decision_reason = heldByPicker ? "PICKER_HOLD" : decision.reason;
+  if (pickerHolds.length) extractionJson.picker_hold_reasons = pickerHolds;
   extractionJson.publication_status = published ? "published" : "held";
   extractionJson.publication_decision = published ? "publish" : "hold";
   extractionJson.review_status = published ? "approved" : "pending";
+  // Asad's 7 Dec review (bug 4): when every reader says the article shows no AI risk, close the record as
+  // "not an AI risk" instead of leaving a filled-in record in Review. NONEs from the AI-cause check
+  // (a set-aside risk exists) still go to a person, per Ghassan's scope ruling.
+  if (!published && notAiByAllReaders(extractionJson)) {
+    extractionJson.review_status = "rejected";
+    extractionJson.review_feedback = "Not an AI risk: every reader found no AI risk in this article (closed automatically).";
+    extractionJson.auto_rejected_not_ai = true;
+  }
   extractionJson.published_automatically = published;
   extractionJson.confidence = decision.confidence;
   extractionJson.catalog_match_status = decision.catalogMatchStatus;
@@ -604,9 +711,10 @@ export function applyDecisionToExtraction(
   extractionJson.check_notes = decision.notes;
   const failedNotes = failedAssessmentNotes(assessment);
   if (!published) {
+    const base = heldByPicker ? pickerHolds.join(" ") : decision.reason;
     extractionJson.review_reason = failedNotes.length
-      ? `${decision.reason}. ${failedNotes.join(" ")}`
-      : decision.reason;
+      ? `${base}. ${failedNotes.join(" ")}`
+      : base;
   } else if (failedNotes.length) {
     extractionJson.review_reason = failedNotes.join(" ");
   }
@@ -626,6 +734,47 @@ export function applyDecisionToExtraction(
       ...scoring,
       severity_score: likelihood * impact,
     };
+  }
+}
+
+/**
+ * AI-Q taxonomy v2 (Asad, 7 Dec): a record's domain and category are labels of the chosen catalogue risk.
+ * Once the picker has chosen a risk, the record takes that risk's domain and category from the catalogue,
+ * and no later step re-classifies them. Secondary categories are retired. When the checker disagreed with
+ * the catalogue's label, the disagreement is kept as a note for the catalogue review (not a hold), so a
+ * wrong catalogue tag gets fixed once at the source instead of being overwritten per article.
+ */
+export function inheritFromCatalogueRisk(extractionJson: Record<string, unknown>): void {
+  const p = extractionJson.picker_v9 as Record<string, unknown> | undefined;
+  const picked = String(p?.picked_risk_id ?? "");
+  if (!p || !/^RISK-\d+$/.test(picked)) return;
+  const catDomain = approvedDomain(String(p.mit_domain ?? ""));
+  // Asad, 7 Dec (call 3): the category is decided per article by the agent, never taken from the catalogue column.
+  const agentPrimary = approvedPrimary(String(p.article_primary_risk || ""));
+  const risk = (extractionJson.risk ?? {}) as Record<string, unknown>;
+  const notes: string[] = [];
+  if (catDomain) {
+    const had = approvedDomain(String(risk.domains ?? ""));
+    if (had && had !== catDomain) notes.push(`article reading suggested domain "${had}"; catalogue ${picked} is "${catDomain}"`);
+    risk.domains = catDomain;
+  }
+  if (agentPrimary) {
+    const had = approvedPrimary(String(risk.primary_risk ?? ""));
+    if (had && had !== agentPrimary) notes.push(`record step suggested category "${had}"; category agent decided "${agentPrimary}"`);
+    risk.primary_risk = agentPrimary;
+  }
+  risk.secondary_risks = "";
+  extractionJson.risk = risk;
+  extractionJson.labels_source = `domain from catalogue ${picked}; category ${agentPrimary ? "from the category agent" : "from the record step"} (taxonomy v2)`;
+  if (notes.length) extractionJson.catalogue_review_notes = notes;
+  const checks = extractionJson.verifier_checks as Record<string, Record<string, unknown>> | undefined;
+  if (checks) {
+    const settled: Record<string, string> = { domain_correct: `Domain comes from the chosen catalogue risk ${picked}; the checker's suggestion is kept for the catalogue review.` };
+    if (agentPrimary) settled.primary_secondary_correct = `Category was decided by the category agent from the shared definitions; the checker's suggestion is kept for review.`;
+    for (const [name, reason] of Object.entries(settled)) {
+      const c = checks[name];
+      if (c && c.pass === false) checks[name] = { ...c, pass: true, reason };
+    }
   }
 }
 
@@ -684,16 +833,21 @@ export async function runFactsV2AssessmentCycle(input: {
       applySafetyClaimGuard(
         extractionJson,
         input.sourceText,
-        reconcileDomainCheck(extractionJson, await input.assess(requestFor(extractionJson))),
+        applyScoreRepair(extractionJson, reconcileDomainCheck(extractionJson, await input.assess(requestFor(extractionJson)))),
       ),
     ),
     input.catalogCandidates,
   );
   assessCalls += 1;
+  // AIRI_PICKER=v9: our picker's auto pick settles the catalogue match (5 judges + checks), not India's keyword match.
+  const pickerV9 = extractionJson.picker_v9 as { decision?: unknown; picked_risk_id?: unknown } | undefined;
+  const catalogSettledByPicker =
+    !!pickerV9 && String(pickerV9.decision ?? "") === "AUTO" && /^RISK-\d+$/.test(String(pickerV9.picked_risk_id ?? ""));
   let decision = decideWorkflow({
     stage: "extracted",
     assessment,
     evidenceType: evidenceTypeOf(),
+    catalogSettledByPicker,
   });
 
   if (decision.reassess) {
@@ -705,6 +859,7 @@ export async function runFactsV2AssessmentCycle(input: {
           assessment: { ...assessment, ran: false },
           evidenceType: evidenceTypeOf(),
           repaired: true,
+          catalogSettledByPicker,
         }),
         notes: ["repair clause was not found in the record"],
       };
@@ -721,7 +876,7 @@ export async function runFactsV2AssessmentCycle(input: {
           applySafetyClaimGuard(
             extractionJson,
             input.sourceText,
-            reconcileDomainCheck(extractionJson, await input.assess(requestFor(extractionJson))),
+            applyScoreRepair(extractionJson, reconcileDomainCheck(extractionJson, await input.assess(requestFor(extractionJson)))),
           ),
         ),
         input.catalogCandidates,
@@ -732,6 +887,7 @@ export async function runFactsV2AssessmentCycle(input: {
         assessment,
         evidenceType: evidenceTypeOf(),
         repaired: true,
+        catalogSettledByPicker,
       });
     }
   }
@@ -740,6 +896,7 @@ export async function runFactsV2AssessmentCycle(input: {
   // Assessor corrections may change domain or category; normalize those again,
   // but never change the title after the decision.
   applyPreSaveFieldValidation(extractionJson, input.sourceText, { keepTitle: true });
+  inheritFromCatalogueRisk(extractionJson);
   return { assessCalls, decision };
 }
 

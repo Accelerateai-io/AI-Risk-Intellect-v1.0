@@ -15,6 +15,7 @@ import {
   listIngestLinksHandler,
   restoreIngestLinkHandler,
   updateIngestLinkHandler,
+  setIngestLinkIntakeModeHandler,
 } from "../controllers/admin/ingestLinks.controller.js";
 import { listDiscoveryLogsHandler } from "../controllers/admin/discoveryLogs.controller.js";
 import {
@@ -200,6 +201,13 @@ adminRouter.patch(
   validate(ingestLinkIdSchema, "params"),
   validate(updateIngestLinkSchema),
   asyncHandler(updateIngestLinkHandler),
+);
+
+adminRouter.patch(
+  "/ingest-links/:id/intake-mode",
+  requireAuth,
+  validate(ingestLinkIdSchema, "params"),
+  asyncHandler(setIngestLinkIntakeModeHandler),
 );
 
 adminRouter.post(

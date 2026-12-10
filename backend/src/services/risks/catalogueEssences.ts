@@ -5,6 +5,7 @@ import {
 import { z } from "zod";
 import { JUDGE_MODEL_ID } from "./riskMatchJudge.service.js";
 import type { CatalogMatchInput } from "./riskCatalogMatch.service.js";
+import { withoutUnsupportedSampling } from "../../utils/modelSampling.js";
 
 const essenceSchema = z.object({
   essences: z.array(z.string().min(1)).min(1),
@@ -80,7 +81,7 @@ export async function proposeCatalogueEssences(
       modelId: JUDGE_MODEL_ID,
       contentType: "application/json",
       accept: "application/json",
-      body: JSON.stringify({
+      body: JSON.stringify(withoutUnsupportedSampling(JUDGE_MODEL_ID, {
         anthropic_version: "bedrock-2023-05-31",
         max_tokens: 500,
         temperature: 0,
@@ -97,7 +98,7 @@ export async function proposeCatalogueEssences(
             ].join("\n"),
           },
         ],
-      }),
+      })),
     }),
   );
   const decoded = JSON.parse(new TextDecoder().decode(response.body)) as {

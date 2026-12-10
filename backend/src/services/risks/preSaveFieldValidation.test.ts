@@ -11,6 +11,9 @@ const DEEPFAKE =
   "The deepfake was created by a user and then went viral without consent.";
 
 test("a deliberate deepfake is not stored as Accidental", () => {
+  // Old keyword intent rule, kept behind AIRI_KEYWORD_INTENT=1 (taxonomy v2 turns it off by default).
+  process.env.AIRI_KEYWORD_INTENT = "1";
+  try {
   const extraction = {
     risk: {
       intent: "Accidental",
@@ -23,6 +26,9 @@ test("a deliberate deepfake is not stored as Accidental", () => {
   };
   applyPreSaveFieldValidation(extraction, DEEPFAKE);
   assert.equal((extraction.risk as { intent: string }).intent, "Malicious");
+  } finally {
+    delete process.env.AIRI_KEYWORD_INTENT;
+  }
 });
 
 test("Accidental is kept when the article describes an unintended failure", () => {
@@ -36,10 +42,16 @@ test("Accidental is kept when the article describes an unintended failure", () =
 });
 
 test("Accidental without any accidental evidence becomes Unknown", () => {
+  // Old keyword intent rule, kept behind AIRI_KEYWORD_INTENT=1 (taxonomy v2 turns it off by default).
+  process.env.AIRI_KEYWORD_INTENT = "1";
+  try {
   assert.equal(
     intentFromSource("Accidental", "The paper measures accuracy on a benchmark."),
     "Unknown",
   );
+  } finally {
+    delete process.env.AIRI_KEYWORD_INTENT;
+  }
 });
 
 test("a category name is replaced with one of the seven domains", () => {

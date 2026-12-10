@@ -67,8 +67,7 @@ test("live mapping produces exactly the sample record", () => {
 
 test("crossing rules follow spec section 4", () => {
   assert.equal(crossingDecision(withAssessment({ decisionReason: "VERIFIED", publicationStatus: "published" })).crosses, true);
-  assert.equal(crossingDecision(withAssessment({ decisionReason: "CATALOG_SUGGESTED", publicationStatus: "published" })).crosses, true);
-  for (const r of ["REPAIRED", "PUBLISHED_LABELLED", "PUBLISHED_WITH_NOTES"]) {
+  for (const r of ["CATALOG_SUGGESTED", "REPAIRED", "PUBLISHED_LABELLED", "PUBLISHED_WITH_NOTES"]) {
     assert.equal(crossingDecision(withAssessment({ decisionReason: r, publicationStatus: "published" })).crosses, false, r);
   }
   assert.equal(crossingDecision(withAssessment({ decisionReason: "RATIONALE_UNSUPPORTED", publicationStatus: "held" })).crosses, false);
@@ -208,4 +207,82 @@ test("scheduler is off unless enabled; interval defaults to 15 minutes", () => {
   assert.equal(evidenceExportEnabled({ EVIDENCE_EXPORT_ENABLED: "1" }), true);
   assert.equal(evidenceExportIntervalMs({}), 15 * 60_000);
   assert.equal(evidenceExportIntervalMs({ EVIDENCE_EXPORT_INTERVAL_MINUTES: "5" }), 5 * 60_000);
+});
+
+test("v9 picker: only its one pick is sent, not the finalists", () => {
+  const dto = withAssessment({ decisionReason: "VERIFIED", publicationStatus: "published" });
+  const ids = (dto.riskAnalysis?.catalogMatches ?? []).map((m) => m.riskId).filter(Boolean) as string[];
+  assert.ok(ids.length >= 1, "fixture has catalogue matches");
+  const pick = ids[ids.length - 1];
+  const withPicker = { ...dto, assessment: { ...dto.assessment!, picker: { pickedRiskId: pick } } } as unknown as RiskDto;
+  const rec = toEvidenceRecord(withPicker, { recordId: "r", version: 1, publishedAt: T0, documentHash: null, retrievedAt: null });
+  assert.deepEqual(rec.suggested_risk_ids, [pick]);
+  // A pick a reviewer replaced (no longer in the matches) falls back to the stored matches.
+  const edited = { ...dto, assessment: { ...dto.assessment!, picker: { pickedRiskId: "RISK-999999" } } } as unknown as RiskDto;
+  const rec2 = toEvidenceRecord(edited, { recordId: "r", version: 1, publishedAt: T0, documentHash: null, retrievedAt: null });
+  assert.deepEqual(rec2.suggested_risk_ids, [...new Set(ids)]);
+});
+
+test("plan: a record AI-Q's contract would refuse is not exported, and says why", () => {
+  const dto = withAssessment({ decisionReason: "VERIFIED", publicationStatus: "published" });
+  dto.assessment = { ...dto.assessment!, checks: (dto.assessment!.checks ?? []).map((c) => (c.name === "claim_is_demonstrated" ? { ...c, quote: "too short" } : c)) };
+  const step = planRecord(FIXTURE.expected.record_id, latest(dto), null, T0);
+  assert.equal(step.kind, "none");
+  assert.match(step.reason, /fails the export contract: quote missing or shorter than 40 characters/);
+});
+
+test("plan: an exported record that later fails the contract is retracted, not left stale", () => {
+  const ok = planRecord(FIXTURE.expected.record_id, latest(), null, T0);
+  assert.equal(ok.kind, "write");
+  const last = (ok as { record: EvidenceRecordV1 }).record;
+  const dto = clone(FIXTURE.dto);
+  dto.riskScoring = { ...dto.riskScoring!, likelihood: null } as RiskDto["riskScoring"];
+  const step = planRecord(FIXTURE.expected.record_id, latest(dto), last, T1);
+  assert.equal(step.kind, "write");
+  assert.equal((step as { record: EvidenceRecordV1 }).record.status, "retracted");
+  assert.match((step as { record: EvidenceRecordV1 }).record.retraction_reason ?? "", /likelihood must be an integer 1-5/);
+});
+
+test("staging rule: with approval required, an automatic VERIFIED record does not cross; a person-approved one does", () => {
+  const auto = withAssessment({ decisionReason: "VERIFIED", publicationStatus: "published" });
+  assert.equal(crossingDecision(auto, false).crosses, true);
+  assert.equal(crossingDecision(auto, true).crosses, false);
+  const held = withAssessment({ decisionReason: "PICKER_HOLD", publicationStatus: "held" }, {
+    humanReview: { ...NO_REVIEW, status: "approved", reviewedByUsername: "ghassan", reviewedAt: "2026-12-06T15:00:00.000Z", feedback: "Pick checked against the article" } as RiskDto["humanReview"],
+  });
+  assert.equal(crossingDecision(held, true).crosses, true);
+});
+
+test("edited after approval: held back until a person approves the edited version", () => {
+  const approved = { ...NO_REVIEW, status: "approved", reviewedByUsername: "ghassan", reviewedAt: "2026-12-06T15:00:00.000Z", feedback: "checked" };
+  const editedLater = withAssessment({ decisionReason: "PICKER_HOLD", publicationStatus: "held" }, { humanReview: { ...approved, lastEditedAt: "2026-12-06T16:00:00.000Z" } as RiskDto["humanReview"] });
+  assert.equal(crossingDecision(editedLater, true).crosses, false);
+  assert.match(crossingDecision(editedLater, true).reason, /edited after the decision/);
+  const editedBefore = withAssessment({ decisionReason: "PICKER_HOLD", publicationStatus: "held" }, { humanReview: { ...approved, lastEditedAt: "2026-12-06T14:00:00.000Z" } as RiskDto["humanReview"] });
+  assert.equal(crossingDecision(editedBefore, true).crosses, true);
+  const autoEdited = withAssessment({ decisionReason: "VERIFIED", publicationStatus: "published" }, { humanReview: { ...NO_REVIEW, lastEditedAt: "2026-12-06T16:00:00.000Z" } as RiskDto["humanReview"] });
+  assert.equal(crossingDecision(autoEdited, false).crosses, false);
+});
+
+test("a reviewer's corrected catalogue risk is the one sent; an approved record with no risk at all is held back", () => {
+  const approvedReview = { ...NO_REVIEW, status: "approved", reviewedByUsername: "ghassan", reviewedAt: "2026-12-06T15:00:00.000Z", feedback: "Corrected to the data-exposure risk" } as RiskDto["humanReview"];
+  const base = withAssessment({ decisionReason: "PICKER_HOLD", publicationStatus: "held" }, { humanReview: approvedReview });
+  const withPicker = (picker: Record<string, unknown>) => ({ ...base, assessment: { ...base.assessment!, picker } }) as unknown as RiskDto;
+  const corrected = withPicker({ pickedRiskId: "RISK-1246", reviewerRiskId: "RISK-413" });
+  assert.equal(crossingDecision(corrected, true).crosses, true);
+  const rec = toEvidenceRecord(corrected, { recordId: "r", version: 1, publishedAt: T0, documentHash: null, retrievedAt: null });
+  assert.deepEqual(rec.suggested_risk_ids, ["RISK-413"]);
+  const none = withPicker({ pickedRiskId: "NONE", reviewerRiskId: "" });
+  assert.equal(crossingDecision(none, true).crosses, false);
+  assert.match(crossingDecision(none, true).reason, /no catalogue risk/);
+});
+
+test("AI-Q tags from the picker fill use case, jurisdictions and affected groups, plus decision domains and data classes", () => {
+  const dto = withAssessment({ decisionReason: "VERIFIED", publicationStatus: "published" });
+  const withTags = { ...dto, assessment: { ...dto.assessment!, picker: { pickedRiskId: "", aiqTags: {
+    useCaseTypes: ["Recommend an action to a person"], decisionDomains: ["Hiring or promotion"], dataClasses: ["Employee HR records"],
+    jurisdictions: ["US"], affectedGroups: ["job applicants"], unknown: [] } } } } as unknown as RiskDto;
+  const rec = toEvidenceRecord(withTags, { recordId: "r", version: 1, publishedAt: T0, documentHash: null, retrievedAt: null });
+  assert.deepEqual([rec.use_case_tags, rec.jurisdictions, rec.affected_groups, rec.decision_domains, rec.data_classes, rec.tags_unknown],
+    [["Recommend an action to a person"], ["US"], ["job applicants"], ["Hiring or promotion"], ["Employee HR records"], []]);
 });

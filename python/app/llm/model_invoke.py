@@ -10,6 +10,7 @@ import boto3
 from botocore.exceptions import BotoCoreError, ClientError
 
 from app.llm.bedrock_llm import bedrock_runtime_config, _collect_converse_stream
+from app.llm.sampling import inference_config
 from app.llm.bedrock_model_id import resolve_bedrock_invoke_model_id
 from app.llm.model_config import _bedrock_model_id, _get_catalog_model
 from app.llm.model_fulfillment import (
@@ -97,10 +98,7 @@ def _converse(
     kwargs: dict[str, Any] = {
         "modelId": invoke_id,
         "messages": [{"role": "user", "content": [{"text": prompt}]}],
-        "inferenceConfig": {
-            "maxTokens": max_tokens,
-            "temperature": temperature,
-        },
+        "inferenceConfig": inference_config(invoke_id, max_tokens, temperature),
     }
     # Prefer converse_stream so long generations keep the socket active and do
     # not trip the read timeout (B-2); fall back to unary converse() for the

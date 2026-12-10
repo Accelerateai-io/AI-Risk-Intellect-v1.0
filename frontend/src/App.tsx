@@ -21,6 +21,7 @@ import { SettingsPage } from './Components/pages/Settings/SettingsPage'
 import { AccountPage } from './Components/pages/Account/AccountPage'
 import { ObservabilityPage } from './Components/pages/Observability/ObservabilityPage'
 import { ApiKeysPage } from './Components/pages/ApiKeys/ApiKeysPage'
+import { AiqEvidencePage } from './Components/pages/AiqEvidence/AiqEvidencePage'
 import { RequireAuth } from './Components/RequireAuth'
 
 const router = createBrowserRouter([
@@ -45,6 +46,7 @@ const router = createBrowserRouter([
           { path: "/review", element: <ReviewPage /> },
           { path: "/users", element: <UsersPage /> },
           { path: "/api-keys", element: <ApiKeysPage /> },
+          { path: "/aiq-evidence", element: <AiqEvidencePage /> },
           { path: "/settings", element: <SettingsPage /> },
           { path: "/admin", element: <Navigate to="/controls" replace /> },
           { path: "/account", element: <AccountPage /> },

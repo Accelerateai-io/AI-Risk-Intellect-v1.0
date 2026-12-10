@@ -2,6 +2,7 @@ import * as XLSX from "xlsx";
 import { asc } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { articles } from "../../schema/articles/articles.js";
+import { currentRiskCountsByArticle } from "../articles/articles.service.js";
 import {
   exportDateStamp,
   formatExportDateTime,
@@ -16,6 +17,7 @@ export async function buildArticlesExportExcel(): Promise<{
     .select()
     .from(articles)
     .orderBy(asc(articles.id));
+  const currentCounts = await currentRiskCountsByArticle();
 
   const exportedAt = formatExportDateTime(new Date());
 
@@ -28,7 +30,7 @@ export async function buildArticlesExportExcel(): Promise<{
       article.id,
       article.url,
       article.title ?? "",
-      article.riskCount,
+      currentCounts.get(article.id) ?? 0,
       // article.sha256 ?? "",
       formatExportDateTime(article.createdAt),
       formatExportDateTime(article.updatedAt),

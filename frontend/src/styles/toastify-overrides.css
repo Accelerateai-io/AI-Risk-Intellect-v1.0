@@ -32,7 +32,7 @@
   box-sizing: border-box;
   opacity: 1;
   border: none;
-  border-radius: 4px;
+  border-radius: 6px;
   line-height: 0;
   cursor: pointer;
   background: transparent;
@@ -61,7 +61,7 @@
 }
 
 .Toastify__toast-container {
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
   font-family: var(--app-font-family, "Inter", system-ui, sans-serif);
 }
 
@@ -69,7 +69,7 @@
 .Toastify__toast-theme--light.Toastify__toast--error {
   background: var(--bg, #fff);
   color: var(--main-auth-button-color, #1cb0d4);
-  border: 1px solid rgba(28, 176, 212, 0.18);
+  border: 1px solid rgba(134,139,148, 0.18);
   box-shadow: var(
     --shadow,
     rgba(0, 0, 0, 0.08) 0 4px 12px,
@@ -185,7 +185,7 @@
 .Toastify__toast-theme--light.Toastify__toast--info {
   background: var(--bg, #fff);
   color: var(--main-auth-button-color, #1cb0d4);
-  border: 1px solid rgba(28, 176, 212, 0.18);
+  border: 1px solid rgba(134,139,148, 0.18);
   box-shadow: var(
     --shadow,
     rgba(0, 0, 0, 0.08) 0 4px 12px,
@@ -208,11 +208,11 @@
 }
 
 .Toastify__toast-theme--light.Toastify__toast--info .Toastify__progress-bar--bg {
-  background: rgba(28, 176, 212, 0.18);
+  background: rgba(28,176,212, 0.18);
 }
 
 .Toastify__toast-theme--light.Toastify__toast--info .Toastify__progress-bar {
-  background: rgba(28, 176, 212, 0.42);
+  background: rgba(28,176,212, 0.42);
   opacity: 0.85;
 }
 
@@ -222,13 +222,13 @@
 .Toastify__toast-theme--light.Toastify__toast--info
   .Toastify__close-button.Toastify__close-button--custom {
   color: var(--main-auth-button-color, #1cb0d4);
-  background: rgba(28, 176, 212, 0.14);
+  background: rgba(28,176,212, 0.14);
 }
 
 .Toastify__toast-theme--light.Toastify__toast--info .Toastify__close-button:hover,
 .Toastify__toast-theme--light.Toastify__toast--info
   .Toastify__close-button:focus-visible {
-  background: rgba(28, 176, 212, 0.22);
+  background: rgba(28,176,212, 0.22);
 }
 
 /* Session expired: same chrome as success/error (icon + progress timer), warning palette */
@@ -305,11 +305,11 @@
 
 .Toastify__toast-theme--dark .Toastify__close-button,
 .Toastify__toast-theme--dark .Toastify__close-button.Toastify__close-button--custom {
-  color: #e2e8f0;
-  background: rgba(148, 163, 184, 0.18);
+  color: #e3e5e8;
+  background: rgba(134,139,148, 0.18);
 }
 
 .Toastify__toast-theme--dark .Toastify__close-button:hover,
 .Toastify__toast-theme--dark .Toastify__close-button:focus-visible {
-  background: rgba(148, 163, 184, 0.28);
+  background: rgba(134,139,148, 0.28);
 }

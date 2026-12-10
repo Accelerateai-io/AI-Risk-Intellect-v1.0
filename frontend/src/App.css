@@ -12,17 +12,17 @@
   --app-font-family: "Inter", sans-serif;
   /* Auth sign-in fields + matching toast outline (periwinkle ring, cool tint fill) */
   /* --auth-signin-input-border: #b8c9f3; */
-  --auth-signin-input-border: rgba(28, 176, 212, 0.2);
+  --auth-signin-input-border: rgba(28,176,212, 0.2);
   --auth-signin-input-bg: #f2f6fc;
   --main-auth-button-color: #1cb0d4;
   --main-auth-button-color-strong: #149bb8;
   /* Same focus ring for inputs, textareas, selects, and auth fields */
-  --main-auth-focus-ring-shadow: 0 0 0 2px rgba(28, 176, 212, 0.35);
+  --main-auth-focus-ring-shadow: 0 0 0 2px rgba(28,176,212, 0.35);
   /* Form / body text (matches `select` in this file) */
-  --main-text-color: #1f2937;
-  --main-text-muted: #64748b;
-  --main-text-label: #475569;
-  --ui-border-radius: 5px;
+  --main-text-color: #16181b;
+  --main-text-muted: #646973;
+  --main-text-label: #50555f;
+  --ui-border-radius: 8px;
   --toastify-font-family: var(--app-font-family);
 }
 
@@ -35,7 +35,7 @@
 
 input {
   border: 1px solid lightgray;
-  border-radius: 4px;
+  border-radius: 6px;
   padding: 5px;
   font-size: 16px;
   height: 40px;
@@ -54,7 +54,7 @@ button {
 /* All textareas: 5px radius, no resize */
 textarea {
   border: 1px solid lightgray;
-  border-radius: 5px;
+  border-radius: 8px;
   padding: 5px;
   font-size: 16px;
   resize: none;
@@ -74,14 +74,14 @@ select {
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  border: 1px solid #d1d5db;
-  border-radius: 5px;
+  border: 1px solid #d4d6db;
+  border-radius: 8px;
   padding: 0.5rem 2rem 0.5rem 0.75rem;
   font-size: 0.9375rem;
   line-height: 1.5;
   min-height: 40px;
   background-color: #fff;
-  color: #1f2937;
+  color: #16181b;
   cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
@@ -133,20 +133,20 @@ select:focus {
 
 /* Shared tokens when user selects dark theme (app + auth pages) */
 html.app-theme-dark {
-  --main-text-color: #f1f5f9;
-  --main-text-muted: #94a3b8;
-  --main-text-label: #cbd5e1;
-  --auth-signin-input-bg: #0f172a;
-  --auth-signin-input-border: rgba(148, 163, 184, 0.28);
-  --main-auth-focus-ring-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+  --main-text-color: #eeeff1;
+  --main-text-muted: #a1a5ad;
+  --main-text-label: #d4d6db;
+  --auth-signin-input-bg: #0b0b0c;
+  --auth-signin-input-border: rgba(134,139,148, 0.28);
+  --main-auth-focus-ring-shadow: 0 0 0 2px rgba(92,200,228, 0.35);
 }
 
 html.app-theme-dark input,
 html.app-theme-dark select,
 html.app-theme-dark textarea {
-  border-color: rgba(148, 163, 184, 0.28);
-  background-color: #0f172a;
-  color: #f1f5f9;
+  border-color: rgba(134,139,148, 0.28);
+  background-color: #0b0b0c;
+  color: #eeeff1;
 }
 
 html.app-theme-dark select {

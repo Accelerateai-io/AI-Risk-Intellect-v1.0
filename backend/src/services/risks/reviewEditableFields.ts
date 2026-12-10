@@ -57,6 +57,7 @@ export const EDITABLE_RISK_FIELDS = [
   "attackVector",
   "observableIndicators",
   "timing",
+  "catalogueRiskId",
 ] as const;
 export type EditableRiskField = (typeof EDITABLE_RISK_FIELDS)[number];
 
@@ -252,6 +253,23 @@ export function buildRiskFieldEdit(
         break;
       }
 
+      case "catalogueRiskId": {
+        // The catalogue risk this record is about, as corrected by a reviewer (e.g. RISK-413).
+        // Empty clears the correction (the picker's pick is used again).
+        const next = trimStr(raw).toUpperCase();
+        if (next && !/^RISK-\d+$/.test(next)) {
+          throw new RiskFieldValidationError("catalogueRiskId", "catalogueRiskId must look like RISK-413");
+        }
+        const prev = trimStr(ext.reviewer_risk_id);
+        if (next !== prev) {
+          if (next) ext.reviewer_risk_id = next;
+          else delete ext.reviewer_risk_id;
+          extractionJsonChanged = true;
+          record("catalogueRiskId", prev, next);
+        }
+        break;
+      }
+
       case "domains": {
         const normalized = normalizeDomain(trimStr(raw));
         if (!normalized) {
@@ -320,6 +338,15 @@ export function buildRiskFieldEdit(
     if (nextBand !== prevBand) {
       record("severityBand", prevBand, nextBand);
     }
+  }
+
+  // A person approved this held record, then someone changed it: that approval covered the old content.
+  // It goes back to the Review queue, and only a fresh approval sends the edited version to AI-Q.
+  if (Object.keys(changes).length > 0 && String(ext.review_status ?? "").toLowerCase() === "approved" && ext.publication_status === "held") {
+    ext.review_status = "pending";
+    ext.approval_reset = { reason: "edited after approval", previous_reviewed_at: ext.reviewed_at ?? null };
+    extractionJsonChanged = true;
+    record("reviewStatus", "approved", "pending");
   }
 
   return {

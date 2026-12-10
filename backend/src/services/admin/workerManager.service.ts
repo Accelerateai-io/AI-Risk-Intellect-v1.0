@@ -1,8 +1,10 @@
 import type { ChildProcess } from "node:child_process";
-import { inArray } from "drizzle-orm";
+import { and, eq, inArray, lt } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { createLogger } from "../../logger/index.js";
 import { jobs } from "../../schema/jobs/jobs.js";
+import { JOB_MAX_RUNTIME_MS } from "../jobs/jobTimeout.service.js";
+import { getJobExecutionMinutes } from "../jobs/jobRuntimeSettings.service.js";
 import { workerState } from "../../workers/state.js";
 import {
   killChildProcess,
@@ -85,7 +87,29 @@ async function hasActiveIngestJobs(): Promise<boolean> {
  * Start the worker when a job is pending or running.
  * An admin stop blocks this until the user clicks Retry or the admin starts it.
  */
+/**
+ * A job left "running" well past the run limit (worker crashed or restarted mid-job) blocks nothing
+ * but never finishes. Put it back in the queue so the worker picks it up again (5 Dec: India copy
+ * sat on one job for 40 min).
+ */
+async function requeueStuckJobs(): Promise<void> {
+  // The worker allows the Controls execution time, then a longer second attempt (2x). Only a job older than the
+  // longest of those limits, plus 5 minutes, is treated as stuck, so a job that is still running is never re-run.
+  const controlsMinutes = await getJobExecutionMinutes().catch(() => 0);
+  const limitMs = Math.max(JOB_MAX_RUNTIME_MS, controlsMinutes * 2 * 60 * 1000);
+  const cutoff = new Date(Date.now() - limitMs - 5 * 60 * 1000);
+  const reset = await db
+    .update(jobs)
+    .set({ status: "pending", startedAt: null })
+    .where(and(eq(jobs.status, "running"), lt(jobs.startedAt, cutoff), lt(jobs.tries, 3)))
+    .returning({ id: jobs.id });
+  if (reset.length) {
+    workerManagerLog.warn("Requeued stuck jobs", { ids: reset.map((r) => r.id) });
+  }
+}
+
 export async function ensureWorkerIfPendingJobs(): Promise<void> {
+  await requeueStuckJobs().catch((err) => workerManagerLog.warn("Stuck-job requeue failed", { err }));
   if (stoppedByAdmin || isRunning()) return;
 
   const active = await hasActiveIngestJobs();

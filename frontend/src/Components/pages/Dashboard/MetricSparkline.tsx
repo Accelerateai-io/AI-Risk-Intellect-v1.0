@@ -35,8 +35,8 @@ export function MetricSparkline({ color, points }: MetricSparklineProps) {
       <path
         d={d}
         fill="none"
-        stroke={color}
-        strokeWidth="1.75"
+        style={{ stroke: color }}
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

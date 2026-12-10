@@ -9,6 +9,7 @@
 
 import { isDomainInTaxonomy } from "./riskCatalogMatch.service.js";
 import { isFactsV2Extraction } from "./workflowDecision.js";
+import { v9PickerHolds } from "./v9PickerHolds.js";
 import {
   DOMAIN_REVIEW_REASON,
   DUPLICATE_RISK_REVIEW_REASON,
@@ -44,6 +45,8 @@ export function publicationHolds(input: {
   domains: string | null;
 }): string[] {
   const ext = input.extractionJson;
+  const pickerHolds = v9PickerHolds(ext);
+  if (pickerHolds.length > 0) return pickerHolds;
   if (isFactsV2Extraction(ext)) {
     if (!ext.decision_reason) return ["Workflow decision has not been recorded."];
     if (ext.publication_status === "published") return [];

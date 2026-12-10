@@ -10,7 +10,7 @@ logger = logging.getLogger("airisk")
 
 # Legacy default kept so behaviour is unchanged when BEDROCK_DEFAULT_MODEL is
 # unset. This id is outdated (Claude 3 Sonnet, 2024) — see PR question for Asad.
-_LEGACY_DEFAULT_BEDROCK_MODEL = "us.anthropic.claude-3-sonnet-20240229-v1:0:200k"
+_LEGACY_DEFAULT_BEDROCK_MODEL = "us.anthropic.claude-sonnet-5-5"  # Asad, 8 Dec: Sonnet 4.5 is legacy
 
 
 def default_bedrock_model() -> str:

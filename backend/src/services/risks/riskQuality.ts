@@ -157,6 +157,9 @@ export function resolveQualityScore100(input: {
 
 
 
+  const fromPicker = pickerAgreementScore100(input.extractionJson);
+  if (fromPicker != null) return fromPicker;
+
   if (input.qualityScore != null) return input.qualityScore;
 
   if (totalFromSelf != null) return clampQualityScore100(totalFromSelf);
@@ -587,3 +590,25 @@ export function resolveReviewWhy(input: {
   return { label: "Review", reason: stored || FALLBACK_REVIEW_REASON };
 }
 
+
+/**
+ * Confidence for records decided by our picker, which does not fill the older quality
+ * self-assessment. Built only from how far the agents agreed:
+ * domain votes (x of 3) weigh 40%, agents listing the judge's pick in that domain (up to 3) weigh 60%.
+ * Reads extraction_json.picker_v9.agreement, e.g. "domain 3/3, judge's pick on 3 of 6 lists".
+ */
+export function pickerAgreementScore100(extractionJson: unknown): number | null {
+  const p = ((extractionJson ?? {}) as Record<string, unknown>).picker_v9 as
+    | Record<string, unknown>
+    | undefined;
+  if (!p) return null;
+  const picked = String(p.picked_risk_id ?? "");
+  if (!picked || picked === "NONE") return null;
+  const agreement = String(p.agreement ?? "");
+  const d = /domain\s+(\d+)\s*\/\s*(\d+)/i.exec(agreement);
+  const k = /on\s+(\d+)\s+of\s+(\d+)\s+lists/i.exec(agreement);
+  if (!d || !k) return null;
+  const domainShare = Math.min(1, Number(d[1]) / Math.max(1, Number(d[2])));
+  const riskShare = Math.min(1, Number(k[1]) / 3);
+  return Math.round(100 * (0.4 * domainShare + 0.6 * riskShare));
+}

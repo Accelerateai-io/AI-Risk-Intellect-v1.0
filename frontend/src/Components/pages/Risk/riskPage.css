@@ -1,17 +1,17 @@
 .riskPage {
   --page-header-title-color: var(--risk-text);
   --page-header-subtitle-color: var(--risk-muted);
-  --risk-surface: #0f1419;
-  --risk-card: #151b24;
-  --risk-border: rgba(148, 163, 184, 0.12);
-  --risk-text: #f8fafc;
-  --risk-muted: #94a3b8;
-  --risk-input-bg: #1e293b;
-  --risk-input-border: rgba(148, 163, 184, 0.2);
-  --risk-btn-border: rgba(148, 163, 184, 0.25);
-  --risk-btn-hover: rgba(148, 163, 184, 0.12);
-  --risk-th-bg: #0f172a;
-  --risk-id-color: var(--entity-id-color, #22d3ee);
+  --risk-surface: #0b0b0c;
+  --risk-card: #141518;
+  --risk-border: rgba(134,139,148, 0.12);
+  --risk-text: #f6f7f8;
+  --risk-muted: #a1a5ad;
+  --risk-input-bg: #141518;
+  --risk-input-border: rgba(134,139,148, 0.2);
+  --risk-btn-border: rgba(134,139,148, 0.25);
+  --risk-btn-hover: rgba(134,139,148, 0.12);
+  --risk-th-bg: #0b0b0c;
+  --risk-id-color: var(--entity-id-color, #5cc8e4);
 
   flex: 1;
   box-sizing: border-box;
@@ -45,15 +45,15 @@
   align-items: flex-start;
   gap: 1rem;
   padding: 1.15rem 1.2rem;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--risk-card);
   border: 1px solid var(--risk-border);
   box-sizing: border-box;
 }
 
 .riskPage__card--total {
-  border-color: rgba(59, 130, 246, 0.45);
-  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.08);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 1px rgba(28,176,212, 0.08);
 }
 
 .riskPage__card--technical {
@@ -67,8 +67,8 @@
 }
 
 .riskPage__card--business {
-  border-color: rgba(148, 163, 184, 0.35);
-  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.06);
+  border-color: rgba(134,139,148, 0.35);
+  box-shadow: 0 0 0 1px rgba(134,139,148, 0.06);
 }
 
 .riskPage__cardIcon {
@@ -78,12 +78,12 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 .riskPage__cardIcon--total {
-  background: rgba(59, 130, 246, 0.18);
-  color: #60a5fa;
+  background: rgba(28,176,212, 0.18);
+  color: #5cc8e4;
 }
 
 .riskPage__cardIcon--technical {
@@ -97,8 +97,8 @@
 }
 
 .riskPage__cardIcon--business {
-  background: rgba(148, 163, 184, 0.14);
-  color: #cbd5e1;
+  background: rgba(134,139,148, 0.14);
+  color: #d4d6db;
 }
 
 .riskPage__cardBody {
@@ -130,7 +130,7 @@
   gap: 1rem 1.25rem;
   padding: 1.1rem 1.25rem;
   margin-bottom: 1.5rem;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--risk-card);
   border: 1px solid var(--risk-border);
   box-sizing: border-box;
@@ -169,8 +169,8 @@
 
 .riskPage__filter select:focus {
   outline: none;
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.2);
 }
 
 .riskPage__searchWrap {
@@ -186,7 +186,7 @@
   left: 0.65rem;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
   pointer-events: none;
 }
 
@@ -196,7 +196,7 @@
   height: 40px;
   box-sizing: border-box;
   font-size: 0.9rem;
-  border: 1px solid rgba(28, 176, 212, 0.25);
+  border: 1px solid rgba(134,139,148, 0.25);
   border-radius: var(--ui-border-radius, 5px);
   background: var(--risk-input-bg);
   color: var(--risk-text);
@@ -204,7 +204,7 @@
 }
 
 .riskPage__searchInput::placeholder {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 .riskPage__clearBtn {
@@ -234,7 +234,7 @@
   left: 50%;
   z-index: 4;
   padding: 0.3rem 0.55rem;
-  border-radius: 5px;
+  border-radius: 8px;
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.2;
@@ -247,9 +247,9 @@
     opacity 0.15s ease,
     visibility 0.15s ease,
     transform 0.15s ease;
-  background: #1e293b;
-  color: #f8fafc;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+  background: #141518;
+  color: #f6f7f8;
+  box-shadow: 0 4px 12px rgba(11,11,12, 0.28);
 }
 
 .riskPage__clearBtn:hover::after,
@@ -262,7 +262,7 @@
 .riskPage__clearBtn:hover {
   color: var(--risk-text);
   background: var(--risk-btn-hover);
-  border-color: rgba(148, 163, 184, 0.35);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 .riskPage__clearBtn:focus-visible {
@@ -271,8 +271,8 @@
 }
 
 html:not(.app-theme-dark) .riskPage__clearBtn[data-tooltip]::after {
-  background: #0f172a;
-  color: #f8fafc;
+  background: #0b0b0c;
+  color: #f6f7f8;
 }
 
 .riskPage__tableSection {
@@ -283,7 +283,7 @@ html:not(.app-theme-dark) .riskPage__clearBtn[data-tooltip]::after {
   display: flex;
   flex-direction: column;
   width: 100%;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--risk-border);
   background: var(--risk-card);
   box-sizing: border-box;
@@ -372,7 +372,7 @@ html:not(.app-theme-dark) .riskPage__clearBtn[data-tooltip]::after {
 
 html:not(.app-theme-dark) .riskPage__th--stickyId,
 html:not(.app-theme-dark) .riskPage__td--stickyId {
-  box-shadow: 6px 0 10px -6px rgba(15, 23, 42, 0.12);
+  box-shadow: 6px 0 10px -6px rgba(11,11,12, 0.12);
 }
 
 /* Review tables: optional ID + Title sticky pair */
@@ -396,7 +396,7 @@ html:not(.app-theme-dark) .riskPage__td--stickyId {
 
 html:not(.app-theme-dark) .riskPage__th--stickyTitle,
 html:not(.app-theme-dark) .riskPage__td--stickyTitle {
-  box-shadow: 6px 0 10px -6px rgba(15, 23, 42, 0.12);
+  box-shadow: 6px 0 10px -6px rgba(11,11,12, 0.12);
 }
 
 /* Keep Quality Score + Actions locked on the right while scrolling */
@@ -558,7 +558,7 @@ html:not(.app-theme-dark) .riskPage__td--stickyTitle {
   height: 2rem;
   padding: 0;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -576,7 +576,7 @@ html:not(.app-theme-dark) .riskPage__td--stickyTitle {
   right: calc(100% + 8px);
   z-index: 4;
   padding: 0.3rem 0.55rem;
-  border-radius: 5px;
+  border-radius: 8px;
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.2;
@@ -589,9 +589,9 @@ html:not(.app-theme-dark) .riskPage__td--stickyTitle {
     opacity 0.15s ease,
     visibility 0.15s ease,
     transform 0.15s ease;
-  background: #1e293b;
-  color: #f8fafc;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+  background: #141518;
+  color: #f6f7f8;
+  box-shadow: 0 4px 12px rgba(11,11,12, 0.28);
 }
 
 .riskPage__actionBtn:hover::after,
@@ -602,30 +602,30 @@ html:not(.app-theme-dark) .riskPage__td--stickyTitle {
 }
 
 .riskPage__actionBtn--analysis {
-  color: #60a5fa;
+  color: #5cc8e4;
 }
 
 .riskPage__actionBtn--analysis:hover {
-  color: #93c5fd;
-  background: rgba(96, 165, 250, 0.12);
+  color: #8adcef;
+  background: rgba(92,200,228, 0.12);
 }
 
 .riskPage__actionBtn--edit {
-  color: #a78bfa;
+  color: #8adcef;
 }
 
 .riskPage__actionBtn--view {
-  color: #38bdf8;
+  color: #5cc8e4;
 }
 
 .riskPage__actionBtn--view:hover:not(:disabled) {
-  color: #7dd3fc;
-  background: rgba(56, 189, 248, 0.14);
+  color: #8adcef;
+  background: rgba(92,200,228, 0.14);
 }
 
 .riskPage__actionBtn--edit:hover:not(:disabled) {
-  color: #c4b5fd;
-  background: rgba(167, 139, 250, 0.14);
+  color: #b5ebf6;
+  background: rgba(138,220,239, 0.14);
 }
 
 .riskPage__actionBtn--promote {
@@ -668,7 +668,7 @@ html:not(.app-theme-dark) .riskPage__td--stickyTitle {
 }
 
 .riskPage__actionBtn--reviewInfo:hover {
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(134,139,148, 0.12);
 }
 
 .riskPage__actionBtn--reviewInfo[data-tooltip]::after {
@@ -713,7 +713,7 @@ html:not(.app-theme-dark) .riskPage__td--stickyTitle {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--rev-muted, #94a3b8);
+  color: var(--rev-muted, #a1a5ad);
 }
 
 .riskMoveInfoDialog__row dd {
@@ -728,37 +728,37 @@ html:not(.app-theme-dark) .riskPage__td--stickyTitle {
 }
 
 .riskMoveInfoDialog__muted {
-  color: var(--rev-muted, #94a3b8);
+  color: var(--rev-muted, #a1a5ad);
   font-style: italic;
 }
 
 html:not(.app-theme-dark) .riskPage__actionBtn--analysis {
-  color: #2563eb;
+  color: #1cb0d4;
 }
 
 html:not(.app-theme-dark) .riskPage__actionBtn--analysis:hover {
-  color: #1d4ed8;
-  background: rgba(37, 99, 235, 0.1);
+  color: #149bb8;
+  background: rgba(28,176,212, 0.1);
 }
 
 html:not(.app-theme-dark) .riskPage__actionBtn[data-tooltip]::after {
-  background: #0f172a;
-  color: #f8fafc;
+  background: #0b0b0c;
+  color: #f6f7f8;
 }
 
 /* Light theme: match Jobs page */
 html:not(.app-theme-dark) .riskPage {
   --risk-surface: #fff;
-  --risk-card: #f8f8fc;
-  --risk-border: rgba(15, 23, 42, 0.08);
-  --risk-text: #0f172a;
-  --risk-muted: #64748b;
+  --risk-card: #f6f7f8;
+  --risk-border: rgba(11,11,12, 0.08);
+  --risk-text: #0b0b0c;
+  --risk-muted: #646973;
   --risk-input-bg: #fff;
-  --risk-input-border: #cbd5e1;
-  --risk-btn-border: #cbd5e1;
-  --risk-btn-hover: rgba(15, 23, 42, 0.04);
-  --risk-th-bg: #f1f5f9;
-  --risk-id-color: var(--entity-id-color, #22d3ee);
+  --risk-input-border: #d4d6db;
+  --risk-btn-border: #d4d6db;
+  --risk-btn-hover: rgba(11,11,12, 0.04);
+  --risk-th-bg: #eeeff1;
+  --risk-id-color: var(--entity-id-color, #5cc8e4);
 }
 
 html:not(.app-theme-dark) .mainLayout__content.riskPage {
@@ -767,7 +767,7 @@ html:not(.app-theme-dark) .mainLayout__content.riskPage {
 
 html:not(.app-theme-dark) .riskPage__card,
 html:not(.app-theme-dark) .riskPage__filters {
-  background: #f8f8fc;
+  background: #f6f7f8;
 }
 
 html:not(.app-theme-dark) .riskPage__filter select {
@@ -775,26 +775,26 @@ html:not(.app-theme-dark) .riskPage__filter select {
 }
 
 html:not(.app-theme-dark) .riskPage__searchInput {
-  border-color: rgba(28, 176, 212, 0.35);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 html:not(.app-theme-dark) .riskPage__searchInput::placeholder {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 /* Dark theme */
 html.app-theme-dark .riskPage {
-  --risk-surface: #0f172a;
-  --risk-card: #1e293b;
-  --risk-border: rgba(148, 163, 184, 0.12);
-  --risk-text: #f8fafc;
-  --risk-muted: #94a3b8;
-  --risk-input-bg: #1e293b;
-  --risk-input-border: rgba(148, 163, 184, 0.2);
-  --risk-btn-border: rgba(148, 163, 184, 0.25);
-  --risk-btn-hover: rgba(148, 163, 184, 0.12);
-  --risk-th-bg: #0f172a;
-  --risk-id-color: var(--entity-id-color, #22d3ee);
+  --risk-surface: #0b0b0c;
+  --risk-card: #141518;
+  --risk-border: rgba(134,139,148, 0.12);
+  --risk-text: #f6f7f8;
+  --risk-muted: #a1a5ad;
+  --risk-input-bg: #141518;
+  --risk-input-border: rgba(134,139,148, 0.2);
+  --risk-btn-border: rgba(134,139,148, 0.25);
+  --risk-btn-hover: rgba(134,139,148, 0.12);
+  --risk-th-bg: #0b0b0c;
+  --risk-id-color: var(--entity-id-color, #5cc8e4);
 }
 
 html.app-theme-dark .mainLayout__content.riskPage {
@@ -802,13 +802,13 @@ html.app-theme-dark .mainLayout__content.riskPage {
 }
 
 html.app-theme-dark .riskPage__searchInput {
-  background: #0f172a;
-  border-color: rgba(148, 163, 184, 0.35);
-  color: #f1f5f9;
+  background: #0b0b0c;
+  border-color: rgba(134,139,148, 0.35);
+  color: #eeeff1;
 }
 
 html.app-theme-dark .riskPage__searchInput::placeholder {
-  color: #64748b;
+  color: #646973;
 }
 
 html.app-theme-dark .riskPage__filter select {
@@ -816,9 +816,9 @@ html.app-theme-dark .riskPage__filter select {
 }
 
 html.app-theme-dark .riskPage__actionBtn {
-  background: #334155;
+  background: #2a2b30;
 }
 
 html.app-theme-dark .riskPage__actionBtn--analysis:hover {
-  background: rgba(59, 130, 246, 0.28);
+  background: rgba(28,176,212, 0.28);
 }

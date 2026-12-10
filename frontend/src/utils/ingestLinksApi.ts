@@ -5,6 +5,8 @@ export type IngestLinkRow = {
   url: string;
   suggestedName: string | null;
   archived: boolean;
+  /** all | incident | ai | broad | context (backend rssIntakeFilter.ts) */
+  intakeMode?: string;
   itemCount: number;
   createdAt: string;
   updatedAt: string;
@@ -14,8 +16,42 @@ export type IngestLinkItemRow = {
   id: number;
   ingestLinkId: number;
   url: string;
+  title?: string | null;
+  skipReason?: string | null;
   createdAt: string;
 };
+
+export const FEED_TYPES: Array<{ value: string; label: string }> = [
+  { value: "all", label: "All links (no filter)" },
+  { value: "incident", label: "Incident source" },
+  { value: "ai", label: "AI news" },
+  { value: "broad", label: "Broad: AI headlines only" },
+  { value: "context", label: "Context only (no records)" },
+];
+
+export async function setIngestLinkIntakeMode(
+  id: number,
+  intakeMode: string,
+): Promise<{ ok: true; link: IngestLinkRow } | { ok: false; message: string }> {
+  try {
+    const res = await authFetch(`/admin/ingest-links/${id}/intake-mode`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ intakeMode }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      link?: IngestLinkRow;
+      error?: { message?: string };
+      message?: string;
+    };
+    if (!res.ok || !data.link) {
+      return { ok: false, message: data.error?.message ?? data.message ?? "Could not change the feed type." };
+    }
+    return { ok: true, link: data.link };
+  } catch {
+    return { ok: false, message: "Network error while changing the feed type." };
+  }
+}
 
 type ApiErrorBody = {
   error?: { message?: string };

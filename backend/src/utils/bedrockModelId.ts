@@ -4,10 +4,8 @@
  * Mirrors python/app/llm/bedrock_model_id.py + env_bootstrap.py.
  */
 
-// Legacy default kept so behaviour is unchanged when BEDROCK_DEFAULT_MODEL is
-// unset. This id is outdated (Claude 3 Sonnet, 2024) — see PR question for Asad.
-const LEGACY_DEFAULT_BEDROCK_MODEL =
-  "us.anthropic.claude-3-sonnet-20240229-v1:0:200k";
+// Default when BEDROCK_DEFAULT_MODEL is unset (Asad, 8 Dec: Sonnet 4.5 is legacy; use Sonnet 5.5).
+const LEGACY_DEFAULT_BEDROCK_MODEL = "us.anthropic.claude-sonnet-5-5";
 
 /** Default/fallback Bedrock model, overridable via BEDROCK_DEFAULT_MODEL (BUG-13). */
 export function defaultBedrockModel(): string {
@@ -52,6 +50,16 @@ export function bedrockProfilePrefix(): string {
   return `${REGION_GEO_TO_PREFIX[geo] ?? DEFAULT_PROFILE_PREFIX}.`;
 }
 
+/**
+ * Models served only in-region, with no us./global. inference profile (e.g. zai.glm-4.7).
+ * They must be called by their bare id. BEDROCK_NO_PROFILE_MODELS (regex) extends the list.
+ */
+export function hasNoInferenceProfile(modelId: string): boolean {
+  const extra = process.env.BEDROCK_NO_PROFILE_MODELS?.trim();
+  const re = new RegExp(extra ? `^(?:zai\\.)|${extra}` : "^(?:zai\\.)", "i");
+  return re.test(stripUsModelPrefix(modelId));
+}
+
 function hasProfilePrefix(modelId: string): boolean {
   const low = modelId.toLowerCase();
   return PROFILE_PREFIXES.some((p) => low.startsWith(p));
@@ -85,6 +93,7 @@ export function isBedrockProviderModelId(modelId: string): boolean {
 export function withUsModelPrefix(modelId: string): string {
   const trimmed = modelId.trim();
   if (!trimmed) return trimmed;
+  if (hasNoInferenceProfile(trimmed)) return stripUsModelPrefix(trimmed);
   if (hasProfilePrefix(trimmed)) return trimmed;
   if (isBedrockProviderModelId(trimmed)) {
     return `${bedrockProfilePrefix()}${trimmed}`;

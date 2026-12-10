@@ -157,7 +157,7 @@ export function normalizeLabelToCatalogDomain(domain: string): TaxonomyDomain | 
     aisystemsafetyfailureslimitations: "AI System Safety, Failures, and Limitations",
     aisystemsafety: "AI System Safety, Failures, and Limitations",
     transparencyandexplainability: "AI System Safety, Failures, and Limitations",
-    accountabilityandgovernance: "Human-Computer Interaction",
+    accountabilityandgovernance: "Socioeconomic and Environmental", // taxonomy v2 tie-break: accountability, policy, audit trail -> 6
   };
   if (direct[fp]) return direct[fp];
 

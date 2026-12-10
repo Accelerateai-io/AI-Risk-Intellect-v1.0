@@ -17,7 +17,9 @@ import {
   resolveExtractedItemRefsByIds,
   filterActiveIngestLinksByIds,
   extractIngestLink,
+  markIngestLinkItemsSkipped,
 } from "../services/admin/ingestLinks.service.js";
+import { intakeDecision } from "../services/admin/rssIntakeFilter.js";
 import {
   enqueueDiscoveryBatch,
   getActiveJobUrls,
@@ -290,6 +292,7 @@ async function runExtractedUrlDiscoveryCycle(
 
   const batchRunId = parseBatchRunId();
   const toEnqueue: DiscoveryEnqueueItem[] = [];
+  const filteredOut: Array<{ id: number; reason: string }> = [];
 
   for (const link of links) {
     const items = byFeed.get(link.id) ?? [];
@@ -299,6 +302,11 @@ async function runExtractedUrlDiscoveryCycle(
       const alreadyQueued =
         activeJobs.has(item.url) || itemIdsWithJobs.has(item.id);
       if (alreadyQueued && batchRunId == null) continue;
+      const decision = intakeDecision(item);
+      if (!decision.queue) {
+        filteredOut.push({ id: item.id, reason: decision.reason });
+        continue;
+      }
       toEnqueue.push({
         url: item.url,
         ingestLinkId: item.ingestLinkId,
@@ -313,6 +321,11 @@ async function runExtractedUrlDiscoveryCycle(
       items.length,
       eligible,
     );
+  }
+
+  if (filteredOut.length > 0) {
+    await markIngestLinkItemsSkipped(filteredOut);
+    log.info("[rss-discovery] intake filter skipped %d link(s) (non-AI headline or context feed)", filteredOut.length);
   }
 
   if (itemRefs.length === 0) {
@@ -352,9 +365,15 @@ async function runSelectedExtractedItemsCycle(
   );
 
   const batchRunId = parseBatchRunId();
+  const filteredOut: Array<{ id: number; reason: string }> = [];
   const toEnqueue = itemRefs
     .filter((item) => {
       if (!item.url) return false;
+      const decision = intakeDecision(item);
+      if (!decision.queue) {
+        filteredOut.push({ id: item.id, reason: decision.reason });
+        return false;
+      }
       if (batchRunId != null) return true;
       return !activeJobs.has(item.url) && !itemIdsWithJobs.has(item.id);
     })
@@ -364,9 +383,14 @@ async function runSelectedExtractedItemsCycle(
       ingestLinkItemId: item.id,
     }));
 
+  if (filteredOut.length > 0) {
+    await markIngestLinkItemsSkipped(filteredOut);
+    log.info("[rss-discovery] intake filter skipped %d selected link(s) (non-AI headline or context feed)", filteredOut.length);
+  }
+
   if (toEnqueue.length === 0) {
     log.info(
-      "[rss-discovery] selected extracted URLs already have ingest jobs or are in progress",
+      "[rss-discovery] selected extracted URLs already have ingest jobs, are in progress, or were filtered out",
     );
     return;
   }

@@ -19,6 +19,7 @@ import {
   type CatalogCacheRow,
   type CatalogRiskMatch,
 } from "./riskCatalogMatch.service.js";
+import { inferenceConfigFor } from "../../utils/modelSampling.js";
 
 /**
  * Catalogue-first mapping. Off unless CATALOGUE_FIRST is true / 1 / on.
@@ -506,7 +507,7 @@ export const defaultCatalogueInvoker: CatalogueInvoker = async ({
       modelId,
       system: [{ text: system }],
       messages: [{ role: "user", content: [{ text: prompt }] }],
-      inferenceConfig: { maxTokens, temperature: 0 },
+      inferenceConfig: inferenceConfigFor(modelId, maxTokens, 0),
     }),
   );
   const block = response.output?.message?.content?.find(

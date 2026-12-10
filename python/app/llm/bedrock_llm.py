@@ -38,6 +38,7 @@ except ImportError:  # pragma: no cover - soft dep, fallback keeps old behavior
     _TENACITY_AVAILABLE = False
 
 from app.env_bootstrap import DEFAULT_BEDROCK_MODEL, normalize_bedrock_model
+from app.llm.sampling import inference_config, strip_sampling
 from app.llm.bedrock_model_id import (
     resolve_bedrock_invoke_model_id,
     with_us_model_prefix,
@@ -375,7 +376,7 @@ class BedrockLLM:
     # -----------------------------------------------------------------
     def _invoke(self, model_id: str, body: dict) -> dict:
         """Single Bedrock call. Raises on ClientError; caller handles retry."""
-        return self.client.invoke_model(modelId=model_id, body=json.dumps(body))
+        return self.client.invoke_model(modelId=model_id, body=json.dumps(strip_sampling(model_id, body)))
 
     def invoke_with_retry(self, body: dict) -> tuple[dict, str]:
         """Invoke Bedrock with exponential backoff + fallback model.
@@ -493,7 +494,7 @@ class BedrockLLM:
         kwargs: dict = {
             "modelId": model_id,
             "messages": messages,
-            "inferenceConfig": {"maxTokens": max_tokens, "temperature": temperature},
+            "inferenceConfig": inference_config(model_id, max_tokens, temperature),
         }
         if system_blocks:
             kwargs["system"] = system_blocks

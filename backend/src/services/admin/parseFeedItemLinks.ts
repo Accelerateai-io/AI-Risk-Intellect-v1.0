@@ -132,6 +132,41 @@ function collectItemLinks(
   return urls;
 }
 
+export type FeedItem = { url: string; title: string | null; summary: string | null };
+
+function plainText(value: unknown, max: number): string | null {
+  if (typeof value !== "string") return null;
+  const text = value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  return text ? text.slice(0, max) : null;
+}
+
+/** Unique item links with their headline and summary, in feed order. */
+export async function parseFeedItems(feedUrl: string): Promise<FeedItem[]> {
+  const { body } = await fetchFeedXml(feedUrl);
+  const parsed = await parser.parseString(body);
+  const seen = new Set<string>();
+  const items: FeedItem[] = [];
+  for (const item of parsed.items ?? []) {
+    const raw = item.link?.trim() || item.guid?.trim();
+    if (!raw || !/^https?:\/\//i.test(raw)) continue;
+    let url: string;
+    try {
+      url = normalizeUrl(raw);
+    } catch {
+      continue;
+    }
+    if (seen.has(url)) continue;
+    seen.add(url);
+    const extra = item as unknown as Record<string, unknown>;
+    items.push({
+      url,
+      title: plainText(item.title, 500),
+      summary: plainText(item.contentSnippet ?? extra.summary ?? item.content, 1500),
+    });
+  }
+  return items;
+}
+
 /**
  * Fetch RSS/Atom XML (including attachment/download responses), parse it,
  * and return unique http(s) item links (normalized).

@@ -1,15 +1,15 @@
 .jobsPage {
   --page-header-title-color: var(--jobs-text);
   --page-header-subtitle-color: var(--jobs-muted);
-  --jobs-surface: #0f1419;
-  --jobs-card: #151b24;
-  --jobs-border: rgba(148, 163, 184, 0.12);
-  --jobs-text: #f8fafc;
-  --jobs-muted: #94a3b8;
-  --jobs-input-bg: #1e293b;
-  --jobs-input-border: rgba(148, 163, 184, 0.2);
-  --jobs-refresh-border: rgba(148, 163, 184, 0.25);
-  --jobs-refresh-hover: rgba(148, 163, 184, 0.12);
+  --jobs-surface: #0b0b0c;
+  --jobs-card: #141518;
+  --jobs-border: rgba(134,139,148, 0.12);
+  --jobs-text: #f6f7f8;
+  --jobs-muted: #a1a5ad;
+  --jobs-input-bg: #141518;
+  --jobs-input-border: rgba(134,139,148, 0.2);
+  --jobs-refresh-border: rgba(134,139,148, 0.25);
+  --jobs-refresh-hover: rgba(134,139,148, 0.12);
 
   flex: 1;
   box-sizing: border-box;
@@ -41,16 +41,16 @@
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(11,11,12, 0.55);
 }
 
 .jobsPage__enqueueDialog {
   width: 100%;
   max-width: 420px;
   background: var(--jobs-card);
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--jobs-border);
-  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.35);
+  box-shadow: 0 18px 50px rgba(11,11,12, 0.35);
   box-sizing: border-box;
 }
 
@@ -77,7 +77,7 @@
   height: 2rem;
   border: none;
   border-radius: 8px;
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(134,139,148, 0.12);
   color: var(--jobs-muted);
   cursor: pointer;
 }
@@ -136,8 +136,8 @@
 
 .jobsPage__enqueueInput:focus {
   outline: none;
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.2);
 }
 
 .jobsPage__enqueueInput::placeholder {
@@ -195,7 +195,7 @@ html:not(.app-theme-dark) .jobsPage__enqueueFieldReason {
 }
 
 .jobsPage__blockConfirmBtn:hover:not(:disabled) {
-  background: #0e7490;
+  background: #149bb8;
 }
 
 .jobsPage__blockConfirmBtn:disabled {
@@ -228,7 +228,7 @@ html:not(.app-theme-dark) .jobsPage__enqueueFieldReason {
 }
 
 .jobsPage__enqueueBtn--cancel:hover:not(:disabled) {
-  background: rgba(28, 176, 212, 0.14);
+  background: rgba(28,176,212, 0.14);
   border-color: var(--main-auth-button-color, #1cb0d4);
   color: var(--jobs-text);
 }
@@ -249,18 +249,18 @@ html:not(.app-theme-dark) .jobsPage__enqueueFieldReason {
 }
 
 html:not(.app-theme-dark) .jobsPage__enqueueDialog {
-  background: #f8f8fc;
-  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12);
+  background: #f6f7f8;
+  box-shadow: 0 18px 50px rgba(11,11,12, 0.12);
 }
 
 html:not(.app-theme-dark) .jobsPage__enqueueOverlay {
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(11,11,12, 0.45);
 }
 
 .jobsPage__import {
   padding: 1.15rem 1.25rem;
   margin-bottom: 1.5rem;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--jobs-card);
   border: 1px solid var(--jobs-border);
   box-sizing: border-box;
@@ -271,7 +271,7 @@ html:not(.app-theme-dark) .jobsPage__enqueueOverlay {
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--main-auth-button-color, #22d3ee);
+  color: var(--main-auth-button-color, #5cc8e4);
 }
 
 .jobsPage__importRow {
@@ -314,8 +314,8 @@ html:not(.app-theme-dark) .jobsPage__enqueueOverlay {
 
 .jobsPage__importField select:focus {
   outline: none;
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.2);
 }
 
 .jobsPage__importActions {
@@ -340,7 +340,7 @@ html:not(.app-theme-dark) .jobsPage__enqueueOverlay {
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 1px 2px rgba(11,11,12, 0.12);
   transition: background 0.15s ease;
 }
 
@@ -369,7 +369,7 @@ html:not(.app-theme-dark) .jobsPage__enqueueOverlay {
 
 .jobsPage__btnReset:hover {
   background: var(--jobs-refresh-hover);
-  border-color: rgba(148, 163, 184, 0.35);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 .jobsPage__emptyCell {
@@ -400,7 +400,7 @@ html:not(.app-theme-dark) .jobsPage__importField select {
   align-items: flex-start;
   gap: 1rem;
   padding: 1.15rem 1.2rem;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--jobs-card);
   border: 1px solid var(--jobs-border);
   box-sizing: border-box;
@@ -408,7 +408,7 @@ html:not(.app-theme-dark) .jobsPage__importField select {
 
 html:not(.app-theme-dark) .jobsPage__card,
 html:not(.app-theme-dark) .jobsPage__filters {
-  background: #f8f8fc;
+  background: #f6f7f8;
 }
 
 .jobsPage__cardIcon {
@@ -418,12 +418,12 @@ html:not(.app-theme-dark) .jobsPage__filters {
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 .jobsPage__cardIcon--blue {
-  background: rgba(59, 130, 246, 0.18);
-  color: #60a5fa;
+  background: rgba(28,176,212, 0.18);
+  color: #5cc8e4;
 }
 
 .jobsPage__cardIcon--green {
@@ -442,8 +442,8 @@ html:not(.app-theme-dark) .jobsPage__filters {
 }
 
 .jobsPage__cardIcon--slate {
-  background: rgba(148, 163, 184, 0.12);
-  color: #cbd5e1;
+  background: rgba(134,139,148, 0.12);
+  color: #d4d6db;
 }
 
 .jobsPage__cardBody {
@@ -475,7 +475,7 @@ html:not(.app-theme-dark) .jobsPage__filters {
   gap: 1rem 1.25rem;
   padding: 1.1rem 1.25rem;
   margin-bottom: 1.5rem;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--jobs-card);
   border: 1px solid var(--jobs-border);
   box-sizing: border-box;
@@ -626,8 +626,8 @@ html:not(.app-theme-dark) .jobsPage__skippedAction--block:hover:not(:disabled) {
 
 .jobsPage__statusHelpBtn:hover,
 .jobsPage__statusHelpBtn[aria-expanded="true"] {
-  color: var(--main-auth-button-color, #22d3ee);
-  background: rgba(34, 211, 238, 0.12);
+  color: var(--main-auth-button-color, #5cc8e4);
+  background: rgba(92,200,228, 0.12);
 }
 
 .jobsPage__statusHelpBtn:focus-visible {
@@ -645,7 +645,7 @@ html:not(.app-theme-dark) .jobsPage__skippedAction--block:hover:not(:disabled) {
   border: 1px solid var(--jobs-border);
   background: var(--jobs-card);
   color: var(--jobs-text);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+  box-shadow: 0 8px 24px rgba(11,11,12, 0.35);
   transform: translateX(-50%);
   text-align: left;
   font-weight: 400;
@@ -692,7 +692,7 @@ html:not(.app-theme-dark) .jobsPage__skippedAction--block:hover:not(:disabled) {
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--main-auth-button-color, #22d3ee);
+  color: var(--main-auth-button-color, #5cc8e4);
 }
 
 .jobsPage__statusHelpDesc {
@@ -702,7 +702,7 @@ html:not(.app-theme-dark) .jobsPage__skippedAction--block:hover:not(:disabled) {
 }
 
 html:not(.app-theme-dark) .jobsPage__statusHelpPanel {
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 8px 24px rgba(11,11,12, 0.12);
 }
 
 .jobsPage__filter select {
@@ -725,8 +725,8 @@ html:not(.app-theme-dark) .jobsPage__statusHelpPanel {
 
 .jobsPage__filter select:focus {
   outline: none;
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.2);
 }
 
 .jobsPage__searchWrap {
@@ -743,7 +743,7 @@ html:not(.app-theme-dark) .jobsPage__statusHelpPanel {
   left: 0.65rem;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
   pointer-events: none;
 }
 
@@ -753,7 +753,7 @@ html:not(.app-theme-dark) .jobsPage__statusHelpPanel {
   height: 40px;
   box-sizing: border-box;
   font-size: 0.9rem;
-  border: 1px solid rgba(28, 176, 212, 0.25);
+  border: 1px solid rgba(134,139,148, 0.25);
   border-radius: var(--ui-border-radius, 5px);
   background: var(--jobs-input-bg);
   color: var(--jobs-text);
@@ -761,7 +761,7 @@ html:not(.app-theme-dark) .jobsPage__statusHelpPanel {
 }
 
 .jobsPage__searchInput::placeholder {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 .jobsPage__clearBtn {
@@ -792,7 +792,7 @@ html:not(.app-theme-dark) .jobsPage__statusHelpPanel {
   left: 50%;
   z-index: 4;
   padding: 0.3rem 0.55rem;
-  border-radius: 5px;
+  border-radius: 8px;
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.2;
@@ -805,9 +805,9 @@ html:not(.app-theme-dark) .jobsPage__statusHelpPanel {
     opacity 0.15s ease,
     visibility 0.15s ease,
     transform 0.15s ease;
-  background: #1e293b;
-  color: #f8fafc;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+  background: #141518;
+  color: #f6f7f8;
+  box-shadow: 0 4px 12px rgba(11,11,12, 0.28);
 }
 
 .jobsPage__clearBtn:hover::after,
@@ -820,7 +820,7 @@ html:not(.app-theme-dark) .jobsPage__statusHelpPanel {
 .jobsPage__clearBtn:hover {
   color: var(--jobs-text);
   background: var(--jobs-refresh-hover);
-  border-color: rgba(148, 163, 184, 0.35);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 .jobsPage__clearBtn:focus-visible {
@@ -829,21 +829,21 @@ html:not(.app-theme-dark) .jobsPage__statusHelpPanel {
 }
 
 html:not(.app-theme-dark) .jobsPage__clearBtn[data-tooltip]::after {
-  background: #0f172a;
-  color: #f8fafc;
+  background: #0b0b0c;
+  color: #f6f7f8;
 }
 
 /* Light theme: align with app shell when not in app-theme-dark */
 html:not(.app-theme-dark) .jobsPage {
   --jobs-surface: #fff;
-  --jobs-card: #f8f8fc;
-  --jobs-border: rgba(15, 23, 42, 0.08);
-  --jobs-text: #0f172a;
-  --jobs-muted: #64748b;
+  --jobs-card: #f6f7f8;
+  --jobs-border: rgba(11,11,12, 0.08);
+  --jobs-text: #0b0b0c;
+  --jobs-muted: #646973;
   --jobs-input-bg: #fff;
-  --jobs-input-border: #cbd5e1;
-  --jobs-refresh-border: #cbd5e1;
-  --jobs-refresh-hover: rgba(15, 23, 42, 0.04);
+  --jobs-input-border: #d4d6db;
+  --jobs-refresh-border: #d4d6db;
+  --jobs-refresh-hover: rgba(11,11,12, 0.04);
 }
 
 html:not(.app-theme-dark) .jobsPage__filter select {
@@ -852,14 +852,14 @@ html:not(.app-theme-dark) .jobsPage__filter select {
 
 html.app-theme-dark .jobsPage {
   /* Content area already dark; keep jobs panel slightly elevated */
-  --jobs-surface: #0f172a;
-  --jobs-card: #1e293b;
+  --jobs-surface: #0b0b0c;
+  --jobs-card: #141518;
 }
 
 html.app-theme-dark .jobsPage__searchInput {
-  background: #0f172a;
-  border-color: rgba(148, 163, 184, 0.35);
-  color: #f1f5f9;
+  background: #0b0b0c;
+  border-color: rgba(134,139,148, 0.35);
+  color: #eeeff1;
 }
 
 /* —— Jobs table —— */
@@ -870,7 +870,7 @@ html.app-theme-dark .jobsPage__searchInput {
 .jobsPage__tableWrap {
   display: flex;
   flex-direction: column;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--jobs-border);
   background: var(--jobs-card);
   box-sizing: border-box;
@@ -900,7 +900,7 @@ html.app-theme-dark .jobsPage__searchInput {
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--jobs-muted);
-  background: #0f172a;
+  background: #0b0b0c;
   border-bottom: 1px solid var(--jobs-border);
   white-space: nowrap;
   position: sticky;
@@ -930,33 +930,33 @@ html.app-theme-dark .jobsPage__searchInput {
 }
 
 .jobsPage__table tbody tr.jobsPage__row--selected > td {
-  background: rgba(28, 176, 212, 0.08);
+  background: rgba(28,176,212, 0.08);
 }
 
 html:not(.app-theme-dark) .jobsPage__th {
-  background: #f1f5f9;
+  background: #eeeff1;
 }
 
 html.app-theme-dark .jobsPage__kebabBtn {
-  background: #334155;
-  border-color: #475569;
-  color: #cbd5e1;
+  background: #2a2b30;
+  border-color: #50555f;
+  color: #d4d6db;
 }
 
 html.app-theme-dark .jobsPage__kebabBtn:hover {
-  background: #475569;
-  color: #f1f5f9;
+  background: #50555f;
+  color: #eeeff1;
 }
 
 html.app-theme-dark .jobsPage__kebabBtn[aria-expanded="true"] {
-  background: rgba(28, 176, 212, 0.2);
+  background: rgba(28,176,212, 0.2);
   border-color: var(--main-auth-button-color, #1cb0d4);
   color: var(--main-auth-button-color, #1cb0d4);
 }
 
 html.app-theme-dark .jobsPage__rowMenu {
-  background: #1e293b;
-  border-color: rgba(148, 163, 184, 0.25);
+  background: #141518;
+  border-color: rgba(134,139,148, 0.25);
 }
 
 .jobsPage__th--left {
@@ -985,11 +985,11 @@ html.app-theme-dark .jobsPage__rowMenu {
 }
 
 .jobsPage__table tbody tr.jobsPage__row--blocked {
-  background: rgba(148, 163, 184, 0.08);
+  background: rgba(134,139,148, 0.08);
 }
 
 .jobsPage__table tbody tr.jobsPage__row--blocked .jobsPage__td {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 .jobsPage__table tbody tr.jobsPage__row--blocked .jobsPage__url,
@@ -997,11 +997,11 @@ html.app-theme-dark .jobsPage__rowMenu {
 .jobsPage__table tbody tr.jobsPage__row--blocked .jobsPage__td--muted,
 .jobsPage__table tbody tr.jobsPage__row--blocked .jobsPage__executionDuration,
 .jobsPage__table tbody tr.jobsPage__row--blocked .jobsPage__executionAt {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 .jobsPage__table tbody tr.jobsPage__row--blocked .jobsPage__url:hover {
-  color: #cbd5e1;
+  color: #d4d6db;
 }
 
 .jobsPage__table tbody tr.jobsPage__row--blocked .jobsPage__badge {
@@ -1009,7 +1009,7 @@ html.app-theme-dark .jobsPage__rowMenu {
 }
 
 html:not(.app-theme-dark) .jobsPage__table tbody tr.jobsPage__row--blocked {
-  background: #f1f5f9;
+  background: #eeeff1;
 }
 
 html:not(.app-theme-dark) .jobsPage__table tbody tr.jobsPage__row--blocked .jobsPage__td,
@@ -1018,21 +1018,21 @@ html:not(.app-theme-dark) .jobsPage__table tbody tr.jobsPage__row--blocked .jobs
 html:not(.app-theme-dark) .jobsPage__table tbody tr.jobsPage__row--blocked .jobsPage__td--muted,
 html:not(.app-theme-dark) .jobsPage__table tbody tr.jobsPage__row--blocked .jobsPage__executionDuration,
 html:not(.app-theme-dark) .jobsPage__table tbody tr.jobsPage__row--blocked .jobsPage__executionAt {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 html:not(.app-theme-dark) .jobsPage__table tbody tr.jobsPage__row--blocked .jobsPage__url:hover {
-  color: #64748b;
+  color: #646973;
 }
 
 .jobsPage__table tbody tr.jobsPage__row--focus {
-  outline: 2px solid rgba(28, 176, 212, 0.55);
+  outline: 2px solid rgba(134,139,148, 0.55);
   outline-offset: -2px;
-  background: rgba(28, 176, 212, 0.1);
+  background: rgba(28,176,212, 0.1);
 }
 
 html:not(.app-theme-dark) .jobsPage__table tbody tr.jobsPage__row--focus {
-  background: rgba(28, 176, 212, 0.08);
+  background: rgba(28,176,212, 0.08);
 }
 
 .jobsPage__enqueueDialog--execute {
@@ -1081,7 +1081,7 @@ html:not(.app-theme-dark) .jobsPage__table tbody tr.jobsPage__row--focus {
   margin: 0;
   padding: 0.8rem 0.85rem;
   border: 1px solid var(--jobs-input-border);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--jobs-input-bg);
   color: var(--jobs-text);
   cursor: pointer;
@@ -1092,13 +1092,13 @@ html:not(.app-theme-dark) .jobsPage__table tbody tr.jobsPage__row--focus {
 }
 
 .jobsPage__executeCard:hover {
-  border-color: rgba(28, 176, 212, 0.45);
+  border-color: rgba(134,139,148, 0.45);
 }
 
 .jobsPage__executeCard--selected {
   border-color: var(--main-auth-button-color, #1cb0d4);
-  background: rgba(28, 176, 212, 0.1);
-  box-shadow: 0 0 0 2px rgba(28, 176, 212, 0.18);
+  background: rgba(28,176,212, 0.1);
+  box-shadow: 0 0 0 2px rgba(28,176,212, 0.18);
 }
 
 .jobsPage__executeCardInput {
@@ -1122,13 +1122,13 @@ html:not(.app-theme-dark) .jobsPage__table tbody tr.jobsPage__row--focus {
   width: 2rem;
   height: 2rem;
   border-radius: 8px;
-  background: rgba(148, 163, 184, 0.14);
+  background: rgba(134,139,148, 0.14);
   color: var(--jobs-muted);
   flex-shrink: 0;
 }
 
 .jobsPage__executeCard--selected .jobsPage__executeCardIcon {
-  background: rgba(28, 176, 212, 0.18);
+  background: rgba(28,176,212, 0.18);
   color: var(--main-auth-button-color, #1cb0d4);
 }
 
@@ -1164,7 +1164,7 @@ html:not(.app-theme-dark) .jobsPage__executeCard {
 }
 
 html:not(.app-theme-dark) .jobsPage__executeCard--selected {
-  background: rgba(28, 176, 212, 0.08);
+  background: rgba(28,176,212, 0.08);
 }
 
 .jobsPage__pager.dtPagination {
@@ -1199,11 +1199,11 @@ html:not(.app-theme-dark) .jobsPage__executeCard--selected {
 
 .jobsPage__th.jobsPage__pin {
   z-index: 5;
-  background: #0f172a;
+  background: #0b0b0c;
 }
 
 html:not(.app-theme-dark) .jobsPage__th.jobsPage__pin {
-  background: #f1f5f9;
+  background: #eeeff1;
 }
 
 .jobsPage__pin--check {
@@ -1235,11 +1235,11 @@ html:not(.app-theme-dark) .jobsPage__th.jobsPage__pin {
 }
 
 .jobsPage__table tbody tr.jobsPage__row--blocked > td.jobsPage__pin {
-  background: color-mix(in srgb, var(--jobs-card) 92%, #94a3b8);
+  background: color-mix(in srgb, var(--jobs-card) 92%, #a1a5ad);
 }
 
 html:not(.app-theme-dark) .jobsPage__table tbody tr.jobsPage__row--blocked > td.jobsPage__pin {
-  background: #f1f5f9;
+  background: #eeeff1;
 }
 
 .jobsPage__table tbody tr.jobsPage__row--focus > td.jobsPage__pin {
@@ -1270,10 +1270,10 @@ html:not(.app-theme-dark) .jobsPage__table tbody tr.jobsPage__row--blocked > td.
   align-items: center;
   width: fit-content;
   padding: 0.1rem 0.45rem;
-  border-radius: 6px;
+  border-radius: 8px;
   font-weight: 700;
-  color: #22d3ee;
-  background: rgba(34, 211, 238, 0.14);
+  color: #5cc8e4;
+  background: rgba(92,200,228, 0.14);
 }
 
 .jobsPage__executionAt {
@@ -1282,7 +1282,7 @@ html:not(.app-theme-dark) .jobsPage__table tbody tr.jobsPage__row--blocked > td.
 }
 
 html:not(.app-theme-dark) .jobsPage__executionDuration {
-  color: #0e7490;
+  color: #149bb8;
   background: rgba(14, 116, 144, 0.1);
 }
 
@@ -1336,7 +1336,7 @@ html:not(.app-theme-dark) .jobsPage__slowReasonBtn.jobsPage__errorInfoBtn--open 
 }
 
 html:not(.app-theme-dark) .jobsPage__slowReasons {
-  color: #334155;
+  color: #2a2b30;
 }
 
 .jobsPage__th--info,
@@ -1405,7 +1405,7 @@ html:not(.app-theme-dark) .jobsPage__slowReasons {
   border: 1px solid var(--jobs-border);
   background: var(--jobs-card);
   color: var(--jobs-text);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+  box-shadow: 0 8px 24px rgba(11,11,12, 0.35);
   text-align: left;
   font-weight: 400;
   letter-spacing: normal;
@@ -1413,27 +1413,27 @@ html:not(.app-theme-dark) .jobsPage__slowReasons {
 }
 
 .jobsPage__errorInfoPanel--portal {
-  --jobs-card: #151b24;
-  --jobs-border: rgba(148, 163, 184, 0.25);
-  --jobs-text: #f8fafc;
-  --jobs-muted: #94a3b8;
+  --jobs-card: #141518;
+  --jobs-border: rgba(134,139,148, 0.25);
+  --jobs-text: #f6f7f8;
+  --jobs-muted: #a1a5ad;
   position: fixed;
   z-index: 1200;
   overflow-y: auto;
   box-sizing: border-box;
-  background: #1e293b;
-  border-color: rgba(148, 163, 184, 0.25);
-  color: #f8fafc;
+  background: #141518;
+  border-color: rgba(134,139,148, 0.25);
+  color: #f6f7f8;
 }
 
 html:not(.app-theme-dark) .jobsPage__errorInfoPanel--portal {
   --jobs-card: #fff;
-  --jobs-border: #e5e7eb;
-  --jobs-text: #0f172a;
-  --jobs-muted: #64748b;
+  --jobs-border: #e3e5e8;
+  --jobs-text: #0b0b0c;
+  --jobs-muted: #646973;
   background: #fff;
-  border-color: #e5e7eb;
-  color: #0f172a;
+  border-color: #e3e5e8;
+  color: #0b0b0c;
 }
 
 .jobsPage__errorInfoTitle {
@@ -1462,7 +1462,7 @@ html:not(.app-theme-dark) .jobsPage__errorInfoPanel--portal {
 }
 
 html:not(.app-theme-dark) .jobsPage__errorInfoPanel {
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 8px 24px rgba(11,11,12, 0.12);
 }
 
 .jobsPage__statusCell {
@@ -1503,7 +1503,7 @@ html:not(.app-theme-dark) .jobsPage__errorInfoPanel {
 
 .jobsPage__id {
   font-weight: 600;
-  color: var(--entity-id-color, #22d3ee);
+  color: var(--entity-id-color, #5cc8e4);
 }
 
 .jobsPage__url {
@@ -1528,7 +1528,7 @@ html:not(.app-theme-dark) .jobsPage__errorInfoPanel {
 
 .jobsPage__url:hover {
   text-decoration: underline;
-  color: #7dd3fc;
+  color: #8adcef;
 }
 
 .jobsPage__badge {
@@ -1536,7 +1536,7 @@ html:not(.app-theme-dark) .jobsPage__errorInfoPanel {
   align-items: center;
   justify-content: center;
   padding: 0.25rem 0.6rem;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -1544,27 +1544,27 @@ html:not(.app-theme-dark) .jobsPage__errorInfoPanel {
 }
 
 .jobsPage__badge--skipped {
-  background: #334155;
-  border: 1px solid #475569;
-  color: #cbd5e1;
+  background: #2a2b30;
+  border: 1px solid #50555f;
+  color: #d4d6db;
 }
 
 .jobsPage__badge--ingest {
   background: rgba(30, 58, 138, 0.45);
-  border: 1px solid rgba(59, 130, 246, 0.65);
-  color: #93c5fd;
+  border: 1px solid rgba(134,139,148, 0.65);
+  color: #8adcef;
 }
 
 html:not(.app-theme-dark) .jobsPage__badge--skipped {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
-  color: #64748b;
+  background: #eeeff1;
+  border-color: #d4d6db;
+  color: #646973;
 }
 
 html:not(.app-theme-dark) .jobsPage__badge--ingest {
-  background: #eff6ff;
-  border-color: #93c5fd;
-  color: #2563eb;
+  background: #e9f7fb;
+  border-color: #8adcef;
+  color: #1cb0d4;
 }
 
 .jobsPage__rowMenuWrap {
@@ -1581,7 +1581,7 @@ html:not(.app-theme-dark) .jobsPage__badge--ingest {
   height: 2.25rem;
   padding: 0;
   border: 1px solid var(--jobs-border);
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--jobs-muted);
   cursor: pointer;
@@ -1590,7 +1590,7 @@ html:not(.app-theme-dark) .jobsPage__badge--ingest {
 .jobsPage__kebabBtn:hover {
   background: var(--jobs-refresh-hover);
   color: var(--jobs-text);
-  border-color: rgba(28, 176, 212, 0.35);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 .jobsPage__kebabBtn[aria-expanded="true"] {
@@ -1608,14 +1608,14 @@ html:not(.app-theme-dark) .jobsPage__badge--ingest {
   background: var(--jobs-card);
   border: 1px solid var(--jobs-border);
   border-radius: 8px;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.28);
+  box-shadow: 0 10px 30px rgba(11,11,12, 0.28);
 }
 
 /* Portaled to document.body — page CSS variables do not inherit, so pin colors here */
 .jobsPage__rowMenu--portal {
-  --jobs-card: #1e293b;
-  --jobs-border: rgba(148, 163, 184, 0.25);
-  --jobs-text: #f8fafc;
+  --jobs-card: #141518;
+  --jobs-border: rgba(134,139,148, 0.25);
+  --jobs-text: #f6f7f8;
   position: fixed;
   z-index: 4000;
   right: auto;
@@ -1624,18 +1624,18 @@ html:not(.app-theme-dark) .jobsPage__badge--ingest {
   left: 0;
   transform: translateX(-100%);
   margin: 0;
-  background: #1e293b;
-  border-color: rgba(148, 163, 184, 0.25);
-  color: #f8fafc;
+  background: #141518;
+  border-color: rgba(134,139,148, 0.25);
+  color: #f6f7f8;
 }
 
 html:not(.app-theme-dark) .jobsPage__rowMenu--portal {
   --jobs-card: #fff;
-  --jobs-border: #e5e7eb;
-  --jobs-text: #0f172a;
+  --jobs-border: #e3e5e8;
+  --jobs-text: #0b0b0c;
   background: #fff;
-  border-color: #e5e7eb;
-  color: #0f172a;
+  border-color: #e3e5e8;
+  color: #0b0b0c;
 }
 
 .jobsPage__rowMenuItem {
@@ -1645,7 +1645,7 @@ html:not(.app-theme-dark) .jobsPage__rowMenu--portal {
   width: 100%;
   padding: 0.4rem 0.65rem;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   font: inherit;
   font-size: 14px;
@@ -1656,11 +1656,11 @@ html:not(.app-theme-dark) .jobsPage__rowMenu--portal {
 }
 
 .jobsPage__rowMenuItem:hover {
-  background: rgba(28, 176, 212, 0.22);
+  background: rgba(28,176,212, 0.22);
 }
 
 html:not(.app-theme-dark) .jobsPage__rowMenuItem:hover {
-  background: rgba(28, 176, 212, 0.16);
+  background: rgba(28,176,212, 0.16);
 }
 
 .jobsPage__rowMenuItem--danger {
@@ -1683,10 +1683,10 @@ html:not(.app-theme-dark) .jobsPage__rowMenuItem--danger:hover {
 
 html:not(.app-theme-dark) .jobsPage__rowMenu {
   background: #fff;
-  border-color: #e5e7eb;
+  border-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .jobsPage__kebabBtn {
   background: #fff;
-  border-color: #e5e7eb;
+  border-color: #e3e5e8;
 }

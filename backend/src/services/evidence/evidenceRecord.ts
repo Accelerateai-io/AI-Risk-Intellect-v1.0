@@ -89,6 +89,11 @@ export type EvidenceRecordV1 = {
   suggested_risk_ids: string[];
   checks: Record<string, boolean | null>;
   pipeline_version: string | null;
+  /** Additive in 1.0 (6 Dec): AI-Q buyer-form vocabulary; only what the article states. */
+  decision_domains?: string[];
+  data_classes?: string[];
+  /** Tag fields the article did not state (left explicit, per Ghassan). */
+  tags_unknown?: string[];
 };
 
 const s = (v: unknown): string | null =>
@@ -119,9 +124,20 @@ export function evidenceKind(sourceType: string | null | undefined): EvidenceKin
 
 export type CrossingDecision = { crosses: boolean; reason: string };
 
+/** Staging rule: only records a person approved cross (EVIDENCE_EXPORT_REQUIRE_APPROVAL=1). */
+export function exportRequiresApproval(env: NodeJS.ProcessEnv = process.env): boolean {
+  return ["1", "true", "yes", "on"].includes((env.EVIDENCE_EXPORT_REQUIRE_APPROVAL ?? "").trim().toLowerCase());
+}
+
 /** Which AIRI rows cross the bridge (spec section 4). */
-export function crossingDecision(dto: RiskDto): CrossingDecision {
+export function crossingDecision(dto: RiskDto, requireApproval = exportRequiresApproval()): CrossingDecision {
   const a = dto.assessment;
+  // Content edited after the decision (or after a person approved it) was not checked by anyone: it waits for a fresh approval.
+  const editedAt = Date.parse(dto.humanReview?.lastEditedAt ?? "");
+  const approvedAt = Date.parse(dto.humanReview?.reviewedAt ?? "");
+  if (Number.isFinite(editedAt) && !(dto.humanReview?.status === "approved" && Number.isFinite(approvedAt) && approvedAt >= editedAt && s(dto.humanReview?.feedback))) {
+    return { crosses: false, reason: "edited after the decision: needs a person to approve the edited version" };
+  }
   if (!a || a.pipelineVersion !== FACTS_V2_PIPELINE_VERSION) {
     return {
       crosses: false,
@@ -132,11 +148,18 @@ export function crossingDecision(dto: RiskDto): CrossingDecision {
   const reason = a.decisionReason;
   const review = dto.humanReview?.status;
   if (pub === "published" && reason === "VERIFIED") {
-    return { crosses: true, reason: "published + VERIFIED" };
+    if (!requireApproval) return { crosses: true, reason: "published + VERIFIED" };
+    const hr = dto.humanReview;
+    const byPerson = !!(s(hr?.reviewedByUsername) ?? s(hr?.reviewedBy)) && !!isoUtc(hr?.reviewedAt) && !!s(hr?.feedback);
+    return byPerson
+      ? { crosses: true, reason: "published + VERIFIED, approved by a person" }
+      : { crosses: false, reason: "published + VERIFIED automatically: this server only sends what a person approved" };
   }
-  // Asad, 24 Nov 2026: CATALOG_SUGGESTED crosses; REPAIRED, PUBLISHED_LABELLED, PUBLISHED_WITH_NOTES stay out.
-  if (pub === "published" && reason === "CATALOG_SUGGESTED") {
-    return { crosses: true, reason: "published + CATALOG_SUGGESTED" };
+  // Asad, 6 Dec 2026: only verified records cross. CATALOG_SUGGESTED, REPAIRED, PUBLISHED_LABELLED and
+  // PUBLISHED_WITH_NOTES stay in AIRI unless a person approves them (held + approved, below).
+  if (pub === "held" && review === "approved" && a.picker) {
+    const risk = s(a.picker.reviewerRiskId) ?? (/^RISK-\d+$/.test(s(a.picker.pickedRiskId) ?? "") ? s(a.picker.pickedRiskId) : null);
+    if (!risk) return { crosses: false, reason: "approved, but no catalogue risk: set one in Edit (Catalogue risk) and approve again" };
   }
   if (pub === "held" && review === "approved") {
     // The bridge needs who approved it, when and why (spec section 3). Legacy
@@ -157,6 +180,17 @@ export function crossingDecision(dto: RiskDto): CrossingDecision {
     return { crosses: false, reason: `published + ${reason}: stays in AIRI for v1` };
   }
   if (pub === "retired") return { crosses: false, reason: "retired" };
+  // A reviewer can close a held record without moving it to Risks ("classified") or reject it. Either way it has
+  // left the Review queue, so it must not read as "waiting for a person" (Ghassan, R-88, 6 Dec).
+  if (pub === "held" && review === "classified") {
+    return { crosses: false, reason: "reviewed and kept in AIRI without moving to Risks: not sent (approve it with Move to Risks to send it)" };
+  }
+  if (pub === "held" && review === "rejected") {
+    return { crosses: false, reason: "rejected by a reviewer: not sent" };
+  }
+  if (pub === "held" && review !== "approved") {
+    return { crosses: false, reason: `held (${reason ?? "no reason"}): waiting for a person to approve it in Review` };
+  }
   return {
     crosses: false,
     reason: `${pub ?? "unknown"} + ${reason ?? "no reason"}: not exported`,
@@ -193,6 +227,15 @@ export function toEvidenceRecord(dto: RiskDto, id: RecordIdentity): EvidenceReco
   const catalog = (dto.riskAnalysis?.catalogMatches ?? [])
     .map((m) => m.riskId)
     .filter((x) => /^RISK-\d+$/.test(x ?? ""));
+  // A reviewer's corrected catalogue risk wins. Otherwise our v9 picker's one pick, not the runner-up
+  // finalists (AI-Q would read them as suggestions).
+  const tags = a?.picker?.aiqTags ?? null;
+  const corrected = s(a?.picker?.reviewerRiskId);
+  const pick = s(a?.picker?.pickedRiskId);
+  const suggested =
+    corrected && /^RISK-\d+$/.test(corrected) ? [corrected]
+    : pick && /^RISK-\d+$/.test(pick) && catalog.includes(pick) ? [pick]
+    : catalog;
 
   return withHash({
     schema_version: EVIDENCE_SCHEMA_VERSION,
@@ -231,15 +274,18 @@ export function toEvidenceRecord(dto: RiskDto, id: RecordIdentity): EvidenceReco
     confidence: conf === "HIGH" || conf === "MEDIUM" || conf === "LOW" ? conf : null,
     sector: s(dto.sector),
     industry: s(dto.industry),
-    use_case_tags: [],
-    jurisdictions: [],
-    affected_groups: [],
+    use_case_tags: tags?.useCaseTypes ?? [],
+    jurisdictions: tags?.jurisdictions ?? [],
+    affected_groups: tags?.affectedGroups ?? [],
     vendor: s(dto.product?.vendor),
     product: s(dto.product?.name),
     model: null,
-    suggested_risk_ids: [...new Set(catalog)],
+    suggested_risk_ids: [...new Set(suggested)],
     checks,
     pipeline_version: s(a?.pipelineVersion),
+    ...(tags
+      ? { decision_domains: tags.decisionDomains, data_classes: tags.dataClasses, tags_unknown: tags.unknown }
+      : {}),
   });
 }
 

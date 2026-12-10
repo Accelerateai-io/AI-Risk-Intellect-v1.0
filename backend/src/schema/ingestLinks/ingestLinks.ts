@@ -15,6 +15,8 @@ export const ingestLinks = pgTable(
     url: varchar("url", { length: 2048 }).notNull().unique(),
     suggestedName: text("suggested_name"),
     archived: boolean("archived").notNull().default(false),
+    /** How links from this feed are queued: all | incident | ai | broad | context (see services/admin/rssIntakeFilter.ts). */
+    intakeMode: text("intake_mode").notNull().default("all"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),

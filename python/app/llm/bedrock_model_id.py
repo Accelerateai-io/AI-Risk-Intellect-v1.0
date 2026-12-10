@@ -66,6 +66,15 @@ def is_bedrock_provider_model_id(model_id: str) -> bool:
     return bool(_BEDROCK_MODEL_ID_RE.match(trimmed))
 
 
+def has_no_inference_profile(model_id: str) -> bool:
+    """Models served only in-region, with no us./global. profile (e.g. zai.glm-4.7): call them by bare id.
+    BEDROCK_NO_PROFILE_MODELS (regex) extends the list."""
+    import re as _re
+    extra = os.getenv("BEDROCK_NO_PROFILE_MODELS", "").strip()
+    pat = _re.compile(r"^(?:zai\.)" + (f"|{extra}" if extra else ""), _re.I)
+    return bool(pat.search(strip_us_model_prefix(model_id or "")))
+
+
 def with_us_model_prefix(model_id: str) -> str:
     """Apply the region-derived inference-profile prefix to a provider model id.
 
@@ -74,6 +83,8 @@ def with_us_model_prefix(model_id: str) -> str:
     trimmed = (model_id or "").strip()
     if not trimmed:
         return trimmed
+    if has_no_inference_profile(trimmed):
+        return strip_us_model_prefix(trimmed)
     if _has_profile_prefix(trimmed):
         return trimmed
     if is_bedrock_provider_model_id(trimmed):

@@ -3,6 +3,7 @@ import { db } from "../../db/index.js";
 import { articles } from "../../schema/articles/articles.js";
 import { risks } from "../../schema/risks/risks.js";
 import { riskEditLogs } from "../../schema/risks/riskEditLogs.js";
+import { riskMappings } from "../../schema/riskMappings/riskMappings.js";
 import { HttpError } from "../../utils/httpError.js";
 import { normalizeToCatalogDomain } from "./riskCatalogMatch.service.js";
 import { mapRiskRowToDto, type RiskDto } from "./riskDto.js";
@@ -77,6 +78,12 @@ export async function editRiskFields(
 
   const uuid = await resolveRiskUuid(riskIdOrDisplayId);
   if (!uuid) throw HttpError.notFound("Risk not found.");
+
+  const correctedRisk = String((input.patch as Record<string, unknown>).catalogueRiskId ?? "").trim().toUpperCase();
+  if (correctedRisk) {
+    const [found] = await db.select({ riskId: riskMappings.riskId }).from(riskMappings).where(eq(riskMappings.riskId, correctedRisk)).limit(1);
+    if (!found) throw HttpError.unprocessable(`${correctedRisk} is not in the risk catalogue.`, { field: "catalogueRiskId" });
+  }
 
   await db.transaction(async (tx) => {
     const [row] = await tx

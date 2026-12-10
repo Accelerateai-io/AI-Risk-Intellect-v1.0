@@ -37,6 +37,8 @@ import {
   type DiscoveryLogRow,
 } from "../../../utils/discoveryLogsApi";
 import {
+  FEED_TYPES,
+  setIngestLinkIntakeMode,
   archiveIngestLink,
   canExportIngestLink,
   extractIngestLink,
@@ -1187,6 +1189,33 @@ export function AdminRssFeedsSection({
                                 </td>
                                 <td className="adminPage__td adminPage__cellMuted adminPage__nameCol">
                                   {row.suggestedName?.trim() || "—"}
+                                  {!isArchived ? (
+                                    <select
+                                      className="adminPage__feedType"
+                                      aria-label={`Feed type for feed #${row.id}`}
+                                      title="Which links from this feed are turned into risk records"
+                                      value={row.intakeMode ?? "all"}
+                                      disabled={busy}
+                                      onChange={async (e) => {
+                                        const mode = e.target.value;
+                                        const result = await setIngestLinkIntakeMode(row.id, mode);
+                                        if (!result.ok) {
+                                          toast.error(result.message);
+                                          return;
+                                        }
+                                        setLinkRows((rows) =>
+                                          rows.map((r) => (r.id === row.id ? { ...r, intakeMode: result.link.intakeMode } : r)),
+                                        );
+                                        toast.success("Feed type updated.");
+                                      }}
+                                    >
+                                      {FEED_TYPES.map((t) => (
+                                        <option key={t.value} value={t.value}>
+                                          {t.label}
+                                        </option>
+                                      ))}
+                                    </select>
+                                  ) : null}
                                 </td>
                                 <td className="adminPage__td adminPage__feedUrlCol">
                                   <a
@@ -1376,8 +1405,15 @@ export function AdminRssFeedsSection({
                                                     rel="noopener noreferrer"
                                                     title={item.url}
                                                   >
-                                                    {item.url}
+                                                    {item.title?.trim() || item.url}
                                                   </a>
+                                                  {item.skipReason ? (
+                                                    <span className="adminPage__feedItemSkip">
+                                                      {item.skipReason === "context_feed"
+                                                        ? "Not queued: context feed"
+                                                        : "Not queued: headline does not mention AI"}
+                                                    </span>
+                                                  ) : null}
                                                 </td>
                                               </tr>
                                             ))}

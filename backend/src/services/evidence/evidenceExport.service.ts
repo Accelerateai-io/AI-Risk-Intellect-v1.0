@@ -40,6 +40,20 @@ export type ExportRunSummary = {
   retractionsWritten: number;
   latestCheckpoint: number;
   durationMs: number;
+  /** How many records got each decision this run (e.g. "not sent: needs a person's approval": 12). */
+  reasonCounts?: Record<string, number>;
+  /** Per-record decisions; filled only for a dry run (the "What AIRI sends" view). */
+  decisions?: ExportDecision[];
+  dryRun?: boolean;
+};
+
+export type ExportDecision = {
+  displayId: string;
+  recordId: string;
+  airiRowId: string;
+  title: string | null;
+  decision: "send new version" | "send retraction" | "unchanged" | "not sent";
+  reason: string;
 };
 
 function documentHashFrom(sha: string | null | undefined): string | null {
@@ -72,7 +86,10 @@ const yieldToEventLoop = () => new Promise<void>((resolve) => setImmediate(resol
  * already includes the previous run's export rows (checkpoints stay gap-free and
  * in commit order, and a reprocess landing mid-run can't cause a false retraction).
  */
-export async function runEvidenceExport(now: Date = new Date()): Promise<ExportRunSummary> {
+export async function runEvidenceExport(
+  now: Date = new Date(),
+  opts: { dryRun?: boolean } = {},
+): Promise<ExportRunSummary> {
   const started = Date.now();
   const publishedAt = isoUtc(now)!;
   const client = await pool.connect();
@@ -87,9 +104,15 @@ export async function runEvidenceExport(now: Date = new Date()): Promise<ExportR
 
     await client.query("BEGIN ISOLATION LEVEL REPEATABLE READ");
     try {
-      const summary = await exportInSnapshot(drizzle(client), publishedAt, started);
+      const decisions: ExportDecision[] | undefined = opts.dryRun ? [] : undefined;
+      const summary = await exportInSnapshot(drizzle(client), publishedAt, started, decisions);
+      if (opts.dryRun) {
+        // Nothing is written: show what a run would do and why.
+        await client.query("ROLLBACK");
+        return { ...summary, dryRun: true, decisions };
+      }
       await client.query("COMMIT");
-      log.info("Evidence export run", summary);
+      log.info("Evidence export run", { ...summary });
       return summary;
     } catch (err) {
       await client.query("ROLLBACK").catch(() => undefined);
@@ -111,7 +134,9 @@ async function exportInSnapshot(
   tx: Tx,
   publishedAt: string,
   started: number,
+  decisions?: ExportDecision[],
 ): Promise<ExportRunSummary> {
+  const reasonCounts: Record<string, number> = {};
   const chainRows = await tx
     .select({ id: risks.id, supersedesId: risks.supersedesId, createdAt: risks.createdAt })
     .from(risks);
@@ -202,6 +227,14 @@ async function exportInSnapshot(
       };
       const step = planRecord(recordId, latest, lastByRecord.get(recordId) ?? null, publishedAt);
       if (step.kind === "write") toWrite.push(step.record);
+      const decision: ExportDecision["decision"] =
+        step.kind === "write"
+          ? step.record.status === "retracted" ? "send retraction" : "send new version"
+          : step.reason.startsWith("unchanged") || step.reason === "already retracted" ? "unchanged" : "not sent";
+      const why = step.reason.replace(/^never exported: /, "").replace(/^fails the export contract: .*/, "fails the export contract");
+      const key = `${decision}: ${why.slice(0, 90)}`;
+      reasonCounts[key] = (reasonCounts[key] ?? 0) + 1;
+      decisions?.push({ displayId: latest.dto.displayId ?? "R-?", recordId, airiRowId: row.id, title: latest.dto.title ?? null, decision, reason: step.reason });
     }
     await yieldToEventLoop();
   }
@@ -247,6 +280,7 @@ async function exportInSnapshot(
     retractionsWritten: toWrite.filter((r) => r.status === "retracted").length,
     latestCheckpoint: checkpoint,
     durationMs: Date.now() - started,
+    reasonCounts,
   };
 }
 

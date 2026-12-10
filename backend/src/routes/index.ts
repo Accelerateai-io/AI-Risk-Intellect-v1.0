@@ -15,6 +15,7 @@ import { internalRouter } from "./internal.routes.js";
 import { apiKeysRouter } from "./apiKeys.routes.js";
 import { webhooksRouter } from "./webhooks.routes.js";
 import { evidenceRouter } from "./evidence.routes.js";
+import { aiqEvidenceRouter } from "./aiqEvidence.routes.js";
 
 export const apiRouter: Router = Router();
 
@@ -40,3 +41,4 @@ apiRouter.use("/notifications", notificationsRouter);
 apiRouter.use("/keys", apiKeysRouter);
 apiRouter.use("/webhooks", webhooksRouter);
 apiRouter.use("/evidence", evidenceRouter);
+apiRouter.use("/aiq-evidence", aiqEvidenceRouter);

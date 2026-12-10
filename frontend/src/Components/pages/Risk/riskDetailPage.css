@@ -1,22 +1,22 @@
 .riskDetailPage {
   --page-header-title-color: var(--risk-text);
   --page-header-subtitle-color: var(--risk-muted);
-  --risk-surface: #0f1419;
-  --risk-card: #151b24;
-  --risk-border: rgba(148, 163, 184, 0.12);
-  --risk-text: #f8fafc;
-  --risk-muted: #94a3b8;
-  --risk-meta-cluster-bg: rgba(15, 23, 42, 0.55);
-  --risk-meta-cluster-border: rgba(28, 176, 212, 0.22);
+  --risk-surface: #0b0b0c;
+  --risk-card: #141518;
+  --risk-border: rgba(134,139,148, 0.12);
+  --risk-text: #f6f7f8;
+  --risk-muted: #a1a5ad;
+  --risk-meta-cluster-bg: rgba(11,11,12, 0.55);
+  --risk-meta-cluster-border: rgba(28,176,212, 0.22);
   --risk-meta-cluster-shadow:
     0 1px 0 rgba(255, 255, 255, 0.04) inset,
-    0 8px 28px rgba(15, 23, 42, 0.28);
-  --risk-meta-sep: rgba(148, 163, 184, 0.22);
-  --risk-meta-id-bg: rgba(34, 211, 238, 0.1);
-  --risk-meta-id-text: #67e8f9;
-  --risk-meta-id-border: rgba(34, 211, 238, 0.35);
-  --risk-meta-model-bg: rgba(30, 41, 59, 0.65);
-  --risk-meta-model-text: #cbd5e1;
+    0 8px 28px rgba(11,11,12, 0.28);
+  --risk-meta-sep: rgba(134,139,148, 0.22);
+  --risk-meta-id-bg: rgba(92,200,228, 0.1);
+  --risk-meta-id-text: #8adcef;
+  --risk-meta-id-border: rgba(92,200,228, 0.35);
+  --risk-meta-model-bg: rgba(20,21,24, 0.65);
+  --risk-meta-model-text: #d4d6db;
 
   display: flex;
   flex-direction: column;
@@ -79,8 +79,8 @@
 
 .riskDetailPage__cancelBtn {
   background: #fff;
-  color: var(--main-text-color, #1f2937);
-  border: 1px solid #e5e7eb;
+  color: var(--main-text-color, #16181b);
+  border: 1px solid #e3e5e8;
 }
 
 .riskDetailPage__saveBtn:disabled,
@@ -99,7 +99,7 @@
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.55;
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
 }
 
 .riskDetail__confirmDialog .usersPage__dialogActions {
@@ -194,7 +194,7 @@
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
   color: var(--risk-meta-id-text);
-  text-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+  text-shadow: 0 0 20px rgba(92,200,228, 0.35);
 }
 
 .riskDetailPage__metaChip--confidence {
@@ -314,7 +314,7 @@
 .riskDetailPage__back:focus-visible {
   outline: 2px solid var(--main-auth-button-color, #1cb0d4);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 .riskDetailPage__notFound {
@@ -327,20 +327,20 @@
 html:not(.app-theme-dark) .riskDetailPage {
   --risk-surface: #fff;
   --risk-card: #fff;
-  --risk-border: rgba(15, 23, 42, 0.08);
-  --risk-text: #0f172a;
-  --risk-muted: #64748b;
+  --risk-border: rgba(11,11,12, 0.08);
+  --risk-text: #0b0b0c;
+  --risk-muted: #646973;
   --risk-meta-cluster-bg: rgba(255, 255, 255, 0.92);
-  --risk-meta-cluster-border: rgba(28, 176, 212, 0.28);
+  --risk-meta-cluster-border: rgba(28,176,212, 0.28);
   --risk-meta-cluster-shadow:
     0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 6px 20px rgba(15, 23, 42, 0.08);
-  --risk-meta-sep: rgba(15, 23, 42, 0.1);
-  --risk-meta-id-bg: rgba(28, 176, 212, 0.08);
-  --risk-meta-id-text: #0e7490;
-  --risk-meta-id-border: rgba(28, 176, 212, 0.2);
-  --risk-meta-model-bg: #f8fafc;
-  --risk-meta-model-text: #334155;
+    0 6px 20px rgba(11,11,12, 0.08);
+  --risk-meta-sep: rgba(11,11,12, 0.1);
+  --risk-meta-id-bg: rgba(28,176,212, 0.08);
+  --risk-meta-id-text: #149bb8;
+  --risk-meta-id-border: rgba(28,176,212, 0.2);
+  --risk-meta-model-bg: #f6f7f8;
+  --risk-meta-model-text: #2a2b30;
 }
 
 html:not(.app-theme-dark) .riskDetailPage__metaChip--id .riskDetailPage__metaChipValue {
@@ -381,19 +381,19 @@ html:not(.app-theme-dark) .mainLayout__content.riskDetailPage {
 
 /* Dark theme */
 html.app-theme-dark .riskDetailPage__cancelBtn {
-  background: #1e293b;
-  color: #f8fafc;
-  border-color: rgba(148, 163, 184, 0.28);
+  background: #141518;
+  color: #f6f7f8;
+  border-color: rgba(134,139,148, 0.28);
 }
 
 html.app-theme-dark .riskDetailPage {
-  --risk-surface: #0f172a;
-  --risk-card: #1e293b;
-  --risk-border: rgba(148, 163, 184, 0.12);
-  --risk-text: #f8fafc;
-  --risk-muted: #94a3b8;
-  --risk-meta-cluster-bg: rgba(15, 23, 42, 0.72);
-  --risk-meta-cluster-border: rgba(28, 176, 212, 0.25);
+  --risk-surface: #0b0b0c;
+  --risk-card: #141518;
+  --risk-border: rgba(134,139,148, 0.12);
+  --risk-text: #f6f7f8;
+  --risk-muted: #a1a5ad;
+  --risk-meta-cluster-bg: rgba(11,11,12, 0.72);
+  --risk-meta-cluster-border: rgba(28,176,212, 0.25);
   --risk-meta-cluster-shadow:
     0 1px 0 rgba(255, 255, 255, 0.05) inset,
     0 10px 32px rgba(0, 0, 0, 0.35);

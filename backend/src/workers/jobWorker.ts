@@ -81,8 +81,6 @@ async function workerLoop(): Promise<void> {
 
   let watchdog: ReturnType<typeof setInterval> | null = null;
   try {
-    let idlePolls = 0;
-    let scopedIdsKey = "";
     watchdog = setInterval(() => {
       void skipStaleRunningJobs().then((skipped) => {
         if (skipped > 0) {
@@ -93,7 +91,12 @@ async function workerLoop(): Promise<void> {
         }
       });
     }, 10_000);
-
+    // Several lanes pull jobs at once; each job is claimed with FOR UPDATE SKIP LOCKED, so no two lanes take the same one.
+    const lanes = Math.max(1, Math.min(12, Number(process.env.JOB_WORKER_CONCURRENCY ?? "1") || 1));
+    log.info("worker lanes: %d", lanes);
+    const lane = async (): Promise<void> => {
+    let idlePolls = 0;
+    let scopedIdsKey = "";
     while (!stopRequested && !stopController.signal.aborted) {
       const onlyJobIds = await activeWorkerRetryTargetIds();
       const nextScopeKey = onlyJobIds?.join(",") ?? "";
@@ -142,6 +145,8 @@ async function workerLoop(): Promise<void> {
 
       await sleep(POLL_MS, stopController.signal);
     }
+    };
+    await Promise.all(Array.from({ length: lanes }, () => lane()));
   } catch (err) {
     if (stopRequested || stopController.signal.aborted) {
       log.info("cancelled");

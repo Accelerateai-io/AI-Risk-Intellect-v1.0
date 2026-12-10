@@ -36,7 +36,7 @@ body:has(.authPage) {
 .loginData {
   display: flex;
   gap: 2em;
-  border-radius: 5px;
+  border-radius: 8px;
   width: 100%;
 }
 
@@ -50,7 +50,7 @@ body:has(.authPage) {
   padding: 10px;
   width: 35vw;
   margin: 0;
-  /* border-radius: 5px; */
+  /* border-radius: 8px; */
   border-top-left-radius: 5px;
   border-bottom-left-radius: 5px;
   background: #2a7b9b;
@@ -76,7 +76,7 @@ body:has(.authPage) {
 .loginForm {
   width: 100%;
   padding: 1.3em 1.5em 2.3em 1.5em;
-  border-radius: 5px;
+  border-radius: 8px;
   /* Single background: use .authPage only; no card background here */
 }
 
@@ -174,7 +174,7 @@ body:has(.authPage) {
   cursor: pointer;
   color: white;
   width: 100%;
-  border-radius: 5px;
+  border-radius: 8px;
   display: flex;
   justify-content: center;
   align-content: center;
@@ -201,7 +201,7 @@ body:has(.authPage) {
   margin-top: 2px;
 }
 .authMessage--success .authMessage__icon {
-  color: #0f766e;
+  color: #149bb8;
 
 }
 .authMessage--error .authMessage__icon {
@@ -217,7 +217,7 @@ body:has(.authPage) {
 
 .loginSuccess {
   font-size: 14px;
-  color: #0f766e;
+  color: #149bb8;
 }
 
 .orgError {
@@ -316,8 +316,8 @@ body:has(.authPage--signin) {
   background-color: #ffffff;
   border-radius: 12px;
   box-shadow:
-    0 1px 3px rgba(15, 23, 42, 0.06),
-    0 12px 40px rgba(15, 23, 42, 0.08);
+    0 1px 3px rgba(11,11,12, 0.06),
+    0 12px 40px rgba(11,11,12, 0.08);
   /* padding: 2rem 2rem 1.75rem; */
   text-align: center;
 }
@@ -438,8 +438,8 @@ body:has(.authPage--signin) {
   margin: 0;
   font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  text-transform: none;
   color: var(--main-text-label);
 }
 
@@ -475,10 +475,10 @@ body:has(.authPage--signin) {
 }
 
 .signin-forgot-link {
-  font-size: 11px;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  text-transform: none;
   color: var(--main-auth-button-color);
   text-decoration: none;
   white-space: nowrap;
@@ -501,7 +501,7 @@ body:has(.authPage--signin) {
 }
 
 .signin-input::placeholder {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 .signin-input:focus {
@@ -526,9 +526,9 @@ body:has(.authPage--signin) {
 
 /* Stronger than `.signin-input[readonly]` so reset/invite email stays readable (this file loads after resetPassword.css) */
 .signin-input.signin-input--inviteReadonly[readonly] {
-  color: var(--main-text-color, #111827);
-  -webkit-text-fill-color: var(--main-text-color, #111827);
-  background-color: #f3f4f6;
+  color: var(--main-text-color, #141518);
+  -webkit-text-fill-color: var(--main-text-color, #141518);
+  background-color: #f2f3f5;
 }
 
 /* Chrome autofill applies -webkit-text-fill-color; without overriding it, readonly email can look empty */
@@ -541,17 +541,17 @@ body:has(.authPage--signin) {
 .signin-input--inviteReadonly:-webkit-autofill,
 .signin-input--inviteReadonly:-webkit-autofill:hover,
 .signin-input--inviteReadonly:-webkit-autofill:focus {
-  -webkit-text-fill-color: var(--main-text-color, #111827) !important;
-  caret-color: var(--main-text-color, #111827);
+  -webkit-text-fill-color: var(--main-text-color, #141518) !important;
+  caret-color: var(--main-text-color, #141518);
   box-shadow: 0 0 0 1000px #e8edf3 inset !important;
 }
 
 .signin-input.signin-input--inviteReadonly[readonly]:-webkit-autofill,
 .signin-input.signin-input--inviteReadonly[readonly]:-webkit-autofill:hover,
 .signin-input.signin-input--inviteReadonly[readonly]:-webkit-autofill:focus {
-  -webkit-text-fill-color: var(--main-text-color, #111827) !important;
-  caret-color: var(--main-text-color, #111827);
-  box-shadow: 0 0 0 1000px #f3f4f6 inset !important;
+  -webkit-text-fill-color: var(--main-text-color, #141518) !important;
+  caret-color: var(--main-text-color, #141518);
+  box-shadow: 0 0 0 1000px #f2f3f5 inset !important;
 }
 
 .loginForm--signin .signin-auth-footer {
@@ -608,7 +608,7 @@ body:has(.authPage--signin) {
   padding: 0;
   border: none;
   background: transparent;
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
   cursor: pointer;
 }
 
@@ -631,8 +631,8 @@ body:has(.authPage--signin) {
   padding: 14px 20px;
   font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  text-transform: none;
   background-color: var(--main-auth-button-color);
   color: #fff;
   gap: 0.5rem;
@@ -674,18 +674,18 @@ a.login-btn.signin-submit {
   background: linear-gradient(
     90deg,
     transparent,
-    #e2e8f0 20%,
-    #e2e8f0 80%,
+    #e3e5e8 20%,
+    #e3e5e8 80%,
     transparent
   );
 }
 
 .signin-protocol-text {
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #94a3b8;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--ds-muted, #a1a5ad);
   white-space: nowrap;
 }
 
@@ -693,7 +693,7 @@ a.login-btn.signin-submit {
   margin: 0;
   font-size: 0.72rem;
   line-height: 1.5;
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
   max-width: 32ch;
   margin-left: auto;
   margin-right: auto;
@@ -717,10 +717,10 @@ a.login-btn.signin-submit {
 }
 
 .signin-footer-link {
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  text-transform: none;
   color: var(--main-text-muted);
   text-decoration: none;
 }
@@ -731,25 +731,25 @@ a.login-btn.signin-submit {
 
 /* Dark theme — follows `app-theme-dark` from themePreference (login, forgot, reset, invite) */
 html.app-theme-dark body:has(.authPage) {
-  background-color: #0f172a;
+  background-color: #0b0b0c;
 }
 
 html.app-theme-dark body:has(.authPage--signin) {
-  background-color: #0f172a;
+  background-color: #0b0b0c;
   background-image: radial-gradient(
     ellipse 120% 80% at 50% 45%,
-    rgba(30, 41, 59, 0.95) 0%,
-    #0f172a 45%,
-    #020617 100%
+    rgba(20,21,24, 0.95) 0%,
+    #0b0b0c 45%,
+    #0b0b0c 100%
   );
 }
 
 html.app-theme-dark .authPage .loginForm {
-  background-color: #1e293b;
+  background-color: #141518;
 }
 
 html.app-theme-dark .loginForm--signin {
-  background-color: #1e293b;
+  background-color: #141518;
   box-shadow:
     0 1px 3px rgba(0, 0, 0, 0.35),
     0 12px 40px rgba(0, 0, 0, 0.45);
@@ -762,7 +762,7 @@ html.app-theme-dark .signin-input {
 }
 
 html.app-theme-dark .signin-input::placeholder {
-  color: #64748b;
+  color: #646973;
 }
 
 html.app-theme-dark .signin-input-wrap {
@@ -772,14 +772,14 @@ html.app-theme-dark .signin-input-wrap {
 
 html.app-theme-dark .signin-input[readonly],
 html.app-theme-dark .signin-input--readonly {
-  background-color: #334155;
+  background-color: #2a2b30;
   color: var(--main-text-muted);
 }
 
 html.app-theme-dark .signin-input.signin-input--inviteReadonly[readonly] {
   color: var(--main-text-color);
   -webkit-text-fill-color: var(--main-text-color);
-  background-color: #334155;
+  background-color: #2a2b30;
 }
 
 html.app-theme-dark .signin-input[readonly]:-webkit-autofill,
@@ -792,32 +792,32 @@ html.app-theme-dark .signin-input--inviteReadonly:-webkit-autofill,
 html.app-theme-dark .signin-input--inviteReadonly:-webkit-autofill:hover,
 html.app-theme-dark .signin-input--inviteReadonly:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--main-text-color) !important;
-  box-shadow: 0 0 0 1000px #334155 inset !important;
+  box-shadow: 0 0 0 1000px #2a2b30 inset !important;
 }
 
 html.app-theme-dark .signin-input.signin-input--inviteReadonly[readonly]:-webkit-autofill,
 html.app-theme-dark .signin-input.signin-input--inviteReadonly[readonly]:-webkit-autofill:hover,
 html.app-theme-dark .signin-input.signin-input--inviteReadonly[readonly]:-webkit-autofill:focus {
-  box-shadow: 0 0 0 1000px #334155 inset !important;
+  box-shadow: 0 0 0 1000px #2a2b30 inset !important;
 }
 
 html.app-theme-dark .signin-protocol-line {
   background: linear-gradient(
     90deg,
     transparent,
-    #334155 20%,
-    #334155 80%,
+    #2a2b30 20%,
+    #2a2b30 80%,
     transparent
   );
 }
 
 html.app-theme-dark .signin-protocol-text,
 html.app-theme-dark .signin-disclaimer {
-  color: #64748b;
+  color: #646973;
 }
 
 html.app-theme-dark .signin-eye {
-  color: #64748b;
+  color: #646973;
 }
 
 html.app-theme-dark .signin-eye:hover {
@@ -825,7 +825,7 @@ html.app-theme-dark .signin-eye:hover {
 }
 
 html.app-theme-dark .readOnlyField {
-  background-color: #334155;
+  background-color: #2a2b30;
   color: var(--main-text-muted);
   border-color: var(--auth-signin-input-border);
 }

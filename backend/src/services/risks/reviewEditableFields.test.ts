@@ -105,7 +105,7 @@ describe("buildRiskFieldEdit", () => {
   it("allow-list matches the documented editable set", () => {
     assert.deepEqual(
       [...EDITABLE_RISK_FIELDS].sort(),
-      ["aiProductName","aiProductVendor","articleTitle","attackVector","description","domains","impact","industry","intent","likelihood","observableIndicators","primaryRisk","riskTitle","sector","secondaryRisk","timing"].sort(),
+      ["aiProductName","aiProductVendor","articleTitle","catalogueRiskId","attackVector","description","domains","impact","industry","intent","likelihood","observableIndicators","primaryRisk","riskTitle","sector","secondaryRisk","timing"].sort(),
     );
   });
 });

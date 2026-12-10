@@ -72,10 +72,53 @@ export function approvedPrimary(value: string | undefined | null): string | null
   return (APPROVED_PRIMARY as readonly string[]).includes(trimmed) ? trimmed : null;
 }
 
+/** Names the checker sometimes returns for a real category (Asad's 7 Dec review: about 8 failures). */
+const SECONDARY_SYNONYMS: Record<string, string> = {
+  "compliancelegal": "Compliance/Regulatory Risk",
+  "compliance": "Compliance/Regulatory Risk",
+  "regulatory": "Compliance/Regulatory Risk",
+  "legal": "Legal/Liability Risk",
+  "liability": "Legal/Liability Risk",
+  "performance": "Technical/Performance Risk",
+  "technical": "Technical/Performance Risk",
+  "fairnessequity": "Ethical Risk",
+  "fairness": "Ethical Risk",
+  "bias": "Ethical Risk",
+  "physicalsecurity": "Security Risk",
+  "cybersecurity": "Security Risk",
+  "financial": "Business/Financial Risk",
+  "business": "Business/Financial Risk",
+  "reputation": "Reputational Risk",
+  "vendor": "Third-Party/Vendor Risk",
+  "thirdparty": "Third-Party/Vendor Risk",
+};
+
+const fp = (v: string) => v.toLowerCase().replace(/\brisks?\b/g, "").replace(/[^a-z]/g, "");
+
 export function approvedSecondary(value: string | undefined | null): string | null {
   const trimmed = value?.trim() ?? "";
-  return (EXTRACTION_SECONDARY_RISKS as readonly string[]).includes(trimmed) ? trimmed : null;
+  if (!trimmed) return null;
+  if ((EXTRACTION_SECONDARY_RISKS as readonly string[]).includes(trimmed)) return trimmed;
+  const key = fp(trimmed);
+  const exact = (EXTRACTION_SECONDARY_RISKS as readonly string[]).find((x) => fp(x) === key);
+  return exact ?? SECONDARY_SYNONYMS[key] ?? null;
 }
+
+/** The primary group a secondary category sits under (risk_extraction_prompt.txt). */
+export const PRIMARY_OF_SECONDARY: Record<string, string> = {
+  "Security Risk": "Technical Risks",
+  "Privacy Risk": "Technical Risks",
+  "Technical/Performance Risk": "Technical Risks",
+  "Data Risk": "Technical Risks",
+  "Operational Risk": "Operational Risks",
+  "Compliance/Regulatory Risk": "Operational Risks",
+  "Legal/Liability Risk": "Operational Risks",
+  "Third-Party/Vendor Risk": "Operational Risks",
+  "Business/Financial Risk": "Business Risks",
+  "Reputational Risk": "Business Risks",
+  "Ethical Risk": "Business Risks",
+  "Strategic Risk": "Business Risks",
+};
 
 /** The article has to mention the domain. A taxonomy label alone is not enough. */
 export function domainSupportedBySource(
@@ -90,6 +133,12 @@ export function domainSupportedBySource(
 
 /** Accidental is kept only when the article describes an unintended event. */
 export function intentFromSource(current: string, sourceText: string): string {
+  // AI-Q taxonomy v2, rule 1: classify by the harm the source reports, never by keywords. The extractor's
+  // judgement stands; this only enforces an allowed value. (The old keyword flip marked a chatbot's harmful
+  // advice and runaway agents as "Malicious" because the article said "exploit" somewhere.)
+  if (process.env.AIRI_KEYWORD_INTENT !== "1") {
+    return (APPROVED_INTENTS as readonly string[]).includes(current) ? current : "Unknown";
+  }
   const source = sourceText || "";
   const stated = (APPROVED_INTENTS as readonly string[]).includes(current) ? current : "Unknown";
   const accidental = ACCIDENTAL_EVIDENCE.test(source);

@@ -9,6 +9,7 @@ import {
   normalizeToCatalogDomain,
   type CatalogCacheRow,
 } from "./riskCatalogMatch.service.js";
+import { withoutUnsupportedSampling } from "../../utils/modelSampling.js";
 
 /** Primary risks the model may return. One strongest value. */
 export const PRIMARY_RISK_CHOICES = ["Technical", "Operational", "Business"] as const;
@@ -319,13 +320,15 @@ async function askModel(system: string, extractedText: string, maxTokens = 200):
       modelId: JUDGE_MODEL_ID,
       contentType: "application/json",
       accept: "application/json",
-      body: JSON.stringify({
-        anthropic_version: "bedrock-2023-05-31",
-        max_tokens: maxTokens,
-        temperature: 0,
-        system,
-        messages: [{ role: "user", content: `EXTRACTED TEXT:\n${extractedText}` }],
-      }),
+      body: JSON.stringify(
+        withoutUnsupportedSampling(JUDGE_MODEL_ID, {
+          anthropic_version: "bedrock-2023-05-31",
+          max_tokens: maxTokens,
+          temperature: 0,
+          system,
+          messages: [{ role: "user", content: `EXTRACTED TEXT:\n${extractedText}` }],
+        }),
+      ),
     }),
   );
   const decoded = JSON.parse(new TextDecoder().decode(response.body)) as {

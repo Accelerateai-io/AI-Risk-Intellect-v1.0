@@ -963,6 +963,33 @@ const AssessmentSection = memo(function AssessmentSection({
         <ClipboardCheck size={16} strokeWidth={2} aria-hidden />
         Assessment
       </h3>
+      {assessment.picker ? (
+        <dl className="riskDetail__classification riskDetail__evidenceBento">
+          <DetailInfoCard title="AIRI decision (shadow mode)" icon={ShieldCheck} span={4}>
+            <div>
+              <p><strong>{assessment.picker.line}</strong></p>
+              <p>Decided by: {assessment.picker.decidedBy}</p>
+              {assessment.picker.pickedRiskId && assessment.picker.pickedRiskId !== "NONE" ? (
+                <p>
+                  Picked {assessment.picker.pickedRiskId}
+                  {assessment.picker.riskTitle ? ` (${assessment.picker.riskTitle})` : ""}
+                  {assessment.picker.agreement ? `, judges ${assessment.picker.agreement}` : ""}
+                </p>
+              ) : null}
+              {assessment.picker.decidingFact ? <p>Deciding fact: {assessment.picker.decidingFact}</p> : null}
+              {assessment.picker.quote ? <p className="riskDetail__checkReason">“{assessment.picker.quote}”</p> : null}
+              {assessment.picker.reasons.length > 1 ? <p>Other hold reasons: {assessment.picker.reasons.slice(1).join("; ")}</p> : null}
+              {/* One category on the record (7 Dec): the record's Primary / Secondary fields are the answer; the old
+                  "catalogue / article" type line showed two competing values and is gone. */}
+              {assessment.picker.domain ? <p>MIT domain: {assessment.picker.domain}</p> : null}
+              <p>
+                Picker {assessment.picker.rules || "v9"}
+                {assessment.picker.costUsd != null ? ` · model cost $${assessment.picker.costUsd.toFixed(2)}` : ""}
+              </p>
+            </div>
+          </DetailInfoCard>
+        </dl>
+      ) : null}
       <dl className="riskDetail__classification">
         <DetailInfoCard title="Grounding score" icon={SearchCheck}>
           <span>{formatGroundingScore(assessment.groundingScore)}</span>

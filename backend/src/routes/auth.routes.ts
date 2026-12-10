@@ -34,7 +34,15 @@ authRouter
     validate(inviteSetPasswordSchema),
     asyncHandler(inviteSetPasswordSubmit),
   )
-  .post("/register", validate(registerSchema), asyncHandler(register))
+  // Open self-registration is off unless ALLOW_SELF_REGISTER=1: anyone who found the link could
+  // otherwise make an account. Admins add people from the Users page instead.
+  .post("/register", (req, res, next) => {
+    if (process.env.ALLOW_SELF_REGISTER?.trim() !== "1") {
+      res.status(403).json({ error: { code: "FORBIDDEN", message: "Self-registration is turned off. Ask an admin for an invite." } });
+      return;
+    }
+    next();
+  }, validate(registerSchema), asyncHandler(register))
   .post("/login", validate(loginSchema), asyncHandler(login))
   .post(
     "/forgot-password",

@@ -87,6 +87,9 @@ test("R-17: the title the checker saw is the title that is saved", async () => {
 });
 
 test("N-03: the assessor reads title + body; the rule-based guards read the body only", async () => {
+  // Old keyword intent rule, kept behind AIRI_KEYWORD_INTENT=1 (taxonomy v2 turns it off by default).
+  process.env.AIRI_KEYWORD_INTENT = "1";
+  try {
   const body = "The insurer used a model to cut off rehab coverage for older patients.";
   const run = async (assessorSourceText?: string) => {
     const extraction: Record<string, unknown> = {
@@ -128,6 +131,9 @@ test("N-03: the assessor reads title + body; the rule-based guards read the body
     (plain.extraction.risk as Record<string, unknown>).intent,
   );
   assert.equal("pre_save_checks" in titled.record, false, "pre-save notes are not sent to the assessor");
+  } finally {
+    delete process.env.AIRI_KEYWORD_INTENT;
+  }
 });
 
 test("R-216: removing a clause between commas leaves no ',,'", () => {

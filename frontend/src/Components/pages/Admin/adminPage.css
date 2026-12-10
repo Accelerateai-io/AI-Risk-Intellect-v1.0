@@ -1,13 +1,13 @@
 .adminPage {
   --page-header-title-color: var(--adm-text);
   --page-header-subtitle-color: var(--adm-muted);
-  --adm-surface: #0f1419;
-  --adm-card: #151b24;
-  --adm-border: rgba(148, 163, 184, 0.12);
-  --adm-text: #f8fafc;
-  --adm-muted: #94a3b8;
-  --adm-input-bg: #1e293b;
-  --adm-input-border: rgba(148, 163, 184, 0.22);
+  --adm-surface: #0b0b0c;
+  --adm-card: #141518;
+  --adm-border: rgba(134,139,148, 0.12);
+  --adm-text: #f6f7f8;
+  --adm-muted: #a1a5ad;
+  --adm-input-bg: #141518;
+  --adm-input-border: rgba(134,139,148, 0.22);
   --adm-outline: rgba(248, 250, 252, 0.35);
   --adm-primary: var(--main-auth-button-color, #1cb0d4);
   --adm-primary-strong: var(--main-auth-button-color-strong, #149bb8);
@@ -37,7 +37,7 @@
   box-sizing: border-box;
   padding: 3px;
   border-radius: 8px;
-  background: rgba(28, 176, 212, 0.08);
+  background: rgba(28,176,212, 0.08);
   border: 1px solid var(--adm-border);
 }
 
@@ -50,7 +50,7 @@
   min-height: 0;
   padding: 0 0.85rem;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 8px;
   font: inherit;
   font-size: 0.8125rem;
   font-weight: 600;
@@ -68,12 +68,12 @@
 
 .adminPage__tab:hover {
   color: var(--adm-text);
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(134,139,148, 0.12);
 }
 
 .adminPage__tab:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.35);
 }
 
 .adminPage__tab--selected {
@@ -184,7 +184,7 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--adm-muted);
-  background: rgba(148, 163, 184, 0.06);
+  background: rgba(134,139,148, 0.06);
 }
 
 .adminPage__logsTable tbody tr:last-child td {
@@ -192,7 +192,7 @@
 }
 
 .adminPage__logsTable tbody tr:hover {
-  background: rgba(148, 163, 184, 0.06);
+  background: rgba(134,139,148, 0.06);
 }
 
 .adminPage__logsUrl {
@@ -212,11 +212,11 @@
 .adminPage__logsStatus {
   display: inline-block;
   padding: 0.12rem 0.45rem;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  background: rgba(148, 163, 184, 0.15);
+  background: rgba(134,139,148, 0.15);
   color: var(--adm-muted);
 }
 
@@ -273,8 +273,8 @@
   gap: 0.25rem;
   padding: 0.15rem 0.4rem;
   border: none;
-  border-radius: 6px;
-  background: rgba(148, 163, 184, 0.12);
+  border-radius: 8px;
+  background: rgba(134,139,148, 0.12);
   color: var(--adm-text);
   font: inherit;
   font-size: 0.78rem;
@@ -284,7 +284,7 @@
 }
 
 .adminPage__itemsToggle:hover:not(:disabled) {
-  background: rgba(28, 176, 212, 0.15);
+  background: rgba(28,176,212, 0.15);
 }
 
 .adminPage__itemsToggle:disabled {
@@ -294,7 +294,7 @@
 
 .adminPage__linksItemsRow td {
   padding: 0.5rem 0.75rem 0.85rem;
-  background: rgba(148, 163, 184, 0.04);
+  background: rgba(134,139,148, 0.04);
   border-bottom: 1px solid var(--adm-border);
 }
 
@@ -375,7 +375,7 @@
   align-items: center;
   gap: 0.3rem;
   padding: 0.28rem 0.55rem;
-  border-radius: 6px;
+  border-radius: 8px;
   border: 1px solid var(--adm-input-border);
   background: transparent;
   color: var(--adm-text);
@@ -387,7 +387,7 @@
 }
 
 .adminPage__linkActionBtn:hover:not(:disabled) {
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(134,139,148, 0.12);
 }
 
 .adminPage__linkActionBtn:disabled {
@@ -396,7 +396,7 @@
 }
 
 .adminPage__linkActionBtn--primary {
-  border-color: rgba(28, 176, 212, 0.45);
+  border-color: rgba(134,139,148, 0.45);
   color: var(--adm-primary);
 }
 
@@ -456,7 +456,7 @@
   gap: 0.75rem;
   margin-top: auto;
   padding-top: 1rem;
-  border-top: 1px solid var(--set-border, rgba(148, 163, 184, 0.12));
+  border-top: 1px solid var(--set-border, rgba(134,139,148, 0.12));
 }
 
 .adminPage__executionTimeLabel {
@@ -464,7 +464,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--set-muted, #94a3b8);
+  color: var(--set-muted, #a1a5ad);
 }
 
 .adminPage__executionTimeSelect {
@@ -472,9 +472,9 @@
   height: 40px;
   padding: 0 2rem 0 0.75rem;
   border-radius: 8px;
-  border: 1px solid var(--set-input-border, rgba(148, 163, 184, 0.22));
-  background: var(--set-input-bg, #1e293b);
-  color: var(--set-text, #f8fafc);
+  border: 1px solid var(--set-input-border, rgba(134,139,148, 0.22));
+  background: var(--set-input-bg, #141518);
+  color: var(--set-text, #f6f7f8);
   font: inherit;
   font-size: 0.875rem;
 }
@@ -499,7 +499,7 @@
 
 .adminPage__card {
   padding: 1.15rem 1.25rem 1.2rem;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--adm-card);
   border: 1px solid var(--adm-border);
   box-sizing: border-box;
@@ -610,9 +610,9 @@
   gap: 0.65rem;
   min-width: 0;
   padding: 0.95rem 1rem;
-  border-radius: 10px;
-  background: rgba(15, 23, 42, 0.28);
-  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 12px;
+  background: rgba(11,11,12, 0.28);
+  border: 1px solid rgba(134,139,148, 0.1);
   box-sizing: border-box;
 }
 
@@ -644,12 +644,12 @@
   display: inline-flex;
   align-items: center;
   padding: 0.18rem 0.55rem;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--adm-primary);
-  background: rgba(28, 176, 212, 0.12);
-  border: 1px solid rgba(28, 176, 212, 0.28);
+  background: rgba(28,176,212, 0.12);
+  border: 1px solid rgba(134,139,148, 0.28);
 }
 
 .adminPage__cronEmpty {
@@ -658,8 +658,8 @@
   gap: 0.35rem;
   padding: 1rem;
   border-radius: 8px;
-  border: 1px dashed rgba(148, 163, 184, 0.22);
-  background: rgba(15, 20, 25, 0.35);
+  border: 1px dashed rgba(134,139,148, 0.22);
+  background: rgba(11,11,12, 0.35);
 }
 
 .adminPage__cronEmpty p {
@@ -689,15 +689,15 @@
   box-sizing: border-box;
   border: 1px solid var(--adm-input-border);
   border-radius: 8px;
-  background: rgba(15, 20, 25, 0.45);
+  background: rgba(11,11,12, 0.45);
   transition:
     border-color 0.12s ease,
     box-shadow 0.12s ease;
 }
 
 .adminPage__cronSearchWrap:focus-within {
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.14);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.14);
 }
 
 .adminPage__cronSearchIcon {
@@ -745,7 +745,7 @@
   height: 1.65rem;
   flex-shrink: 0;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--adm-muted);
   cursor: pointer;
@@ -756,7 +756,7 @@
 
 .adminPage__cronSearchClear:hover {
   color: var(--adm-text);
-  background: rgba(148, 163, 184, 0.14);
+  background: rgba(134,139,148, 0.14);
 }
 
 .adminPage__cronSearchInput:not(:placeholder-shown),
@@ -808,21 +808,21 @@
 .adminPage__cronFeedRow--all {
   align-items: center;
   border-top: none;
-  background: rgba(148, 163, 184, 0.06);
+  background: rgba(134,139,148, 0.06);
   font-weight: 600;
   font-size: 0.84rem;
 }
 
 .adminPage__cronFeedRow:hover {
-  background: rgba(148, 163, 184, 0.06);
+  background: rgba(134,139,148, 0.06);
 }
 
 .adminPage__cronFeedRow--selected {
-  background: rgba(28, 176, 212, 0.08);
+  background: rgba(28,176,212, 0.08);
 }
 
 .adminPage__cronFeedRow--selected:hover {
-  background: rgba(28, 176, 212, 0.12);
+  background: rgba(28,176,212, 0.12);
 }
 
 .adminPage__cronFeedRow input[type="checkbox"] {
@@ -890,11 +890,11 @@
   justify-content: center;
   min-width: 1.45rem;
   padding: 0.1rem 0.35rem;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.68rem;
   font-weight: 600;
   color: var(--adm-primary);
-  background: rgba(28, 176, 212, 0.12);
+  background: rgba(28,176,212, 0.12);
 }
 
 .adminPage__cronFormTop {
@@ -950,7 +950,7 @@
   padding: 0 0.75rem;
   border-radius: 8px;
   border: 1px solid var(--adm-input-border);
-  background: rgba(15, 20, 25, 0.45);
+  background: rgba(11,11,12, 0.45);
   color: var(--adm-muted);
   overflow: hidden;
   transition:
@@ -974,12 +974,12 @@
 }
 
 html.app-theme-dark .adminPage__cronInputWrap > svg:not(.adminPage__cronFieldIcon) {
-  color: #e2e8f0;
+  color: #e3e5e8;
 }
 
 html.app-theme-dark .adminPage__cronInputWrap > svg.adminPage__cronFieldIcon,
 html.app-theme-dark .adminPage__cronFieldIcon {
-  color: #38bdf8;
+  color: #5cc8e4;
   stroke: currentColor;
 }
 
@@ -988,7 +988,7 @@ html.app-theme-dark .adminPage__cronSectionTitleWrap .adminPage__cronFieldIcon {
 }
 
 html:not(.app-theme-dark) .adminPage__cronInputWrap > svg:not(.adminPage__cronFieldIcon) {
-  color: #64748b;
+  color: #646973;
 }
 
 html:not(.app-theme-dark) .adminPage__cronInputWrap > svg.adminPage__cronFieldIcon,
@@ -997,8 +997,8 @@ html:not(.app-theme-dark) .adminPage__cronFieldIcon {
 }
 
 .adminPage__cronInputWrap:focus-within {
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.14);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.14);
 }
 
 .adminPage__cronInputWrap--native:focus-within {
@@ -1026,8 +1026,8 @@ html:not(.app-theme-dark) .adminPage__cronFieldIcon {
 
 .adminPage__cronInputWrap--timeComboOpen {
   z-index: 50;
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.14);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.14);
 }
 
 .adminPage__cronTimeComboInput {
@@ -1053,7 +1053,7 @@ html:not(.app-theme-dark) .adminPage__cronFieldIcon {
   margin: 0;
   padding: 0;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--adm-muted);
   cursor: pointer;
@@ -1064,11 +1064,11 @@ html:not(.app-theme-dark) .adminPage__cronFieldIcon {
 
 .adminPage__cronTimeComboToggle:hover {
   color: var(--adm-text);
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(134,139,148, 0.12);
 }
 
 .adminPage__cronTimeComboToggle:focus-visible {
-  outline: 2px solid rgba(56, 189, 248, 0.45);
+  outline: 2px solid rgba(134,139,148, 0.45);
   outline-offset: 1px;
 }
 
@@ -1080,10 +1080,10 @@ html:not(.app-theme-dark) .adminPage__cronFieldIcon {
   overflow-y: auto;
   border-radius: 8px;
   border: 1px solid var(--adm-input-border);
-  background: #0f1419;
+  background: #0b0b0c;
   box-shadow:
-    0 4px 6px -1px rgba(15, 23, 42, 0.2),
-    0 10px 24px -4px rgba(15, 23, 42, 0.28);
+    0 4px 6px -1px rgba(11,11,12, 0.2),
+    0 10px 24px -4px rgba(11,11,12, 0.28);
 }
 
 .adminPage__cronTimeComboList--portal {
@@ -1107,25 +1107,25 @@ html:not(.app-theme-dark) .adminPage__cronFieldIcon {
 }
 
 .adminPage__cronTimeComboOption:hover {
-  background: rgba(28, 176, 212, 0.1);
+  background: rgba(28,176,212, 0.1);
 }
 
 .adminPage__cronTimeComboOption--active {
-  background: rgba(28, 176, 212, 0.14);
+  background: rgba(28,176,212, 0.14);
   color: var(--adm-primary);
   font-weight: 600;
 }
 
 html:not(.app-theme-dark) .adminPage__cronTimeComboList {
   background: #fff;
-  border-color: #e2e8f0;
+  border-color: #e3e5e8;
   box-shadow:
-    0 4px 6px -1px rgba(15, 23, 42, 0.08),
-    0 10px 24px -4px rgba(15, 23, 42, 0.12);
+    0 4px 6px -1px rgba(11,11,12, 0.08),
+    0 10px 24px -4px rgba(11,11,12, 0.12);
 }
 
 html:not(.app-theme-dark) .adminPage__cronTimeComboOption {
-  color: #1f2937;
+  color: #16181b;
 }
 
 html:not(.app-theme-dark) .adminPage__cronTimeComboOption--active {
@@ -1236,7 +1236,7 @@ html:not(.app-theme-dark) .adminPage__cronInput--native::-webkit-calendar-picker
 }
 
 html.app-theme-dark .adminPage__cronFieldIconBtn {
-  color: #38bdf8;
+  color: #5cc8e4;
 }
 
 .adminPage__cronFieldIconBtn .adminPage__cronFieldIcon {
@@ -1244,9 +1244,9 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
 }
 
 .adminPage__cronFieldIconBtn:focus-visible {
-  outline: 2px solid rgba(56, 189, 248, 0.45);
+  outline: 2px solid rgba(134,139,148, 0.45);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .adminPage__cronInput--native::-webkit-datetime-edit,
@@ -1338,7 +1338,7 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
 
 .adminPage__cronSelect option,
 .adminPage__cronSelect optgroup {
-  color: #0f1419;
+  color: #0b0b0c;
   background: #fff;
 }
 
@@ -1425,7 +1425,7 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
   padding: 0 0.45rem;
   border-radius: 8px;
   border: 1px solid var(--adm-input-border);
-  background: rgba(15, 20, 25, 0.45);
+  background: rgba(11,11,12, 0.45);
   color: var(--adm-text);
   font: inherit;
   font-size: 0.875rem;
@@ -1436,8 +1436,8 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
 
 .adminPage__cronRepeatInterval:focus {
   outline: none;
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.14);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.14);
 }
 
 .adminPage__cronRepeatUnitText {
@@ -1459,7 +1459,7 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
   padding: 0 0.75rem;
   border-radius: 8px;
   border: 1px solid var(--adm-input-border);
-  background: rgba(148, 163, 184, 0.08);
+  background: rgba(134,139,148, 0.08);
   color: var(--adm-muted);
   font: inherit;
   font-size: 0.78rem;
@@ -1473,12 +1473,12 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
 
 .adminPage__cronUnitBtn:hover {
   color: var(--adm-text);
-  border-color: rgba(148, 163, 184, 0.45);
+  border-color: rgba(134,139,148, 0.45);
 }
 
 .adminPage__cronUnitBtn--selected {
-  background: rgba(28, 176, 212, 0.16);
-  border-color: rgba(28, 176, 212, 0.55);
+  background: rgba(28,176,212, 0.16);
+  border-color: rgba(134,139,148, 0.55);
   color: var(--adm-primary);
 }
 
@@ -1489,7 +1489,7 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
   padding: 0 0.65rem;
   border-radius: 8px;
   border: 1px solid var(--adm-input-border);
-  background: rgba(15, 20, 25, 0.45);
+  background: rgba(11,11,12, 0.45);
   color: var(--adm-text);
   font: inherit;
   font-size: 0.875rem;
@@ -1498,8 +1498,8 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
 
 .adminPage__cronMonthDaySelect:focus {
   outline: none;
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.14);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.14);
 }
 
 .adminPage__cronDayList {
@@ -1512,9 +1512,9 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
   width: 2rem;
   height: 2rem;
   padding: 0;
-  border-radius: 6px;
+  border-radius: 8px;
   border: 1px solid var(--adm-input-border);
-  background: rgba(148, 163, 184, 0.08);
+  background: rgba(134,139,148, 0.08);
   color: var(--adm-muted);
   font: inherit;
   font-size: 0.76rem;
@@ -1529,18 +1529,18 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
 
 .adminPage__cronDayBtn:hover {
   color: var(--adm-text);
-  border-color: rgba(148, 163, 184, 0.45);
+  border-color: rgba(134,139,148, 0.45);
 }
 
 .adminPage__cronDayBtn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.22);
 }
 
 .adminPage__cronDayBtn--selected {
   background: var(--adm-primary);
   border-color: var(--adm-primary);
-  color: #f8fafc;
+  color: #f6f7f8;
 }
 
 .adminPage__cronTimeChip {
@@ -1550,7 +1550,7 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
   min-width: 3.25rem;
   height: 1.85rem;
   padding: 0 0.55rem;
-  border-radius: 6px;
+  border-radius: 8px;
   border: 1px solid var(--adm-input-border);
   background: transparent;
   color: var(--adm-muted);
@@ -1566,12 +1566,12 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
 
 .adminPage__cronTimeChip:hover {
   color: var(--adm-text);
-  border-color: rgba(148, 163, 184, 0.45);
+  border-color: rgba(134,139,148, 0.45);
 }
 
 .adminPage__cronTimeChip--active {
-  background: rgba(28, 176, 212, 0.14);
-  border-color: rgba(28, 176, 212, 0.45);
+  background: rgba(28,176,212, 0.14);
+  border-color: rgba(134,139,148, 0.45);
   color: var(--adm-primary);
 }
 
@@ -1580,9 +1580,9 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
   align-items: flex-start;
   gap: 0.5rem;
   padding: 0.7rem 0.8rem;
-  border-radius: 10px;
-  background: rgba(28, 176, 212, 0.08);
-  border: 1px solid rgba(28, 176, 212, 0.2);
+  border-radius: 12px;
+  background: rgba(28,176,212, 0.08);
+  border: 1px solid rgba(134,139,148, 0.2);
   color: var(--adm-text);
   font-size: 0.82rem;
   line-height: 1.45;
@@ -1748,7 +1748,7 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
   align-items: center;
   gap: 0.32rem;
   padding: 0.16rem 0.5rem;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.25;
@@ -1803,12 +1803,12 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
 
 .adminPage__statusPill--idle {
   color: var(--adm-muted);
-  background: rgba(148, 163, 184, 0.12);
-  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(134,139,148, 0.12);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 .adminPage__statusPill--idle .adminPage__statusPillDot {
-  background: #94a3b8;
+  background: #a1a5ad;
 }
 
 .adminPage__statusPill--pending {
@@ -1866,8 +1866,8 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
   margin-top: 1rem;
   padding: 0.8rem 0.85rem;
   border-radius: 8px;
-  border: 1px solid rgba(28, 176, 212, 0.4);
-  background: rgba(28, 176, 212, 0.1);
+  border: 1px solid rgba(134,139,148, 0.4);
+  background: rgba(28,176,212, 0.1);
   min-width: 0;
   scroll-margin-top: 1.25rem;
 }
@@ -1920,7 +1920,7 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
 }
 
 .adminPage__pendingExecuteBtn:hover:not(:disabled) {
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(134,139,148, 0.12);
 }
 
 .adminPage__pendingExecuteBtn:disabled {
@@ -1929,13 +1929,13 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
 }
 
 .adminPage__pendingExecuteBtn--primary {
-  border-color: rgba(28, 176, 212, 0.55);
+  border-color: rgba(134,139,148, 0.55);
   background: var(--main-auth-button-color, #1cb0d4);
   color: #fff;
 }
 
 .adminPage__pendingExecuteBtn--primary:hover:not(:disabled) {
-  background: #0e7490;
+  background: #149bb8;
 }
 
 .adminPage__modelLabelRow {
@@ -1958,14 +1958,14 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
   align-items: center;
   max-width: min(100%, 18rem);
   padding: 0.2rem 0.55rem;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.78rem;
   font-weight: 600;
   line-height: 1.35;
   color: var(--adm-primary);
-  background: rgba(28, 176, 212, 0.14);
-  border: 1px solid rgba(28, 176, 212, 0.45);
-  box-shadow: 0 0 0 1px rgba(28, 176, 212, 0.08);
+  background: rgba(28,176,212, 0.14);
+  border: 1px solid rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 1px rgba(28,176,212, 0.08);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2028,12 +2028,12 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
 }
 
 .adminPage__modelTrigger:hover:not(:disabled) {
-  border-color: rgba(148, 163, 184, 0.45);
+  border-color: rgba(134,139,148, 0.45);
 }
 
 .adminPage__modelPicker--open .adminPage__modelTrigger {
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.18);
 }
 
 .adminPage__modelTrigger:disabled {
@@ -2070,7 +2070,7 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
   border-radius: 8px;
   border: 1px solid var(--adm-input-border);
   background: var(--adm-card);
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+  box-shadow: 0 10px 28px rgba(11,11,12, 0.28);
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -2087,7 +2087,7 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
 }
 
 .adminPage__modelSearchWrap:focus-within {
-  background: rgba(28, 176, 212, 0.06);
+  background: rgba(28,176,212, 0.06);
 }
 
 .adminPage__modelSearchIcon {
@@ -2110,7 +2110,7 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
 }
 
 .adminPage__modelSearchInput::placeholder {
-  color: #64748b;
+  color: #646973;
 }
 
 .adminPage__modelSearchInput:disabled {
@@ -2154,7 +2154,7 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
   min-height: 36px;
   padding: 0.45rem 0.65rem;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--adm-text);
   font: inherit;
@@ -2164,12 +2164,12 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
 }
 
 .adminPage__modelOption:hover:not(:disabled) {
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(134,139,148, 0.12);
 }
 
 .adminPage__modelOption--selected {
-  background: rgba(28, 176, 212, 0.14);
-  box-shadow: inset 0 0 0 1px rgba(28, 176, 212, 0.35);
+  background: rgba(28,176,212, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(28,176,212, 0.35);
 }
 
 .adminPage__modelOption:disabled {
@@ -2256,7 +2256,7 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
   margin: 0;
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -2265,7 +2265,7 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.45;
-  color: var(--main-text-color, #1f2937);
+  color: var(--main-text-color, #16181b);
   word-break: break-word;
 }
 
@@ -2279,7 +2279,7 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
   margin: 0;
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--main-text-muted, #64748b);
+  color: var(--main-text-muted, #646973);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -2290,9 +2290,9 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
   border-radius: 8px;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: var(--main-text-color, #1f2937);
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  color: var(--main-text-color, #16181b);
+  background: #f6f7f8;
+  border: 1px solid #e3e5e8;
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -2309,7 +2309,7 @@ html.app-theme-dark .adminPage__cronFieldIconBtn {
 }
 
 html.app-theme-dark .adminPage__modelTestDialogRow dd {
-  color: #e2e8f0;
+  color: #e3e5e8;
 }
 
 html.app-theme-dark .adminPage__modelTestDialogBanner--success {
@@ -2325,9 +2325,9 @@ html.app-theme-dark .adminPage__modelTestDialogBanner--error {
 }
 
 html.app-theme-dark .adminPage__modelTestDialogMessageText {
-  color: #e2e8f0;
-  background: rgba(15, 23, 42, 0.75);
-  border-color: rgba(148, 163, 184, 0.28);
+  color: #e3e5e8;
+  background: rgba(11,11,12, 0.75);
+  border-color: rgba(134,139,148, 0.28);
 }
 
 html.app-theme-dark
@@ -2380,13 +2380,13 @@ html.app-theme-dark
 }
 
 .adminPage__input::placeholder {
-  color: #64748b;
+  color: #646973;
 }
 
 .adminPage__input:focus {
   outline: none;
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.18);
 }
 
 .adminPage__fileFields {
@@ -2425,7 +2425,7 @@ html.app-theme-dark
   margin-right: 0.65rem;
   height: 34px;
   padding: 0 0.85rem;
-  border-radius: 6px;
+  border-radius: 8px;
   border: 1px solid var(--adm-input-border);
   background: var(--adm-input-bg);
   color: var(--adm-text);
@@ -2436,8 +2436,8 @@ html.app-theme-dark
 }
 
 .adminPage__fileInput::file-selector-button:hover {
-  background: rgba(30, 41, 59, 0.95);
-  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(20,21,24, 0.95);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 .adminPage__check {
@@ -2563,8 +2563,8 @@ html.app-theme-dark
   font-size: 0.82rem;
   line-height: 1.45;
   color: var(--adm-muted);
-  background: rgba(148, 163, 184, 0.08);
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(134,139,148, 0.08);
+  border: 1px solid rgba(134,139,148, 0.18);
   box-sizing: border-box;
 }
 
@@ -2602,7 +2602,7 @@ html.app-theme-dark
   padding: 0.9rem 1rem;
   border-radius: 8px;
   border: 1px solid var(--adm-border);
-  background: rgba(148, 163, 184, 0.06);
+  background: rgba(134,139,148, 0.06);
 }
 
 .adminPage__batchBoxTitle {
@@ -2686,7 +2686,7 @@ html.app-theme-dark
 .adminPage__batchHistoryItem {
   border: 1px solid var(--adm-border);
   border-radius: 8px;
-  background: rgba(148, 163, 184, 0.04);
+  background: rgba(134,139,148, 0.04);
   overflow: hidden;
 }
 
@@ -2747,14 +2747,14 @@ html.app-theme-dark
   letter-spacing: 0.02em;
   white-space: nowrap;
   color: var(--adm-muted);
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(134,139,148, 0.12);
 }
 
 .adminPage__batchCount strong {
   font-size: inherit;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
-  color: var(--adm-text, #e2e8f0);
+  color: var(--adm-text, #e3e5e8);
 }
 
 .adminPage__batchCount--pending {
@@ -2763,8 +2763,8 @@ html.app-theme-dark
 }
 
 .adminPage__batchCount--running {
-  color: #22d3ee;
-  background: rgba(34, 211, 238, 0.14);
+  color: #5cc8e4;
+  background: rgba(92,200,228, 0.14);
 }
 
 .adminPage__batchCount--done {
@@ -2778,11 +2778,11 @@ html.app-theme-dark
 }
 
 html:not(.app-theme-dark) .adminPage__batchCount {
-  background: rgba(15, 23, 42, 0.05);
+  background: rgba(11,11,12, 0.05);
 }
 
 html:not(.app-theme-dark) .adminPage__batchCount strong {
-  color: #0f172a;
+  color: #0b0b0c;
 }
 
 html:not(.app-theme-dark) .adminPage__batchCount--pending {
@@ -2791,8 +2791,8 @@ html:not(.app-theme-dark) .adminPage__batchCount--pending {
 }
 
 html:not(.app-theme-dark) .adminPage__batchCount--running {
-  color: #0e7490;
-  background: rgba(34, 211, 238, 0.16);
+  color: #149bb8;
+  background: rgba(92,200,228, 0.16);
 }
 
 html:not(.app-theme-dark) .adminPage__batchCount--done {
@@ -2849,7 +2849,7 @@ html:not(.app-theme-dark) .adminPage__batchDeleteBtn:hover:not(:disabled) {
 }
 
 .adminPage__batchEnableBtn:hover:not(:disabled) {
-  background: rgba(28, 176, 212, 0.12);
+  background: rgba(28,176,212, 0.12);
 }
 
 .adminPage__batchEnableBtn:disabled {
@@ -2865,15 +2865,15 @@ html:not(.app-theme-dark) .adminPage__batchDeleteBtn:hover:not(:disabled) {
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.5;
-  color: var(--adm-muted, #94a3b8);
+  color: var(--adm-muted, #a1a5ad);
 }
 
 html:not(.app-theme-dark) .adminPage__batchDeleteConfirmText {
-  color: #475569;
+  color: #50555f;
 }
 
 .adminPage__batchHistoryToggle:hover {
-  background: rgba(148, 163, 184, 0.08);
+  background: rgba(134,139,148, 0.08);
 }
 
 .adminPage__batchHistoryToggleMain {
@@ -2940,8 +2940,8 @@ html:not(.app-theme-dark) .adminPage__batchDeleteConfirmText {
   gap: 0.55rem 0.75rem;
   align-items: start;
   padding: 0.45rem 0.5rem;
-  border-radius: 6px;
-  background: rgba(148, 163, 184, 0.14);
+  border-radius: 8px;
+  background: rgba(134,139,148, 0.14);
   border: 1px solid var(--adm-border);
 }
 
@@ -2957,7 +2957,7 @@ html:not(.app-theme-dark) .adminPage__batchDeleteConfirmText {
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  color: var(--entity-id-color, #22d3ee);
+  color: var(--entity-id-color, #5cc8e4);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2967,7 +2967,7 @@ html:not(.app-theme-dark) .adminPage__batchDeleteConfirmText {
   justify-content: center;
   min-width: 2.4rem;
   padding: 0.15rem 0.4rem;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -2975,13 +2975,13 @@ html:not(.app-theme-dark) .adminPage__batchDeleteConfirmText {
 }
 
 .adminPage__batchUrlSource--rss {
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.14);
+  color: #5cc8e4;
+  background: rgba(92,200,228, 0.14);
 }
 
 .adminPage__batchUrlSource--etl {
-  color: #a78bfa;
-  background: rgba(167, 139, 250, 0.14);
+  color: #8adcef;
+  background: rgba(138,220,239, 0.14);
 }
 
 .adminPage__batchUrlText {
@@ -3035,8 +3035,8 @@ html:not(.app-theme-dark) .adminPage__batchDeleteConfirmText {
 
 .adminPage__statusPill--not-processed {
   color: var(--adm-muted);
-  background: rgba(148, 163, 184, 0.12);
-  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(134,139,148, 0.12);
+  border-color: rgba(134,139,148, 0.35);
 }
 
 .adminPage__dataGrid {
@@ -3058,8 +3058,8 @@ html:not(.app-theme-dark) .adminPage__batchDeleteConfirmText {
   gap: 0.65rem;
   padding: 1rem 1.05rem;
   border-radius: 8px;
-  background: rgba(15, 23, 42, 0.35);
-  border: 1px solid rgba(148, 163, 184, 0.1);
+  background: rgba(11,11,12, 0.35);
+  border: 1px solid rgba(134,139,148, 0.1);
   box-sizing: border-box;
 }
 
@@ -3098,7 +3098,7 @@ html:not(.app-theme-dark) .adminPage__batchDeleteConfirmText {
   margin-top: auto;
   border-radius: 8px;
   border: 1px solid var(--adm-outline);
-  background: rgba(15, 23, 42, 0.25);
+  background: rgba(11,11,12, 0.25);
   color: var(--adm-text);
   font: inherit;
   font-size: 0.85rem;
@@ -3110,7 +3110,7 @@ html:not(.app-theme-dark) .adminPage__batchDeleteConfirmText {
 }
 
 .adminPage__ghostBtn:hover {
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(134,139,148, 0.12);
   border-color: rgba(248, 250, 252, 0.5);
 }
 
@@ -3141,8 +3141,8 @@ html:not(.app-theme-dark) .adminPage__batchDeleteConfirmText {
 
 .adminPage__urlInput:focus {
   outline: none;
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+  border-color: rgba(134,139,148, 0.45);
+  box-shadow: 0 0 0 2px rgba(92,200,228, 0.18);
 }
 
 .adminPage__urlInput:disabled {
@@ -3168,7 +3168,7 @@ html:not(.app-theme-dark) .adminPage__batchDeleteConfirmText {
 }
 
 .adminPage__dangerInput::placeholder {
-  color: #94a3b8;
+  color: var(--ds-muted, #a1a5ad);
 }
 
 .adminPage__dangerInput:focus {
@@ -3249,8 +3249,8 @@ html:not(.app-theme-dark) .adminPage__statusPill--pending .adminPage__statusPill
 }
 
 html:not(.app-theme-dark) .adminPage__tabs {
-  background: rgba(28, 176, 212, 0.06);
-  border-color: rgba(28, 176, 212, 0.16);
+  background: rgba(28,176,212, 0.06);
+  border-color: rgba(134,139,148, 0.16);
 }
 
 html:not(.app-theme-dark) .adminPage__tab:hover {
@@ -3259,19 +3259,19 @@ html:not(.app-theme-dark) .adminPage__tab:hover {
 
 html:not(.app-theme-dark) .adminPage__tab--selected {
   background: #fff;
-  border-color: rgba(148, 163, 184, 0.22);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  border-color: rgba(134,139,148, 0.22);
+  box-shadow: 0 1px 2px rgba(11,11,12, 0.08);
 }
 
 html:not(.app-theme-dark) .adminPage {
   --adm-surface: #fff;
-  --adm-card: #f8f8fc;
-  --adm-border: rgba(15, 23, 42, 0.08);
-  --adm-text: #0f172a;
-  --adm-muted: #64748b;
+  --adm-card: #f6f7f8;
+  --adm-border: rgba(11,11,12, 0.08);
+  --adm-text: #0b0b0c;
+  --adm-muted: #646973;
   --adm-input-bg: #fff;
-  --adm-input-border: #cbd5e1;
-  --adm-outline: #cbd5e1;
+  --adm-input-border: #d4d6db;
+  --adm-outline: #d4d6db;
 }
 
 html:not(.app-theme-dark) .mainLayout__content.adminPage {
@@ -3280,13 +3280,13 @@ html:not(.app-theme-dark) .mainLayout__content.adminPage {
 
 html:not(.app-theme-dark) .adminPage__card,
 html:not(.app-theme-dark) .adminPage .settingsPage__card {
-  background: #f8f8fc;
+  background: #f6f7f8;
 }
 
 html:not(.app-theme-dark) .adminPage__dataCol,
 html:not(.app-theme-dark) .adminPage__cronPanel {
-  background: #f8fafc;
-  border-color: #e2e8f0;
+  background: #f6f7f8;
+  border-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .adminPage__cronInputWrap,
@@ -3305,16 +3305,16 @@ html:not(.app-theme-dark) .adminPage__cronDayBtn,
 html:not(.app-theme-dark) .adminPage__cronUnitBtn,
 html:not(.app-theme-dark) .adminPage__cronTimeChip {
   background: #fff;
-  border-color: #94a3b8;
-  color: #334155;
+  border-color: #a1a5ad;
+  color: #2a2b30;
 }
 
 html:not(.app-theme-dark) .adminPage__cronDayBtn:hover,
 html:not(.app-theme-dark) .adminPage__cronUnitBtn:hover,
 html:not(.app-theme-dark) .adminPage__cronTimeChip:hover {
-  background: #f8fafc;
-  border-color: #64748b;
-  color: #0f172a;
+  background: #f6f7f8;
+  border-color: #646973;
+  color: #0b0b0c;
 }
 
 html:not(.app-theme-dark) .adminPage__cronDayBtn--selected {
@@ -3331,22 +3331,22 @@ html:not(.app-theme-dark) .adminPage__cronDayBtn--selected:hover {
 
 html:not(.app-theme-dark) .adminPage__cronUnitBtn--selected,
 html:not(.app-theme-dark) .adminPage__cronTimeChip--active {
-  background: rgba(28, 176, 212, 0.14);
-  border-color: rgba(28, 176, 212, 0.55);
+  background: rgba(28,176,212, 0.14);
+  border-color: rgba(134,139,148, 0.55);
   color: var(--adm-primary-strong, #149bb8);
 }
 
 html:not(.app-theme-dark) .adminPage__cronSummary {
-  background: rgba(28, 176, 212, 0.08);
+  background: rgba(28,176,212, 0.08);
 }
 
 html:not(.app-theme-dark) .adminPage__cronEmpty {
   background: #fff;
-  border-color: #cbd5e1;
+  border-color: #d4d6db;
 }
 
 html:not(.app-theme-dark) .adminPage__cronFeedRow--selected {
-  background: rgba(28, 176, 212, 0.08);
+  background: rgba(28,176,212, 0.08);
 }
 
 html:not(.app-theme-dark) .adminPage__dataCol--danger {
@@ -3359,18 +3359,18 @@ html:not(.app-theme-dark) .adminPage__ghostBtn {
 }
 
 html:not(.app-theme-dark) .adminPage__batchUrlRow {
-  background: #f1f5f9;
-  border-color: #e2e8f0;
+  background: #eeeff1;
+  border-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .adminPage__batchUrlSerial {
-  color: #0e7490;
+  color: #149bb8;
 }
 
 html:not(.app-theme-dark) .adminPage__batchModelNote {
-  color: #64748b;
-  background: #f8fafc;
-  border-color: #e2e8f0;
+  color: #646973;
+  background: #f6f7f8;
+  border-color: #e3e5e8;
 }
 
 html:not(.app-theme-dark) .adminPage__batchActiveNotice {
@@ -3384,36 +3384,36 @@ html:not(.app-theme-dark) .adminPage__batchActiveNotice strong {
 }
 
 html:not(.app-theme-dark) .adminPage__fileInput::file-selector-button {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
-  color: #0f172a;
+  background: #eeeff1;
+  border-color: #d4d6db;
+  color: #0b0b0c;
 }
 
 html:not(.app-theme-dark) .adminPage__modelCurrent {
   color: var(--main-auth-button-color-strong, #149bb8);
-  background: rgba(28, 176, 212, 0.12);
-  border-color: rgba(28, 176, 212, 0.4);
+  background: rgba(28,176,212, 0.12);
+  border-color: rgba(134,139,148, 0.4);
 }
 
 html:not(.app-theme-dark) .adminPage__modelPicker--open .adminPage__modelTrigger {
   border-color: var(--main-auth-button-color, #1cb0d4);
-  box-shadow: 0 0 0 2px rgba(28, 176, 212, 0.2);
+  box-shadow: 0 0 0 2px rgba(28,176,212, 0.2);
 }
 
 html:not(.app-theme-dark) .adminPage__modelMenu {
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 10px 24px rgba(11,11,12, 0.12);
 }
 
 html:not(.app-theme-dark) .adminPage__modelOption--selected {
-  background: rgba(28, 176, 212, 0.1);
+  background: rgba(28,176,212, 0.1);
 }
 
 html.app-theme-dark .adminPage {
-  --adm-surface: #0f172a;
-  --adm-card: #1e293b;
+  --adm-surface: #0b0b0c;
+  --adm-card: #141518;
 }
 
 html.app-theme-dark .adminPage__cronInputWrap {
-  background: rgba(15, 23, 42, 0.55);
-  border-color: rgba(148, 163, 184, 0.28);
+  background: rgba(11,11,12, 0.55);
+  border-color: rgba(134,139,148, 0.28);
 }

@@ -134,8 +134,9 @@ def test_nested_assessment_keeps_all_nine_checks_and_a_paraphrase_quote():
 
     assert "paraphrase" in VERIFIER_SYSTEM_PROMPT.lower()
     assert "five consecutive" in VERIFIER_SYSTEM_PROMPT
-    assert "Security Risk" in VERIFIER_SYSTEM_PROMPT
-    assert "Technical/Performance Risk" in VERIFIER_SYSTEM_PROMPT
+    # taxonomy v2: the checker carries the shared domain and category definitions, no secondary categories
+    assert "Technical Risks" in VERIFIER_SYSTEM_PROMPT
+    assert "There are no secondary categories" in VERIFIER_SYSTEM_PROMPT
     assert "hallucination" in VERIFIER_SYSTEM_PROMPT
 
 

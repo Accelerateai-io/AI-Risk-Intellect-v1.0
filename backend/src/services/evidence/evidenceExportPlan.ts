@@ -10,6 +10,7 @@
  * - A record that was exported and no longer qualifies gets a retraction version.
  */
 import type { RiskDto } from "../risks/riskDto.js";
+import { contractErrors } from "./evidenceContract.js";
 import {
   crossingDecision,
   RETRACTION_REASON_REPROCESSED,
@@ -88,8 +89,24 @@ export function planRecord(
   last: EvidenceRecordV1 | null,
   publishedAt: string,
 ): PlanStep {
-  const decision = crossingDecision(latest.dto);
+  let decision = crossingDecision(latest.dto);
   const version = last ? last.version + 1 : 1;
+
+  if (decision.crosses) {
+    const record = toEvidenceRecord(latest.dto, {
+      recordId,
+      version,
+      publishedAt,
+      documentHash: latest.documentHash,
+      retrievedAt: latest.retrievedAt,
+    });
+    // Same contract AI-Q applies on arrival: a record AI-Q would refuse is not exported
+    // (the checkpoint is assigned later, so it is filled in here only for the check).
+    const contract = contractErrors({ ...record, checkpoint: 1 });
+    if (contract.length) {
+      decision = { crosses: false, reason: `fails the export contract: ${contract.join("; ")}` };
+    }
+  }
 
   if (decision.crosses) {
     const record = toEvidenceRecord(latest.dto, {

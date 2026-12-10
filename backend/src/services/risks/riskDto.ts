@@ -41,6 +41,8 @@ export type HumanReviewInfo = {
   reviewedByUsername: string | null;
   reviewedAt: string | null;
   feedback: string | null;
+  /** When someone last edited the record's content (Edit form), if ever. */
+  lastEditedAt?: string | null;
 };
 
 export type CatalogRiskMatchDto = {
@@ -74,7 +76,37 @@ export type AssessmentCheckDto = {
   quote: string;
 };
 
+export type PickerDecisionDto = {
+  line: string;
+  decidedBy: string;
+  pickedRiskId: string;
+  riskTitle: string;
+  agreement: string;
+  decidingFact: string;
+  quote: string;
+  reasons: string[];
+  catalogueTag: string;
+  articleTag: string;
+  domain: string;
+  rules: string;
+  costUsd: number | null;
+  /** Model cost per picker step (readers, judges, checks), for cost tuning. */
+  costByStep: Record<string, number> | null;
+  /** Catalogue risk a reviewer set in Edit; when set, it is the risk sent to AI-Q. */
+  reviewerRiskId: string;
+  /** Use case / decision / data / jurisdiction tags in AI-Q's own vocabulary (only what the article states). */
+  aiqTags: {
+    useCaseTypes: string[];
+    decisionDomains: string[];
+    dataClasses: string[];
+    jurisdictions: string[];
+    affectedGroups: string[];
+    unknown: string[];
+  } | null;
+};
+
 export type FactsV2AssessmentDto = {
+  picker: PickerDecisionDto | null;
   pipelineVersion: string;
   groundingScore: number | null;
   confidence: string | null;
@@ -410,6 +442,7 @@ function parseHumanReview(ext: ExtractionJson): HumanReviewInfo {
       str(ext.classified_at) ||
       null,
     feedback: str(ext.review_feedback) || null,
+    lastEditedAt: str((ext as Record<string, unknown>).last_edited_at) || null,
   };
 }
 
@@ -475,11 +508,79 @@ export function catalogSuggestionExplanation(
     : "No catalog entry describes this risk, so the catalog match is shown as a suggestion.";
 }
 
+function mapAiqTags(raw: unknown): PickerDecisionDto["aiqTags"] {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const t = raw as Record<string, unknown>;
+  if (t.error) return null;
+  const list = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x.trim() !== "").map((x) => x.trim()) : []);
+  return {
+    useCaseTypes: list(t.use_case_types),
+    decisionDomains: list(t.decision_domains),
+    dataClasses: list(t.data_classes),
+    jurisdictions: list(t.jurisdictions),
+    affectedGroups: list(t.affected_groups),
+    unknown: list(t.unknown),
+  };
+}
+
+/** Our v9 picker's decision for the detail page (AIRI_PICKER=v9 builds only). Read-only. */
+export function mapPickerDecision(ext: ExtractionJson): PickerDecisionDto | null {
+  const p = (ext as Record<string, unknown>).picker_v9 as Record<string, unknown> | undefined;
+  if (!p) return null;
+  const s = (v: unknown) => (v == null ? "" : String(v));
+  const picked = s(p.picked_risk_id);
+  const reasons = Array.isArray(p.review_reasons) ? p.review_reasons.map(String) : [];
+  const published = s((ext as Record<string, unknown>).publication_status) === "published";
+  const why = s((ext as Record<string, unknown>).decision_reason);
+  let line: string;
+  let decidedBy: string;
+  if (!picked && reasons.length) {
+    // the agents did not agree (domain or risk); held for a person with the reason
+    line = `Held: ${reasons[0]}`;
+    decidedBy = "Picker";
+  } else if (!picked || picked === "NONE") {
+    line = "Held: the picker found no AI risk in this article";
+    decidedBy = "Picker";
+  } else if (s(p.decision) !== "AUTO") {
+    line = `Held: ${reasons[0] ?? "the picker was not confident"}`;
+    decidedBy = "Picker";
+  } else if (published) {
+    line = "Published: the picker and the record checks agree";
+    decidedBy = "Picker + record checks";
+  } else if (why === "PICKER_HOLD") {
+    line = "Would publish (shadow mode): the picker is confident; waiting for a person to approve";
+    decidedBy = "Shadow mode";
+  } else {
+    line = `Held by a record check (${why || "check failed"}): the risk pick is fine, the record text needs review`;
+    decidedBy = "Record check";
+  }
+  const cost = Number(p.cost_usd);
+  return {
+    line,
+    decidedBy,
+    pickedRiskId: picked,
+    riskTitle: s(p.risk_title),
+    agreement: s(p.agreement),
+    decidingFact: s(p.deciding_fact),
+    quote: s(p.quote),
+    reasons,
+    catalogueTag: s(p.catalogue_primary_risk || p.primary_risk),
+    articleTag: s(p.article_primary_risk),
+    domain: s(p.mit_domain),
+    rules: s(p.rules),
+    costUsd: Number.isFinite(cost) ? cost : null,
+    costByStep: p.cost_by_step && typeof p.cost_by_step === "object" && !Array.isArray(p.cost_by_step) ? (p.cost_by_step as Record<string, number>) : null,
+    reviewerRiskId: s((ext as Record<string, unknown>).reviewer_risk_id),
+    aiqTags: mapAiqTags(p.aiq_tags),
+  };
+}
+
 /** Facts-v2 assessment fields for the detail page. Does not change publication. */
 export function mapFactsV2Assessment(ext: ExtractionJson): FactsV2AssessmentDto | null {
   if (str(ext.pipeline_version) !== FACTS_V2_PIPELINE_VERSION) return null;
   const raw = (ext.verifier_checks ?? {}) as Record<string, unknown>;
   return {
+    picker: mapPickerDecision(ext),
     pipelineVersion: FACTS_V2_PIPELINE_VERSION,
     groundingScore: numOrNull(ext.grounding_score),
     confidence: strOrNull(ext.confidence),
