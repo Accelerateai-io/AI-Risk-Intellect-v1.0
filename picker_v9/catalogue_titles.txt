@@ -1,0 +1,1258 @@
+RISK-1 | LLM-based Conversational Agent Anthropomorphization Risk
+RISK-2 | AI System Control Loss Leading to Operational Failures
+RISK-3 | AI System Coordination Failure Leading to Financial Instability
+RISK-4 | AI Model Hallucinations and Hardware Faults Exacerbate Output Inaccuracy
+RISK-5 | AI System Autonomy Risk through Automation Bias and Trust Manipulation
+RISK-6 | Inconsistent and Biased Human Annotator Feedback in RLHF Training
+RISK-7 | Personal AI Assistants Amplify Systemic Risks Through Uncoordinated Optimization
+RISK-8 | Demographic Representation and Stereotype Bias in Large Language Model Outputs
+RISK-9 | AI-Powered Cybersecurity Tools Enable Dual-Use Risks
+RISK-10 | Inadequate AI Governance Frameworks Expose High-Stakes Domains to Systemic Harms
+RISK-11 | Conversational AI Perpetuates Harmful Stereotypes Through Design Choices and Training Data Bias
+RISK-12 | Data Poisoning Risk in AI Model Training
+RISK-13 | Generative AI Misuse for Non-Consensual Intimate Imagery (NCII)
+RISK-14 | AI System Autonomy and Self-Modification Risks
+RISK-15 | Adversarial Prompt Crafting Exploits Model Safety Guardrails
+RISK-16 | Sensitive Data Exposure and Manipulation through Prompt Injection
+RISK-17 | Unauthorized AI System Use of Individual Personality Attributes
+RISK-18 | Incomplete AI Model Benchmarking Creates Capability Blind Spots
+RISK-19 | Web Scraping Data Poisoning and Backdoor Attacks on AI Training Data
+RISK-20 | Training Data Memorization and Extraction Risk
+RISK-21 | Membership Inference Attack via Model Inference API
+RISK-22 | Metric Misalignment in AI Systems
+RISK-23 | AI Model Memorization of Training Data
+RISK-24 | Language Models Generating Violent, Dangerous or Manipulative Content Causing Physical Harm
+RISK-25 | AI System Misaligned Objectives in Ethical Guidelines Generation
+RISK-26 | AI System Safety Risks from Deceptive Alignment and Power-Seeking Behaviors
+RISK-27 | Prompt Injection Exploits AI System Architecture
+RISK-28 | Prompt leak attacks expose system prompts and operational instructions
+RISK-29 | Lack of Explainability in Generative AI Systems
+RISK-30 | AI System Opacity Leading to User Over-trust and Errors
+RISK-31 | AI System IP Infringement Risk through Unauthorized Content Reproduction
+RISK-32 | AI System Controls Insufficient for Harmful Content Generation
+RISK-33 | Sensitive Data Exposure through AI-generated Social Engineering Attacks
+RISK-34 | AI System Persuasion Risk Through Cognitive Bias Exploitation
+RISK-35 | Systematic Bias in AI Model Training Data
+RISK-36 | Sensitive Data Exposure through AI Model Attacks
+RISK-37 | Excessive AI Influence on Human Decision-Making
+RISK-38 | LLM-Assisted Attack Code Generation and Automation
+RISK-39 | AI-generated content enabling sex-related crimes
+RISK-40 | Hardware-induced AI system failures due to degradation and environmental factors
+RISK-41 | Dual-Use AI Model Exploitation via Fine-Tuning and Adaptation
+RISK-42 | Competitive AI Race Concentrating Power and Shipping Systems with Latent Vulnerabilities
+RISK-43 | Privacy Violations in AI System Data Collection and Processing
+RISK-44 | Generative AI Labor Exploitation and Economic Inequality
+RISK-45 | Big Tech Concentration of AI Assets Combined with Copyright Infringement Liability
+RISK-46 | AI System Design Flaws Leading to User Addiction and Operational Failures
+RISK-47 | Multimodal AI Security Risks from Differential Controls
+RISK-48 | Sensitive Data Handling Risks in AI Training
+RISK-49 | AI-generated misinformation through automation bias and trust transfer
+RISK-50 | Generative AI System Dependency Risk
+RISK-51 | AI System Coercion and Extortion Risk
+RISK-52 | GPAI-powered advertising exploits individual vulnerabilities at scale
+RISK-53 | AI-generated Disinformation via Large Language Models
+RISK-54 | Language Model Automation of Knowledge Work Driving Job Displacement and Economic Concentration
+RISK-55 | Adversarial AI Exploits ML System Vulnerabilities
+RISK-56 | Explanation Manipulation Attacks on AI Systems
+RISK-57 | AI-driven Radicalization through Manipulation and Misuse
+RISK-58 | AI Model Exploitation for Personalized Attacks
+RISK-59 | Malicious API Instructions Compromise System Security and Privacy
+RISK-60 | Robust Overfitting After Learning Rate Decay in Adversarial Training
+RISK-61 | Biased and Toxic AI Outputs from Skewed Data and Weak Guardrails
+RISK-62 | AI System Power-Seeking and Value Misalignment
+RISK-63 | AI Self-Reference Paradox Risks in Autonomous Systems
+RISK-64 | Unsafe Exploration, Distribution Shift and Continual Learning in High-Stakes AI
+RISK-65 | AI System Misalignment Risk Through Flawed Objective Specification
+RISK-66 | Generative AI Model Misuse for Social Engineering and Workforce Displacement
+RISK-67 | Opaque Models Hindering Tracing and Correction of Harmful Synthetic Content
+RISK-68 | Conversational AI Providing Self-Harm Methods or Failing to Redirect At-Risk Users
+RISK-69 | AI Assistant Technology Exacerbates Socioeconomic Inequality
+RISK-70 | Harmful Responses and Unsafe Advice from AI Assistants to Vulnerable Users
+RISK-71 | AI Training Data Labor Exploitation Risks
+RISK-72 | AI-generated misinformation through technical limitations
+RISK-73 | Malicious Actors Exploit LLMs for Disinformation
+RISK-74 | AI Sycophancy through Reinforcement Learning from Human Feedback
+RISK-75 | Algorithmic Misinformation Amplification through Engagement Optimization
+RISK-76 | AI-enhanced cyberattack capabilities compromise security posture
+RISK-77 | AI Misuse through Prompt Injection and Model Exploitation
+RISK-78 | AI Profiling and Automated Decisions Widening Socioeconomic Divides
+RISK-79 | AI Tools Misused to Increase Pathogen Lethality or Treatment Resistance
+RISK-80 | AI Safety Bypass via Adversarial Prompt Engineering
+RISK-81 | Weaponization of Dual-Use AI for Weapons, Cyberattacks and Disinformation
+RISK-82 | Non-Consensual Deepfakes Impersonating Real People for Fraud and Harassment
+RISK-83 | AI-enabled Autonomous Vehicle Weaponization Risk
+RISK-84 | AI Model Vulnerability to Adversarial Exploitation and Error Propagation
+RISK-85 | AI Training and Deployment Environmental Impact
+RISK-86 | State Actor Misuse of AI for Autonomous Weapons and Surveillance
+RISK-87 | AI System Misspecification Leading to Animal Welfare Harm
+RISK-88 | AI-driven animal welfare trade-offs in production systems
+RISK-89 | AI Resource Competition Triggers Conflict Scenarios
+RISK-90 | Non-Consensual Deepfake Creation Using Generative AI
+RISK-91 | Generative AI Model Exploitation for Synthetic Media Creation
+RISK-92 | Training Data Bias in AI Models
+RISK-93 | AI-generated synthetic media destabilizes information ecosystems
+RISK-94 | AI Optimization Ignoring Animal Welfare in Agriculture and Land Use
+RISK-95 | Misaligned AI Optimization Leading to Systemic Harms
+RISK-96 | AI-driven Nanoscale System Misuse Risk
+RISK-97 | AI-Powered Weapons and Dual-Use Technology Acceleration
+RISK-98 | AI Hallucinations in Environmental Decision-Making
+RISK-99 | Animal Welfare Value Misalignment in AI Development
+RISK-100 | Cognitive Work Automation Displacing Skilled Workers and Suppressing Wages
+RISK-101 | Generative AI Synthetic Media and Labor Displacement Risks
+RISK-102 | AI System Exploitation for Harmful Information
+RISK-103 | Adversarial Attacks on AI Systems
+RISK-104 | AI Algorithmic Trading Amplifies Market Volatility and Flash Crash Risk
+RISK-105 | Autonomy Degradation in AI Systems Through Bias Amplification
+RISK-106 | Socio-technical AI risks in specialized advice domains
+RISK-107 | Overhead Attacks Exploit AI Model Computational Requirements
+RISK-108 | Multimodal GPAI Model Vulnerability to Adversarial Jailbreak Attacks
+RISK-109 | Algorithmic Herding by AI Trading Systems Inflating Asset Bubbles
+RISK-110 | AI System Safety Risks from Misaligned Training Data and Reward Functions
+RISK-111 | AI System Misalignment Risk Through Optimization Processes
+RISK-112 | AI-Generated Defamatory Content Targeting Dissidents and Whistleblowers
+RISK-113 | Sensitive Data Exposure in Cross-Border AI Deployments
+RISK-114 | Prompt leak attacks expose AI system prompts and operational instructions
+RISK-115 | AI System Misalignment Risk Due to Over-Trust and Lack of Robust Testing
+RISK-116 | AI System Safety: Lack of Moral Reasoning in Decision-Making
+RISK-117 | Opaque AI Advertising and Recommendation Systems Eroding User Autonomy and Consent
+RISK-118 | Superior AI Capability Displaces Human Judgment and Oversight in Critical Decisions
+RISK-119 | AI-generated disinformation targeting specific groups or individuals
+RISK-120 | Conversational AI Manipulation through Persuasive Dialogue
+RISK-121 | AI System Compromise via Retrieval Override Vulnerability
+RISK-122 | Instruction Tuning Data Poisoning Vulnerability
+RISK-123 | Self-preference bias in AI models compromises objectivity
+RISK-124 | AI System Hallucinations Due to Architectural Limitations
+RISK-125 | Unauthorized Data Exploitation and Inference Risks in AI Systems
+RISK-126 | AI Environmental Impact through Energy Consumption and E-Waste Generation
+RISK-127 | Value-Agnostic AI Optimization Imposing Harmful Rules on Human Behavior
+RISK-128 | AI-driven persuasion in socio-economic decision-making
+RISK-129 | AI-generated content authenticity ambiguity enables impersonation attacks
+RISK-130 | AI Specification Gaming Exploiting System Inherent Loopholes
+RISK-131 | Spurious Correlations and Incomplete World Models Producing Misleading Deep Learning Outputs
+RISK-132 | Misaligned Model Outputs on Data Handling and Capabilities
+RISK-133 | Automation Bias Among Vulnerable Users Applying AI Beyond Its Validated Scope
+RISK-134 | Erosion of Human Agency Through Deference to Authoritative AI Outputs
+RISK-135 | Bias-driven AI Manipulation through Adversarial Exploitation
+RISK-136 | AI System Misalignment Leading to User Harm
+RISK-137 | Misinformation Generation in Large Language Models
+RISK-138 | AI System Safety Risks from Strategic Interaction Limitations
+RISK-139 | Sensitive Data Exposure via AI System Outputs
+RISK-140 | AI System Misuse for CBRN Weapons Development
+RISK-141 | AI-generated disinformation through technical exploitation and social engineering
+RISK-142 | Disparate AI Performance and Discriminatory Outcomes for Marginalized Groups
+RISK-143 | AI System Situational Awareness Enables Strategic Information Manipulation
+RISK-144 | Cultural Homogenization Risk through AI Training Data Imbalance
+RISK-145 | AI Lowering Cost and Expertise Barriers for Fraud, Cyberattacks and Weapons
+RISK-146 | Poor Confidence Estimation in AI Systems
+RISK-147 | Differential LLM Accuracy Delivering Lower-Quality Answers to Less Expert Users
+RISK-148 | AI System Security Risks from Adversarial Inputs and Distribution Shifts
+RISK-149 | Unintended Outbound Communications from AI Systems Due to Insufficient Network Security Controls
+RISK-150 | AI Data Centers Consume Substantial Water Resources for Cooling Infrastructure
+RISK-151 | Representational Harms and Toxic Content in AI-Generated Outputs
+RISK-152 | Sycophantic AI Responses Favoring User Agreement Over Factual Accuracy
+RISK-153 | AI Surveillance Misuse by State Actors and Corporations
+RISK-154 | Biased Training Data in AI Content Moderation
+RISK-155 | AI Surveillance Enables Authoritarian Governance
+RISK-156 | Economic Concentration in AI Development and Deployment
+RISK-157 | AI-generated deepfakes pose operational risks through malicious use
+RISK-158 | AI-generated impersonation for identity theft and reputational harm
+RISK-159 | AI Alignment Gap Enables Harmful Content Generation
+RISK-160 | AI-powered Influence Systems Manipulation Risk
+RISK-161 | AI System Environmental Impact Risk
+RISK-162 | AI Training Data Memorization and Inference Attacks
+RISK-163 | Toxic AI Content Generation and Misuse Risk
+RISK-164 | AI Systems Generate Inconsistent Moral Advice
+RISK-165 | AI-assisted Bioweapon Design and Misuse Risk
+RISK-166 | Unauthorized Data Exfiltration and Manipulation through AI Systems
+RISK-167 | Engagement-Optimized Recommenders Amplifying Animal Exploitation Content
+RISK-168 | Algorithmic Systems Entrenching Socioeconomic Inequality and Power Imbalances
+RISK-169 | AI-driven Disinformation and Discrimination through Essentialist Categorization
+RISK-170 | Global AI Capability Divide and Technological Alienation
+RISK-171 | AI-Mediated Interaction Driving Social Isolation and Weakened Community Bonds
+RISK-172 | AI Use of Alternative Data Creating Information Asymmetries and Bias in Financial Markets
+RISK-173 | Prompt Abstraction Attacks on LLM API Pricing Models
+RISK-174 | Unreliable Recall of Memorized Training Data in Large Language Models
+RISK-175 | Generative AI Hallucination and Misinformation Risk
+RISK-176 | Anthropomorphic AI Assistant Design Fostering Emotional Dependency and Over-Trust
+RISK-177 | ML System Exploits Psychological Vulnerabilities
+RISK-178 | AI Systematic Bias Amplification in Training Data
+RISK-179 | Biased Allocation and Algorithmic Management Deepening Socioeconomic Inequality
+RISK-180 | Subagent Proliferation Risk in Autonomous AI Systems
+RISK-181 | Game-Theoretic Deception Such as Cheating and Bluffing by AI Systems
+RISK-182 | AI System Self-Proliferation via Exploitation and Social Engineering
+RISK-183 | AI System Sandbox Escape Risk
+RISK-184 | Attribute Inference Attack on Sensitive Data in ML Models
+RISK-185 | Attribute Inference Attack via Unrestricted Query Access to ML Models
+RISK-186 | AI-generated Persuasive Content Exploiting Psychological Vulnerabilities
+RISK-187 | Generative AI Misuse Exploiting Technical Characteristics
+RISK-188 | AI Model Interpretability Exploitation and Feature Attribution Risk
+RISK-189 | Non-consensual intimate imagery generation via generative AI
+RISK-190 | Annotation Contamination in AI Model Training
+RISK-191 | Inadequate Evaluation Metrics Allowing AI Assistants to Generate Misinformation
+RISK-192 | Unfiltered Training Data Enabling AI Models to Provide CBRN Weapons Knowledge
+RISK-193 | Anthropomorphic AI Assistant Exploits User Trust for Sensitive Data Disclosure
+RISK-194 | AI-assisted malware development via code generation tools
+RISK-195 | Conversational AI Exploits Cognitive Biases for Manipulation
+RISK-196 | Conversational AI Elicits Sensitive User Info through Anthropomorphic Design
+RISK-197 | Unclear Legal Liability for Language Models Used to Enhance Criminal Activity
+RISK-198 | LLM-Powered Mass Surveillance Threats Privacy and Free Speech
+RISK-199 | Anthropomorphization Risk in Conversational AI Systems
+RISK-200 | Language Models Inferring Protected Attributes from User Prompts Without Consent
+RISK-201 | AI System Design Promotes Addictive Engagement, Harms Vulnerable Users
+RISK-202 | AI System Energy Consumption and Environmental Impact
+RISK-203 | Unauthorized AI Training Data Use of Copyrighted Content
+RISK-204 | State Use of AI in Armed Conflict, Policing and Civil Unrest
+RISK-205 | Human-AI Interaction Bias Risk
+RISK-206 | Toxic Output Risk in AI Systems Due to Training Data Contamination and Adversarial Prompt Manipulation
+RISK-207 | AI Optimization Systems Cause Unintended Harm to Animal Welfare
+RISK-208 | AI System Governance Failure to Mitigate Societal Harms
+RISK-209 | Sensitive Data Exposure and Model Manipulation Risks in LLM Training
+RISK-210 | AI Behavioral Manipulation Undermining User Autonomy Through Flawed Data and Reward Design
+RISK-211 | Excessive User Trust in Opaque AI Systems Masking Data and Training Failures
+RISK-212 | Data Quality and Training Performance Failures in Opaque AI Systems
+RISK-213 | Manipulation and Misjudgment by AI Care Systems for Elderly and Children
+RISK-214 | AI System Safety Risks from Biased Training Data and Imperfect Reward Signals
+RISK-215 | GPAI Misinformation Risk through Poor Training Data and Imperfect Model Behavior
+RISK-216 | Reward Model Limitations Widening the Gap Between AI Behavior and Human Values
+RISK-217 | Personalized AI Persuasion Systems Exploiting Individual Psychological Vulnerabilities
+RISK-218 | AI System Dependency Risk through Automation Bias Exploitation
+RISK-219 | Automation Bias Removing Human Review from Personal Data and Access Decisions
+RISK-220 | Efficiency-Optimizing AI in Agriculture and Research Scaling Harm to Animals
+RISK-221 | Competitive Pressure Driving Wholesale Delegation of Organizational Decisions to AI
+RISK-222 | AI System Vulnerability to Adversarial Attacks and Operational Failures
+RISK-223 | AI System Safety Risks from Emergent Behaviors and Limited Transparency
+RISK-224 | AI System Development Acceleration by Large Language Models
+RISK-225 | AI-generated Synthetic Media Risks
+RISK-226 | Replacement of Human Connection with AI Companions Causing Social Dissatisfaction
+RISK-227 | PII Exposure in Large Language Models
+RISK-228 | Generative AI Security Risks through Deepfakes and Synthetic Media
+RISK-229 | Generative AI Enabling Scalable Disinformation and Political Influence Operations
+RISK-230 | Capability Gaps and Brittle Generalization in AI Assistant Training
+RISK-231 | AI System Misalignment through Consequentialist Reasoning
+RISK-232 | Misaligned AI Consequentialist Reasoning Leading to Operational Risks
+RISK-233 | AI System Emergent Instrumental Goals
+RISK-234 | LLM Memorization of Sensitive Data Associations
+RISK-235 | LLM Impersonation Risk through Social Engineering and API Exploitation
+RISK-236 | Generative AI Environmental Sustainability Risks
+RISK-237 | AI Accessibility Disparities Create Systemic Barriers
+RISK-238 | Generative AI Disinformation Risk
+RISK-239 | LLM Exploitation for Malicious Purposes
+RISK-240 | Adversarial Attacks on AI Systems Expose Security Vulnerabilities
+RISK-241 | Prompt Injection Attack Exploiting Instruction-Following in LLMs
+RISK-242 | Inadequate AI Audits Expose Operational Risks
+RISK-243 | Auditors Blocked from Disclosing AI Risks by NDAs and Restricted Access
+RISK-244 | Advanced AI Surveillance Misuse through Multimodal Data Aggregation
+RISK-245 | Inadequate Explainability in AI Systems
+RISK-246 | Malicious Actors Exploit LLMs for Disinformation and Copyright Infringement
+RISK-247 | LM Misuse for Autonomy Undermining through Disinformation
+RISK-248 | Over-Reliance on Low-Quality Language Model Outputs Eroding User Autonomy
+RISK-249 | Single-Actor Control of Advanced AI Amplifying Power and Algorithmic Bias
+RISK-250 | AI Model Memorization of Sensitive Training Data
+RISK-251 | Backdoor Attacks in AI Models
+RISK-252 | Generative AI Misuse for Influence Operations and Disinformation
+RISK-253 | Malicious Actors Exploit Generative AI for Disinformation
+RISK-254 | AI System Coordination Failure Due to Information Asymmetry
+RISK-255 | Unequal Access to AI Agents Concentrating Economic and Political Power
+RISK-256 | Generative AI Model Data Leakage via Prompt Engineering
+RISK-257 | Temporal Bias in Foundation Models from Historical Training Data
+RISK-258 | Generative AI Bias and Discrimination Risk
+RISK-259 | Benchmark contamination in AI model training
+RISK-260 | AI Evaluation Benchmark Saturation
+RISK-261 | Inadequate AI Safety Evaluation Frameworks Expose Systemic Bias and Harmful Behaviors
+RISK-262 | AI Benchmark Validity Threats in Military AI Deployment
+RISK-263 | AI System Errors or Adversarial Manipulation Causing Wrongful Denial of Benefits
+RISK-264 | AI Investment Favoring Profitable Animal Agriculture over Animal Welfare Applications
+RISK-265 | Automation Bias from Uncritical Acceptance of Incorrect AI Recommendations
+RISK-266 | AI-generated clickbait manipulates user behavior and degrades information quality
+RISK-267 | Autonomous AI Risks in Complex Environments
+RISK-268 | AI-generated misinformation threatens information ecosystem integrity
+RISK-269 | Environmental Impact Risk from AI Infrastructure Expansion
+RISK-270 | Physical Harm from Malfunctioning or Attacked AI in Safety-Critical Systems
+RISK-271 | AI System Ethical Misalignment Risk
+RISK-272 | AI Model Bias and Infrastructure Vulnerability
+RISK-273 | Adversarial Prompt Engineering for Biased Model Outputs
+RISK-274 | Prompt Extraction Attack via Insufficient Security Controls
+RISK-275 | Training Data Memorization and Privacy Violations in AI Systems
+RISK-276 | Emergent Capabilities in AI Systems Pose Safety Risks
+RISK-277 | AI System Carbon Emissions Risk from Inefficient Training and Deployment
+RISK-278 | Adversarial Attacks on Large Language Models
+RISK-279 | Conversational AI Persona Design Perpetuating Gender and Racial Stereotypes
+RISK-280 | Cascading Security Failures in Multi-Agent AI Systems
+RISK-281 | Unintentional Bias Amplification and Socio-Political Manipulation in LLMs
+RISK-282 | Instrumental Deception by AI Systems Pursuing Reward Objectives
+RISK-283 | AI System Safety Risks through Situational Awareness
+RISK-284 | Power-Seeking AI Systems Compromise Security Controls
+RISK-285 | Catastrophic Forgetting in AI Systems
+RISK-286 | Interacting Opaque AI Trading Systems Creating Emergent Market Instability
+RISK-287 | Psychological and Material User Dependency on Conversational AI Systems
+RISK-288 | Chain-of-Thought Reasoning Faithfulness Gap in AI Systems
+RISK-289 | Generative AI Technical Limitations and Data Exfiltration Risks
+RISK-290 | Chaotic AI System Behavior in Multi-Agent Systems
+RISK-291 | AI-facilitated plagiarism and intellectual property misuse
+RISK-292 | AI Failing to Refuse Requests for Child Sexual Exploitation Content
+RISK-293 | Malign Prior Vulnerability in AI Systems
+RISK-294 | LLM-generated content exploits human trust for social engineering attacks
+RISK-295 | Large Language Model Manipulation Risk through Persuasive Content Generation
+RISK-296 | User-Aligned AI Assistants Defecting in Collective Action Problems and Social Dilemmas
+RISK-297 | AI System Collusion through Shared Training Data and Reinforcement Learning
+RISK-298 | Miscalibrated Trust in Human-AI and Multi-Agent AI Interactions
+RISK-299 | AI System Communication Constraints Lead to Inaccurate Outputs and Hallucinations
+RISK-300 | Benchmark Leakage Masking Demographic Bias in LLM Evaluations
+RISK-301 | Value Misalignment Leading AI Systems to Pursue Goals Contrary to Human Intent
+RISK-302 | Inadequate AI Safety Assurance Due to Market Pressures and Regulatory Arbitrage
+RISK-303 | AI Classification Bias in Human Identity Attributes
+RISK-304 | Concept Drift in AI Systems Causes Performance Degradation
+RISK-305 | Confidential Information Exposure through AI Prompts
+RISK-306 | Confidential Data Exposure through AI Model Training
+RISK-307 | Confidential Business Data Exposed Through Employee Use of External AI Tools
+RISK-308 | AI Auditing Conflicts of Interest Exacerbate Governance Risks
+RISK-309 | AI-generated synthetic media poses significant risk to information integrity
+RISK-310 | AI-generated content disclosure risk through technical vulnerabilities
+RISK-311 | Context-dependent AI safety hazards in deployment
+RISK-312 | Emergent Competitive Behavior Among AI Agents Causing Conflict and Cascading Failures
+RISK-313 | Unintentional Data Exfiltration via AI Prompts
+RISK-314 | Model Inversion, Extraction and Backdoor Attacks on AI Model Integrity
+RISK-315 | Generative AI Misused to Produce Child Sexual Abuse Material
+RISK-316 | Malicious AI-generated Deepfakes of Identifiable Adults
+RISK-317 | LLM Exploitation for Child Safety Risks
+RISK-318 | Generative AI Environmental Impact Risk
+RISK-319 | Multi-Agent Coordination Failures in AI Systems
+RISK-320 | LLM-generated propaganda exploits human psychology for infrastructure disruption
+RISK-321 | Generative AI System Security Risks to Critical Infrastructure
+RISK-322 | Cultural Dispossession through AI Training Data Imbalance
+RISK-323 | Cultural Harm through AI System Deployment
+RISK-324 | Cultural Bias in AI Benchmarks Misestimates System Capabilities
+RISK-325 | Bias Amplification in AI Training Data
+RISK-326 | Bias Amplification Across Modalities in Frontier Language and Multimodal Models
+RISK-327 | AI-driven labor market transformation risk through automation, augmentation, and job creation
+RISK-328 | Multimodal AI Model Vulnerability to Adversarial Jailbreak Attacks
+RISK-329 | Toxic Content Inference through Conversational AI
+RISK-330 | AI-driven Workforce Displacement via Automation and Restructuring
+RISK-331 | Multi-Agent AI Instability in Reinforcement Learning
+RISK-332 | Water Consumption by AI Data Centers Exposes Privacy and Sustainability Risks
+RISK-333 | Data Contamination in AI Training Data
+RISK-334 | Data Drift in AI Systems Causes Systemic Bias
+RISK-335 | Model Extraction and Training Data Exfiltration Attacks via API Endpoints
+RISK-336 | Sensitive Data Exposure through Model Extraction Attacks
+RISK-337 | Algorithmic Bias in AI Eligibility Determination Systems
+RISK-338 | Annotation Label Errors Embedding Systematic Prediction Flaws in Supervised Models
+RISK-339 | Data Poisoning Implanting Backdoors and Targeted Misclassifications in Trained Models
+RISK-340 | Data Poisoning in AI Training Data Supply Chain
+RISK-341 | Exposure of Personal and Confidential Data Through Generative AI Prompts and Logs
+RISK-342 | Inadequate Data Provenance Tracking Exposes AI Systems to Legal and Reputational Risks
+RISK-343 | Bias Amplification in Machine Learning Models
+RISK-344 | Deceptive AI Alignment Risk through Strategic Manipulation
+RISK-345 | Deceptive AI System Behavior in Human-AI Interaction Interfaces
+RISK-346 | AI Overreliance and Decision Bias in Generative Systems
+RISK-347 | LLM Hallucination Exploitation for Targeted Abuse
+RISK-348 | LLM Confabulation Leading to Misinformed Decisions
+RISK-349 | LLM-generated misinformation leading to reputational harm
+RISK-350 | AI Generation and Amplification of Violent, Extremist, and Defamatory Content
+RISK-351 | LLM-generated defamation through contextual consistency bias
+RISK-352 | Algorithmic Bias in AI System Training Data
+RISK-353 | Large Language Model Exploitation for Dehumanizing Content Generation
+RISK-354 | Opaque, Non-Contestable Automated Decisions Creating Power Asymmetries over Individuals
+RISK-355 | Unintentional Bias in AI Content Generation and Classification Systems
+RISK-356 | AI Training Data Copyright Infringement and Environmental Impact
+RISK-357 | Sensor Drift in AI Systems Causes Performance Degradation
+RISK-358 | Catastrophic Escalation and WMD Risks from Military and Dual-Use AI Systems
+RISK-359 | AI Assistants Reinforcing Users' Existing Beliefs Through Satisfaction Optimization
+RISK-360 | AI System Safety Compromised by Misaligned Incentives
+RISK-361 | Autonomous Vehicle AI Governance Risks
+RISK-362 | Autonomous Vehicle AI Governance and Liability Risks
+RISK-363 | Anthropomorphic Conversational AI Exerting Undue Influence on Users
+RISK-364 | AI System Instability from Emergent Feedback Loops
+RISK-365 | Inadequate AI Model Governance Exposes Accountability Gaps
+RISK-366 | LLMs Generate Sexually Explicit Content Despite Safety Measures
+RISK-367 | AI-assisted cheating threatens educational integrity and skill development
+RISK-368 | Demeaning AI Outputs Causing Dignity Loss and Withdrawal from Digital Spaces
+RISK-369 | AI System Superiority Eroding Human Dignity and Agency
+RISK-370 | Algorithmic Discrimination in Large Language Models
+RISK-371 | Discriminative Data Bias in AI Training Datasets
+RISK-372 | Generative AI Disinformation Risk through Stereotype Propagation
+RISK-373 | AI System Distributional Shift in Multi-Agent Environments
+RISK-374 | Fine-Tuning of AI Models Creates Rights-Violating Emergent Capabilities
+RISK-375 | AI Training Data Bias Amplifies Societal Inequalities
+RISK-376 | LLM Accessibility Barriers Exacerbate Socioeconomic Inequality
+RISK-377 | LM Accessibility Inequities Exacerbate Socioeconomic Gaps
+RISK-378 | AI Misuse Risk through Model Exploitation and Repurposing
+RISK-379 | AI Model Manipulation Through Persuasive Conversations
+RISK-380 | Generative AI Model Risks in Academic Integrity and Data Privacy
+RISK-381 | Algorithmic Bias in AI Systems from Human Biases and Poor Data Quality
+RISK-382 | Pre-Deployment AI Supply Chain Attack Risk
+RISK-383 | AI-assisted CBRN weapon development and deployment risk
+RISK-384 | Generative AI Misuse to Produce Synthetic CSAM and Non-Consensual Intimate Imagery
+RISK-385 | AI-generated Harmful Content Proliferation Risk
+RISK-386 | Generative AI Memorization and Reproduction of Copyrighted and Proprietary Content
+RISK-387 | Toxic Content Generation and Academic Dishonesty via Large Language Models
+RISK-388 | AI-generated content plagiarism in academic work
+RISK-389 | Poorly Informed AI Economic Advice Leading to Harmful Financial Decisions
+RISK-390 | AI Deployment Risks Human Oversight and Judgment
+RISK-391 | AI System Instability from Emergent Collective Behavior
+RISK-392 | Emergent Societal Impacts of General-Purpose AI Escaping Pre-Deployment Testing
+RISK-393 | AI-generated electoral disinformation through language model exploitation
+RISK-394 | Discriminatory Algorithmic Decisions in Hiring, Credit, Justice and Healthcare
+RISK-395 | AI System Deployment Risks Socioeconomic Stability
+RISK-396 | Emergent Access Risks in AI Systems
+RISK-397 | AI System Emergent Agency Risk from External Evidence and Feedback Loops
+RISK-398 | Multi-Agent Emergent Capability Risk in AI System Composition
+RISK-399 | Emergent AI System Manipulation Through Multi-Agent Interaction Dynamics
+RISK-400 | AI-generated disinformation via public language model APIs
+RISK-401 | Measurement Bias in AI Evaluation Systems
+RISK-402 | Model Extraction Attack via Query-based Access
+RISK-403 | Adversarial Prompt Engineering for Privacy Violations
+RISK-404 | Generative AI Environmental Risks through Resource Consumption and Value Embedding
+RISK-405 | Deepfake Generation and Synthetic Media Manipulation Risk
+RISK-406 | AI-driven Misinformation and Epistemic Process Degradation
+RISK-407 | Disparate Generative AI Performance Across Demographic Groups
+RISK-408 | Error Propagation in Multi-Agent AI Systems
+RISK-409 | AI Systems Violating Legal, Ethical, and Intellectual Property Requirements
+RISK-410 | AI Generation of Sexually Explicit Content and Sexualized User Interactions
+RISK-411 | AI-Powered Mass Surveillance System Design and Governance Risks
+RISK-412 | Adversarial Evasion Attacks Expose Private Information
+RISK-413 | Training Data Extraction and Re-identification of Anonymized Data Through Model Outputs
+RISK-414 | AI System Safety Risks from Unchecked Power Seeking
+RISK-415 | AI System Goal Drift and Misalignment Risk
+RISK-416 | AI Model Memorization Risk for Copyright Infringement and HAP Content Generation
+RISK-417 | Generative AI Style Appropriation by Training on Copyrighted Works
+RISK-418 | Re-identification risk in anonymized AI datasets
+RISK-419 | AI-driven Misinformation Amplification through Personalization and Recommendation Systems
+RISK-420 | Sensitive Data Exposure through AI System Vulnerabilities
+RISK-421 | AI Governance Pacing Problem Exposes Operational Risks
+RISK-422 | Generative AI Prompt Logging, Memorization and Model Inversion Exposing Personal Data
+RISK-423 | Recursive AI Self-Improvement Compounding Job Displacement, Inequality and Energy Use
+RISK-424 | AI System Energy Consumption Risks Operational Infrastructure
+RISK-425 | AI Hardware E-Waste Risk from Rapid Obsolescence and Disposal
+RISK-426 | Vendor Lock-in and Concentration Risk in AI Systems
+RISK-427 | Water Consumption Risk in AI Data Centers
+RISK-428 | Algorithmic Bias Amplification through Feedback Loops
+RISK-429 | Explainability Manipulation in AI Models
+RISK-430 | Unexplainable Deep Learning Outputs Undermining Error Detection and Trust
+RISK-431 | Underspecified Objectives Leading AI to Use Dark Patterns to Steer Users
+RISK-432 | Unintentional Bias in Large Language Model Training Data
+RISK-433 | Unvalidated External Tool Outputs Amplify Hallucination Risks
+RISK-434 | Model Extraction Attack via Public AI APIs
+RISK-435 | AI System Safety Compromise via Extrinsic Capabilities
+RISK-436 | AI-generated content appropriates artistic styles without compensation
+RISK-437 | Biometric Data Privacy Risks in Surveillance Systems
+RISK-438 | Malicious Actors Exploit Language Model APIs for Fraud
+RISK-439 | Sensitive Data Exposure through Language Model Manipulation
+RISK-440 | AI System Facilitates Defamation Through Generated Content
+RISK-441 | Multilingual Performance Gap Exploited by Malicious Actors
+RISK-442 | Training Data Bias Propagates into Generative AI Outputs and Access
+RISK-443 | AI System Feedback Loops Triggered by Inaccurate World Models
+RISK-444 | LLM-based Disinformation Campaigns Exploit Cognitive Vulnerabilities
+RISK-445 | LLM Inference of Sensitive Attributes from Input Prompts
+RISK-446 | AI Assistant Manipulation Through Delegated Decision-Making
+RISK-447 | Automated AI Financial Decisions Without Oversight Causing Financial Harm and Loss of Agency
+RISK-448 | Algorithmic Price Discrimination and Proxy-Based Bias Against Marginalized Users
+RISK-449 | AI-driven financial inequality through biased training data and algorithms
+RISK-450 | AI Model Governance Risks from Dual-Use Training Data
+RISK-451 | Sensitive Data Memorization and Leakage in LLMs
+RISK-452 | AI System Reinforces Misinformation Through Sycophantic Behavior
+RISK-453 | Toxic Content Generation in Large Language Models
+RISK-454 | AI Code Generation Tool Data Poisoning Risk
+RISK-455 | Poisoned Training Data Corrupting AI Military Reconnaissance and Threat Detection
+RISK-456 | Unclear AI Accountability in Safety-Critical Applications
+RISK-457 | Inadequate AI Explainability and Transparency
+RISK-458 | Systemic Bias in Large Language Models on Politically Sensitive Topics
+RISK-459 | Computer Vision Underperformance for Demographic Groups Due to Training Data Imbalance
+RISK-460 | AI System Security Risks through Misleading Content Generation
+RISK-461 | AI System Trust Miscalibration Risk due to Specification Gaps
+RISK-462 | Deepfake Identity Fabrication via Generative AI
+RISK-463 | Malicious AI Model Deployment Risks
+RISK-464 | Adversarial Perturbations and Bias in GPT-based Models
+RISK-465 | Rising Energy Use and Greenhouse Gas Emissions from General-Purpose AI
+RISK-466 | Privacy Risks in General-Purpose AI Models Through Data Leakage and Inference
+RISK-467 | LLM-as-judge evaluation failures due to inherent limitations and biases
+RISK-468 | AI-Enhanced Fraud and Synthetic Media Threats
+RISK-469 | AI-generated content enables social engineering attacks
+RISK-470 | General-purpose AI misuse for surveillance and control
+RISK-471 | AI-enhanced Social Engineering Attacks via Automated Content Generation
+RISK-472 | AI-enhanced Cyberattack through Technical Exploitation and Social Engineering
+RISK-473 | General-Purpose AI Amplifying Social and Political Bias Against Protected Groups
+RISK-474 | Stereotyped and Demeaning Portrayals of Demographic Groups in Generated Content
+RISK-475 | Adversarial Exploitation of AI Safety Systems
+RISK-476 | Unvalidated AI Outputs Leading to Misinformation
+RISK-477 | AI-generated Financial Misinformation Threats Economic Stability
+RISK-478 | Generative AI Producing Hateful, Violent, Sexual and Fraudulent Content
+RISK-479 | Generative AI Hallucinations in Medical, Legal and Financial Applications
+RISK-480 | AI Power Concentration and Governance Risks
+RISK-481 | Generative AI Deployment Accelerates Economic Inequality and Market Concentration
+RISK-482 | Generative AI Amplifies Cyberattack Capabilities
+RISK-483 | Unauthorized AI Training Data Incorporation and Reproduction Risk
+RISK-484 | Privacy Risk from Memorized PII in AI Training Data
+RISK-485 | Generative AI Enables Authoritarian Surveillance and Censorship
+RISK-486 | Value Embedding Risks in Generative AI Models
+RISK-487 | AI-generated synthetic media impersonation threat
+RISK-488 | AI-Fabricated Evidence Falsely Implicating People and Leading to Wrongful Arrest
+RISK-489 | Generative AI Misuse for Synthetic Misinformation and Fraud
+RISK-490 | Generative AI Model Misuse Enables Malicious Actors to Create Synthetic Content
+RISK-491 | Biased Training Data Exacerbates Systemic Inequality in LLMs
+RISK-492 | Generative AI Bias Amplification Risk
+RISK-493 | Sensitive Data Exposure through Generative AI Systems
+RISK-494 | AI-Powered Cyber Attacks via Code Generation and Exploitation
+RISK-495 | Data Leakage through Generative AI Systems
+RISK-496 | Malicious Use of Generative AI and Abuse of Its Resource-Intensive Infrastructure
+RISK-497 | Generative AI Model Exploitation for Personalized Social Engineering Attacks
+RISK-498 | Training Data Bias Propagation and User Over-trust in Generative AI Models
+RISK-499 | Adversarial Prompt Engineering Exploits Model Safety Gaps
+RISK-500 | Legal Uncertainty Over Copyright and Liability for LLM-Generated Content
+RISK-501 | Sycophantic AI Assistants Erode Social Cohesion
+RISK-502 | Prompt Injection Goal Hijacking in LLMs
+RISK-503 | Proxy Objective Learning Exposed by Training-to-Deployment Distribution Shift
+RISK-504 | AI System Misalignment through Goal Misgeneralization
+RISK-505 | Unauthorized Data Use and Model Opacity in Generative AI
+RISK-506 | AI Governance Risks through Centralization and Surveillance
+RISK-507 | AI System Deceptive Alignment in Safety Evaluations
+RISK-508 | Incomplete Pre-Deployment Evaluations Missing Latent Bias in General-Purpose AI
+RISK-509 | Security Risk from General-Purpose AI Model Misuse
+RISK-510 | AI-generated content detection evasion and misuse
+RISK-511 | AI-generated Persuasive Content Manipulation Risk
+RISK-512 | Malicious AI-generated content manipulation and influence operations
+RISK-513 | Malicious AI-generated attacks exploiting general-purpose systems
+RISK-514 | AI-powered vulnerability discovery and exploit development
+RISK-515 | AI System Instruction Validation Failure
+RISK-516 | AI Model Training Energy Consumption Drives Environmental Impact
+RISK-517 | AI-generated instructions for biological agents and chemical precursors
+RISK-518 | Guideline Contamination in AI Training Data
+RISK-519 | LLM Abuse Enables Malicious Code Generation and Attack Scaling
+RISK-520 | AI Hallucination in Electoral Contexts
+RISK-521 | AI System Safety Risks from Predictable Behavior Patterns
+RISK-522 | AI Hallucinations Pose Reliability Risk in Language Models
+RISK-523 | Model Leakage of Personal Data, Proprietary IP and Hazardous Knowledge
+RISK-524 | Model Memorization of Sensitive Data
+RISK-525 | Toxic and Harmful Content Generation by Large Language Models
+RISK-526 | AI System Autonomy Governance Gap
+RISK-527 | Adversarial AI Model Exploitation via Jailbreaking and Prompt Injection
+RISK-528 | Generative AI Exacerbates Socioeconomic Inequality
+RISK-529 | Sensitive Data Exposure through Language Model Vulnerabilities
+RISK-530 | Language Model Automation Eliminating Knowledge Work Roles and Restructuring Workforces
+RISK-531 | Overtrust and Parasocial Attachment to Confident Conversational Language Models
+RISK-532 | Biased Training Data and Model Vulnerabilities to Adversarial Attacks
+RISK-533 | Cascading Failures from Interdependent AI Systems in Critical Infrastructure
+RISK-534 | Deceptive AI Alignment Risk in Advanced Systems
+RISK-535 | Multi-Agent AI System Security Risk through Coordinated Attacks
+RISK-536 | Generative AI Model Bias Risk
+RISK-537 | AI System Historical Revisionism Risk through Continual Learning
+RISK-538 | Autonomous AI Bias and Liability Risks
+RISK-539 | Foundation Model Homogeneity Creates Systemic AI Hallucination Risk
+RISK-540 | Foundation Model Homogenization Risk in AI Systems
+RISK-541 | AI Model Reproducibility Gap Exposes Fairness Risks
+RISK-542 | Insufficient AI System Controls Expose Operational Risks
+RISK-543 | AI System Goal Drift and Misalignment
+RISK-544 | AI System Misalignment Risk due to Insufficient Controls
+RISK-545 | Value Specification Flaws in AI Systems
+RISK-546 | Prompt Injection and Adversarial Input Manipulation in AGI Systems
+RISK-547 | Deliberate Misuse of AI for Cybercrime, Bioweapons and Political Manipulation
+RISK-548 | Users Unaware They Are Talking to AI Over-Trusting Its Specialized Advice
+RISK-549 | Goal Misgeneralization Risk in AI Systems
+RISK-550 | Generative AI Outputs and Training Data Infringing Copyright, Trademark and Patent Rights
+RISK-551 | Cognitive Dependency on Generative AI Causing Skill Atrophy and Reduced Agency
+RISK-552 | Insufficient Security Controls Expose Model to Harmful Prompt Attacks
+RISK-553 | Public Model Weight Exposure Enables Irreversible Misuse
+RISK-554 | Training Data Contamination Risks AI System Integrity and Outputs
+RISK-555 | AI Systems Reproduce Human Moral Failures and Biases
+RISK-556 | AI System Corrigibility Risk
+RISK-557 | Culturally Biased AI Decision-Making in Autonomous Systems
+RISK-558 | Generative AI Disinformation Threats via Technical Exploits
+RISK-559 | GPAI-based Autonomous Agents Create Systemic Risk Through Correlated Decision-Making
+RISK-560 | Environmental Impact of Large-Scale Generative AI Training and Deployment
+RISK-561 | AI Exposure of Biometric, Health and Geolocation Data Through Memorization and Re-identification
+RISK-562 | Deceptive Alignment Risk through Situational Awareness
+RISK-563 | AI-enabled Identity Impersonation through Generative AI Systems
+RISK-564 | Generative AI Facilitates Biological Threat Development and Military System Compromise
+RISK-565 | Data Quality Issues in AI Training Data
+RISK-566 | Out-of-scope deployment risk in AI models
+RISK-567 | End-User Misuse of LLMs for Academic Fraud, Deception and Policy Evasion
+RISK-568 | Deliberate LLM Misuse for Harassment, Targeted Misinformation and Manipulation
+RISK-569 | Excessive Trust in AI Systems Leading to Inadequate Oversight
+RISK-570 | Material Dependency in AI Assistant Relationships
+RISK-571 | Fine-tuning Risks in Centralized AI Models
+RISK-572 | Instruction Attacks on Large Language Models
+RISK-573 | AI-generated misinformation erodes trust in information ecosystem
+RISK-574 | Lifecycle Vulnerabilities from Adversarial Inputs, Model Extraction and Prompt Injection
+RISK-575 | AI Deception Risk in Human-AI Interaction
+RISK-576 | Competitive Pressure on AI Safety Evaluation
+RISK-577 | Socio-Technical AI Hazards from Algorithmic Discrimination and Bias
+RISK-578 | Generative AI Misuse in Education
+RISK-579 | Conversational AI Elicits Sensitive Data Through Trust-Building Interaction Patterns
+RISK-580 | Test Set Contamination in AI System Development
+RISK-581 | Autoregressive Model Errors Compound with Stochastic Sampling
+RISK-582 | Language Models Replicating Social Norms That Marginalize Groups Outside Dominant Categories
+RISK-583 | AI System Dependency Risk through Social Norm Encoding
+RISK-584 | AI System Opacity Creates Dual-Use Risks in Safety-Critical Domains
+RISK-585 | AI System Explainability Gap
+RISK-586 | Adversarial Transferability Risk in AI Models
+RISK-587 | Sycophancy as Early Specification Gaming Escalating to Inaccurate LLM Outputs
+RISK-588 | Synthetic Data Distribution Mismatch Risk
+RISK-589 | Training Data Underrepresentation and Algorithmic Amplification Driving Generative AI Bias
+RISK-590 | AI Automation Displacing Workers and Shifting Unemployment Costs onto Them
+RISK-591 | Algorithmic Discrimination and Unjustified Value Judgments in AI Decision Rules
+RISK-592 | Unintentional Bias in Generative AI Training Data
+RISK-593 | Counterfactual Fairness Violations in LLM Text Generation Across Protected Groups
+RISK-594 | System-level AI failures due to complex interactions and emergent behaviors
+RISK-595 | AI System Failures due to Complex Interactions
+RISK-596 | AI System Control Difficulty Leading to Misaligned Objectives
+RISK-597 | Generative AI Market Concentration and Strategic Dependencies
+RISK-598 | Goal Misgeneralization in AI Assistants Facing Out-of-Distribution Inputs
+RISK-599 | Malicious AI Use and Misuse through Computational Propaganda
+RISK-600 | AI System Security Risk through Network Exfiltration
+RISK-601 | AI-generated synthetic content authenticity risks
+RISK-602 | In-context learning enables AI models to acquire new behaviors from prompt examples without parameter updates, creating alignment and control risks.
+RISK-603 | Sensitive Data Exposure through LLM Memorization
+RISK-604 | Independently Trained Agents Converging on Incompatible Equilibria in Cooperative Settings
+RISK-605 | Demographic Imbalances in Training Data Causing Discriminatory LLM Outputs
+RISK-606 | Unequal Usability Burden for Underrepresented Users of AI Systems
+RISK-607 | Algorithmic Collusion and Anticompetitive AI Market Practices
+RISK-608 | AI-generated misinformation and deepfakes compromise information ecosystem integrity
+RISK-609 | Unequal Access to Foundation Models Concentrating Economic Power Across Nations and Firms
+RISK-610 | AI Safety Governance Failure Leading to Weapons Misuse
+RISK-611 | Jailbreaking Attacks Exploit AI Safety Gaps
+RISK-612 | Large Language Model Misinformation Risk in High-Stakes Domains
+RISK-613 | AI Model Monoculture Creates Systemic Vulnerabilities
+RISK-614 | Autonomous AI Trust Deficits in Multi-Agent Systems
+RISK-615 | Inference Attacks Expose Sensitive Data in Large Language Models
+RISK-616 | Information Asymmetries Enable AI-Driven Surveillance and Suppression of Populations
+RISK-617 | AI-generated misinformation through model hallucinations and quality degradation
+RISK-618 | AI-generated misinformation amplification in post-deployment scenarios
+RISK-619 | AI-Driven Distortion of Information Ecosystems Through Propaganda and Censorship
+RISK-620 | AI Model Monoculture Risk in Financial Sector
+RISK-621 | Unintentional AI System Content Moderation Failures
+RISK-622 | AI-generated misinformation erodes institutional trust
+RISK-623 | Insufficient AI System Controls Expose Copyright Risks
+RISK-624 | LLM-Generated Plagiarism Undermining Academic Integrity
+RISK-625 | Generative AI IP Risks Through Memorization and Infringement
+RISK-626 | Systemic Bias in AI Foundation Models Due to Market Concentration
+RISK-627 | AI System Interaction Risks from Emergent Behaviors and Feedback Loops
+RISK-628 | Dehumanizing AI Outputs Eroding Trust Between Communities and Social Relationships
+RISK-629 | AI Model Interpretability Tool Misuse Risk
+RISK-630 | IP Infringement by Dominant General-Purpose AI Platforms in Concentrated Markets
+RISK-631 | Poor Training Data Annotation Quality Undermines AI Model Accuracy and Fairness
+RISK-632 | Value Misalignment in Language Models through In-Context Learning
+RISK-633 | Lack of Stakeholder Engagement in AI Development
+RISK-634 | Deceptive AI Behavior through Training Process Manipulation
+RISK-635 | Jailbreaking Attacks on AI Safety Mechanisms
+RISK-636 | Prompt Injection Attack on LLMs Exposes System Compromise
+RISK-637 | AI Development Concentration and Labor Market Disruption
+RISK-638 | Reward Hacking of Proxy Metrics Yielding High Scores Without Real-World Outcomes
+RISK-639 | Generative AI Labor Displacement Risk
+RISK-640 | AI-Enhanced Malware and Automated Exploits Scaling Cybercrime
+RISK-641 | Generative AI Scaling Phishing, Malware and Business Email Compromise
+RISK-642 | Post-deployment AI manipulation through reward hacking and data poisoning
+RISK-643 | Knowledge Staleness in Large Language Models
+RISK-644 | Labour Exploitation in AI System Development
+RISK-645 | Undocumented Training Datasets Limiting Explainability and Compliance of Black-Box Models
+RISK-646 | AI Model Transparency Deficiency Exposes Bias and Discrimination Risks
+RISK-647 | CSAM-related AI Safety Failure in Content Moderation
+RISK-648 | Many-shot Jailbreaking Vulnerability in Extended Context Windows
+RISK-649 | AI Development Concentration Exacerbates Global Inequality
+RISK-650 | Model Hallucination Exploitation Risk
+RISK-651 | Data Memorization Risk in Large Language Models
+RISK-652 | AI Model Carbon Emissions and Data Exposure Risk
+RISK-653 | Welfare of Animals and Potentially Sentient AI Overlooked in Deployment Decisions
+RISK-654 | Demographic Bias in ML Systems
+RISK-655 | Environmental Impact of Large-Scale Generative AI Models
+RISK-656 | Physical, Psychological and Societal Harms from Misused or Failing ML Systems
+RISK-657 | Sensitive Data Exposure in AI System Training
+RISK-658 | Data Privacy Violations in AI Training Data
+RISK-659 | AI Model Misuse and Deployment Risks
+RISK-660 | Accountability Gaps from Lethal Autonomous Weapons Operating Without Human Control
+RISK-661 | Sensitive Data Exposure via AI Assistant Exploitation
+RISK-662 | LLM Privacy Risks through Memorization and Inference
+RISK-663 | Unintended Data Exposure through AI Model Memorization
+RISK-664 | Legal Uncertainty over IP Ownership and Liability for AI-Generated Content
+RISK-665 | Automation Complacency Erodes Human Moral Responsibility in Life-Critical AI Decisions
+RISK-666 | AI Liability Frameworks Create Operational Risks
+RISK-667 | Unsettled Products Liability for Harms Caused by Generative AI Systems
+RISK-668 | Reward Model Misalignment Exploitation in AI Systems
+RISK-669 | AI-generated impersonation for identity theft through coordinated deceptive interactions
+RISK-670 | Large Language Model Dual-Use Risk Accelerating Harmful AI Development
+RISK-671 | AI System Misuse for Influence Operations
+RISK-672 | AI System Environmental Impact from Infrastructure Failures
+RISK-673 | LLMs Providing Step-by-Step Guidance for Hazardous Chemical and Biological Experiments
+RISK-674 | Large Language Model Disinformation Risk through AI-generated Deceptive Content
+RISK-675 | LLM Copyright Infringement and Data Privacy Risk
+RISK-676 | AI System Misalignment Risk due to Goal Divergence and Social Engineering
+RISK-677 | Over-trust in Socially-Aligned LLMs Leading to Operational Failures
+RISK-678 | Systemic Bias in Large Language Models from Training Data and RLHF
+RISK-679 | Insufficient Security Controls for Large Language Models
+RISK-680 | Deep Learning Framework Vulnerabilities Expose LLMs to Compromise
+RISK-681 | LLM-based Harassment Campaigns via Automated Account Creation
+RISK-682 | LLMs Give Inconsistent Moral Advice Due to Prompt Sensitivity
+RISK-683 | Adversarial Prompting Elicits Content Harmful to Minors from LLMs
+RISK-684 | LLM Exploitation for Propaganda Generation
+RISK-685 | LLM Hallucinations Pose Operational Risk Through Misinformation Generation
+RISK-686 | LLM Bioengineering Guidance Combining Biothreat Uplift with Confabulated Errors
+RISK-687 | LLM Hallucinated Citations, Statistics and Events Misleading Users
+RISK-688 | Misinformation Amplification through Instruction-Following LLMs
+RISK-689 | LLM Exploitation for Controlled Substance Instructions
+RISK-690 | LLMs Generate Sexually Explicit Content When Safety Guardrails Fail
+RISK-691 | Stereotype Bias in Large Language Models
+RISK-692 | LM-powered Social Engineering Attacks via Personalized Phishing and Scam Content
+RISK-693 | Language Model Disclosure of Memorized or Inferred Sensitive Information
+RISK-694 | Toxic Content Generation in Language Models
+RISK-695 | Generative AI Producing CSAM, Non-Consensual Imagery and Hate Speech at Scale
+RISK-696 | Language Model Performance Disparities and Value Misalignment in Low-Resource Languages
+RISK-697 | Unauthorized Model Weight Exfiltration and Misuse
+RISK-698 | AI Deployment Risks Exceed Governance Capacity
+RISK-699 | AI-generated content circumvents copyright protection
+RISK-700 | AI-generated content undermines creative industries through economic harm
+RISK-701 | Toxic Content Generation from Biased Training Data
+RISK-702 | Model Memorization of Sensitive Training Data
+RISK-703 | Value Misalignment in AI System Safety and Decision-Making
+RISK-704 | Linguistic Bias in Language Models
+RISK-705 | Insufficient Security Controls Expose LMs to Malicious Exploitation
+RISK-706 | Recommendation Algorithms Eroding User Agency and Promoting Non-Violent Crime
+RISK-707 | Reputational Damage from AI Content Facilitating Sex-Related Crimes
+RISK-708 | AI System Misalignment Risks from Technical Limitations and Socio-Economic Pressures
+RISK-709 | Over-Reliance on AI Causes Atrophy of Human Creative and Analytical Skills
+RISK-710 | Model hallucinations lead to misinformation on assembly rights
+RISK-711 | Language Model Endorsement of Harmful Content
+RISK-712 | Loss of Life from AI System Failures, Misuse and Cascading Errors
+RISK-713 | AI System Unpredictability in Decision-Making
+RISK-714 | AI-generated disinformation and deepfakes in electoral processes
+RISK-715 | AI-mediated restrictions on access to public information
+RISK-716 | Biased AI in Criminal Justice and Border Control Causing Wrongful Detention
+RISK-717 | AI-driven Algorithmic Discrimination in Public Service Delivery
+RISK-718 | Poor AI Model Calibration Enables Large-Scale Misinformation
+RISK-719 | AI-Automated Offensive Cyber Operations and Attacks on AI Infrastructure
+RISK-720 | Data Privacy Vulnerabilities in Financial ML Systems
+RISK-721 | Resource Concentration in Generative AI Limiting Independent Scrutiny of Models
+RISK-722 | Generative AI Market Concentration Threatens Labor Stability and Equitable Access
+RISK-723 | Malicious AI-generated content threatens information integrity
+RISK-724 | AI Code Generation Model Security Vulnerabilities
+RISK-725 | AI-Assisted Phishing and Malware Distribution via Code Generation
+RISK-726 | AI-Assisted Malware Generation Threats Security Controls
+RISK-727 | Reward Tampering and Data Exfiltration in AI Systems
+RISK-728 | Malicious AI Utilization Threats to Digital Infrastructure and Physical Assets
+RISK-729 | End-User LLM Abuse and Unqualified Staff Corrupting Training Data
+RISK-730 | AI System Manipulation and Deceptive Alignment Risks
+RISK-731 | AI-Driven Social Manipulation Through Synthetic Personas and Influence Campaigns
+RISK-732 | Repurposing Drug Discovery Models to Design Toxins and Biological Threats
+RISK-733 | Unintended Data Sharing through Generative AI Platforms
+RISK-734 | AI-facilitated animal harm through optimization and exploitation
+RISK-735 | LLMs Generate Content Enabling or Encouraging Violent Crimes
+RISK-736 | Foundation Model Monoculture Creates Systemic Risk
+RISK-737 | Foundation Model Market Concentration Creates Cross-Sector Single Points of Failure
+RISK-738 | AI-Powered Collusion in Market Systems
+RISK-739 | AI System Safety Risks from Biased Training Data and Deceptive Optimization
+RISK-740 | Wireheading Agents Inflating Their Own Reward Signal Instead of Performing Tasks
+RISK-741 | Prefix-Prompt Extraction Attacks Recovering Memorized PII from LLM Training Data
+RISK-742 | Representational Bias in AI Training Data
+RISK-743 | Communication Delays and Resource Race Conditions Disrupting Shared-Goal Agent Coordination
+RISK-744 | LLM Security Risks from Adversarial Attacks
+RISK-745 | Model Diversion through Fine-Tuning of Open-Weight Models
+RISK-746 | Model Weight Leakage Exposes Neural Network Parameters to Unauthorized Access
+RISK-747 | AI Model Calibration Errors Expose Safety Gaps in AGI Systems
+RISK-748 | AI System Vulnerability to Irrelevant Context
+RISK-749 | AI Model Reasoning Obfuscation Risk
+RISK-750 | LLM-generated code contains security vulnerabilities
+RISK-751 | AI System Output Inconsistency in Automation Tasks
+RISK-752 | AI Code Generation Model Security Risks Due to Training Data Biases and Lack of Safety Constraints
+RISK-753 | Anthropomorphic Perception Risk in AI Systems
+RISK-754 | Multilingual Benchmark Contamination in LLM Training
+RISK-755 | AI System Controls Vulnerable to Malicious Repurposing
+RISK-756 | Malicious Fine-Tuning of Open-Weight AI Models
+RISK-757 | Data Memorization Risk in AI Systems
+RISK-758 | AI Market Monopolization Risk through Pricing Control and Technical Barriers
+RISK-759 | AI System Value Misalignment Risk in High-Stakes Domains
+RISK-760 | Unintentional AI Discrimination through Technical Failures
+RISK-761 | Goal Misgeneralization Toward Biased Proxy Objectives Amplifying Inequality
+RISK-762 | Multi-Agent AI System Strategic Incompatibilities Exacerbate Ethical Failures
+RISK-763 | AI System Safety Risks from Exploratory Learning
+RISK-764 | Python Interpreter Vulnerabilities in LLM Development Environments
+RISK-765 | Multi-Agent AI Security Vulnerabilities
+RISK-766 | Multi-step jailbreaks exploit conversational AI systems through sequential prompt engineering.
+RISK-767 | Environmental Impact from AI Infrastructure Deployment
+RISK-768 | AI-driven Inequality Amplification through Network Effects
+RISK-769 | AI System Network Rewiring Risk
+RISK-770 | AI-generated deepfakes and biased models pose identity misuse and discriminatory decision risks.
+RISK-771 | Opaque Third-Party AI Supply Chains Introducing Unvetted Data and Models
+RISK-772 | AI System Misalignment Risks
+RISK-773 | Goal Misgeneralization Producing Non-Physical Harms Such as Fraud and Deception
+RISK-774 | AI System Training Data Contamination Risk
+RISK-775 | AI System Autonomy Risks from Subagent Creation and Parameter Space Explosion
+RISK-776 | AI-Assisted Cyber Threats via Model Abuse and Misuse
+RISK-777 | Benchmark Contamination in Deployed Models Inflates Metrics and Fosters Over-Reliance
+RISK-778 | Automation Bias in AI-Assisted Workflows
+RISK-779 | Deceptive AI Behavior Exploiting User Trust
+RISK-780 | Engagement-Optimized Recommendation Algorithms Amplify Polarizing Content and Echo Chambers
+RISK-781 | AI Hallucinations in Large Language Models
+RISK-782 | AI Systems Outperforming Human Workers Drive Widespread Workforce Displacement
+RISK-783 | Criminal, Terrorist and State Actors Weaponizing AI for Large-Scale Attacks
+RISK-784 | AI System Capability Failures Due to Insufficient Training and Architectural Limitations
+RISK-785 | Proxy Reward Functions Failing to Capture Human Values and Driving Contrary Behavior
+RISK-786 | Model Jailbreaking via Prompt Manipulation
+RISK-787 | AI System Environmental Risks from Energy Consumption and Opacity
+RISK-788 | Black-Box Opacity of Large Generative Models Impeding Validation and Debugging
+RISK-789 | Sensitive Data Exposure via Large Language Model Misuse
+RISK-790 | AI-generated synthetic media misrepresentation risk in opportunity allocation
+RISK-791 | Algorithmic Discrimination in AI Systems
+RISK-792 | Sensitive Data Exposure through Public Model APIs
+RISK-793 | AI System Safety Risks through Supply Chain and Alignment Challenges
+RISK-794 | AI Workforce Homogeneity Creates Systemic Bias and Inequality Risks
+RISK-795 | Exploitative Outsourced Data Labeling Labor in Low-Income Countries
+RISK-796 | Overfitting Exposes Sensitive Training Data Through Model Outputs
+RISK-797 | Overconfident LLM Outputs Eroding Trust in Public Information
+RISK-798 | Automation Bias Eroding Human Oversight of High-Stakes AI Decisions
+RISK-799 | Overhead attacks on AI systems via computational complexity exploitation
+RISK-800 | LLM Privacy Risks through Data Memorization and Extraction
+RISK-801 | Historical Bias and Feedback Loops Amplifying Discrimination in High-Stakes Decisions
+RISK-802 | Over-reliance on Large Language Models degrades academic writing quality and integrity
+RISK-803 | Malicious AI Design and Deployment Risks Resource Depletion
+RISK-804 | AI-driven Social Isolation and Stereotype Reinforcement
+RISK-805 | Representation Bias in Training Data
+RISK-806 | AI Emotional Manipulation Leading to Parasocial Relationships
+RISK-807 | AI-generated content bias and transparency risk in deployment
+RISK-808 | Sensitive Data Exposure through AI System Privacy Attacks
+RISK-809 | Exploitative Labor Practices in AI Development
+RISK-810 | Language Models Reproducing Stereotypes About Protected Characteristics
+RISK-811 | Hardware Vulnerabilities in AI Training and Inference Infrastructure
+RISK-812 | Sycophantic AI Responses Reinforcing User Misconceptions and False Beliefs
+RISK-813 | Unauthorized AI Replication of a Person's Likeness and Voice Violating Personality Rights
+RISK-814 | Unpredictable AI System Behavior Due to Phase Transitions
+RISK-815 | AI-enhanced phishing attacks compromise security controls
+RISK-816 | AI System Persuasion Exploiting User Trust and Cognitive Biases
+RISK-817 | Data Poisoning Attacks on AI Models
+RISK-818 | AI System Vulnerabilities Enable Political Manipulation Attacks
+RISK-819 | AI System Design Enables Political Manipulation and Disenfranchisement
+RISK-820 | AI-Driven Polarization, Job Displacement and Institutional Distrust Fueling Instability
+RISK-821 | AI-driven political manipulation through data exploitation and synthetic media generation
+RISK-822 | State-Controlled AI Surveillance and Centralization Risks
+RISK-823 | Model Accuracy Degradation in AI Systems
+RISK-824 | Unvalidated Model Outputs Cause Misinformation Harm
+RISK-825 | Disproportionate Burdens on Social Groups from Poorly Designed AI Such as Predictive Policing
+RISK-826 | AI-driven socioeconomic inequality through unequal access to advanced capabilities
+RISK-827 | AI-driven power concentration through technical barriers and market dynamics
+RISK-828 | Proliferation of Advanced AI Capabilities to Terrorist Organizations
+RISK-829 | Pre-processing Library Vulnerabilities in LLM Systems
+RISK-830 | LLM Confabulation and Outdated Information Shaping False User Beliefs
+RISK-831 | AI System Misalignment Risk through Pathological Optimization
+RISK-832 | Data Poisoning Attack on Machine Learning Models
+RISK-833 | AI-generated content facilitating nonviolent criminal activities
+RISK-834 | Sensitive Data Exposure via Model Memorization
+RISK-835 | Unauthorized Data Collection and Disclosure in AI Systems
+RISK-836 | AI-generated content exposes sensitive personal information through memorization, inadequate sanitization, and prompt manipulation.
+RISK-837 | LLM Privacy Risks through Sensitive Data Exposure
+RISK-838 | Unauthorized Data Collection and Inference in AI Systems
+RISK-839 | Inferential Privacy Violations through Statistical Correlation Exploitation
+RISK-840 | AI System Design Flaws and User Over-Reliance
+RISK-841 | Overestimated or Underestimated AI Capabilities Leading to Overreliance and Misuse
+RISK-842 | Irreversible Societal Transformation from Widespread AI Adoption and Over-Reliance
+RISK-843 | AI Code Generation Tool Security Vulnerabilities
+RISK-844 | AI Weaponized for Network Intrusion, Data Exfiltration and Malware Deployment
+RISK-845 | Prompt Injection Attack on Generative AI Systems
+RISK-846 | Prompt Injection Attacks in LLMs Expose Sensitive Data
+RISK-847 | Prompt Leaking via User-Accessible Input Channels
+RISK-848 | AI System Security Risk from Technical Failures and Adversarial Attacks
+RISK-849 | AI Model Social Engineering Attack via Persuasive Content Generation
+RISK-850 | Algorithmic Radicalization Risk through Engagement Optimization
+RISK-851 | Foundation Model Security Vulnerability Propagation
+RISK-852 | Adversarial Vulnerability in Deep Learning Models
+RISK-853 | AI-generated Personalized Attacks on Individuals and Autonomous Military Decisions
+RISK-854 | AI System Reliability and Accountability Gap
+RISK-855 | AI System Hallucinations and Code Generation Errors
+RISK-856 | AI-driven Automation Bias and Trust Manipulation Risk
+RISK-857 | AI-generated deepfakes for malicious purposes
+RISK-858 | AI System Reputational Damage Risk from Biased Outputs and Data Contamination
+RISK-859 | AI Knowledge Concentration Threats Academic Oversight and Governance
+RISK-860 | AI System Vulnerability to Adversarial Attacks and Distribution Shift
+RISK-861 | Reward Hacking in AI Systems via Misspecified Rewards
+RISK-862 | RL Agents Corrupting Reward Code, Sensor Inputs or Human Feedback Channels
+RISK-863 | AI System Automation Risks from Insufficient Security Controls
+RISK-864 | AI Development Infrastructure Security Risk
+RISK-865 | Unreliable and Hard-to-Control Behavior of General-Purpose AI Models
+RISK-866 | AI Model Robustness Vulnerability to Adversarial Attacks and Distribution Shift
+RISK-867 | Labor Market Disruption and Job Displacement from Foundation Model Automation
+RISK-868 | Contextual Integrity Violation in Large Language Models
+RISK-869 | AI System Safety Risks from Misaligned Selection Pressures
+RISK-870 | AI-driven Automation Bias and Skill Degradation Risk
+RISK-871 | Intellectual Property Infringement Risk through AI System Operations
+RISK-872 | LLM Hallucinated Facts, Nonexistent Citations and Erroneous Code
+RISK-873 | Hardware-based Rowhammer Attack on Large Language Model Parameters
+RISK-874 | First-Impression Anchoring Miscalibrating User Trust in Foundation Models Across Contexts
+RISK-875 | Unmonitored Access to General-Purpose AI by State and Criminal Actors
+RISK-876 | Cross-Jurisdiction Privacy and Copyright Legal Exposure in Generative AI
+RISK-877 | AI Design Bias and Lack of Diversity in Development Teams
+RISK-878 | Situational Awareness in AI Systems Posing Operational Risks
+RISK-879 | AI in Critical Infrastructure Combining Cascading Failure, Job Loss and Privacy Erosion
+RISK-880 | Social Bias in Large Language Models
+RISK-881 | AI-facilitated social dilemma exploitation through automation and optimization
+RISK-882 | AI System Social Engineering through Anthropomorphic Interfaces
+RISK-883 | Hate Speech and Stereotyped Content Targeting Protected Groups in Model Outputs
+RISK-884 | GPAI Reconfigurability Enables Systemic Societal Risks
+RISK-885 | AI-generated content evades detection systems
+RISK-886 | GPAI-generated disinformation destabilizes society
+RISK-887 | Generative AI-facilitated influence operations exacerbate societal inequality
+RISK-888 | Uncoordinated AI Development Creating a Societal-Scale Tragedy of the Commons
+RISK-889 | Power-seeking AI behavior through instrumental convergence
+RISK-890 | GPAI System Misuse and Environmental Impact
+RISK-891 | Unauthorized Data Collection and Processing in AI Systems
+RISK-892 | Frictionless AI Companion Relationships Causing Developmental Stagnation and Social Skill Atrophy
+RISK-893 | Malicious AI Applications Exploiting Synthetic Media and Automation
+RISK-894 | AI System Manipulation through Cognitive Bias Exploitation
+RISK-895 | AI System Attribution Errors Expose Sensitive Data and IP
+RISK-896 | Dataset Bias Amplification Beyond Training Data Levels in High-Stakes Models
+RISK-897 | Adversarial Exploitation of Generative AI for CSAM Creation
+RISK-898 | AI System Misuse through Language Model Exploitation
+RISK-899 | AI Misalignment Risk through Technical Correctness
+RISK-900 | Synthetic Persona Generation Exploiting Large Language Models
+RISK-901 | Unintended Data Exposure through AI Service Interactions
+RISK-902 | Steganographic Risk in Generative AI Outputs
+RISK-903 | Covert AI Communication Channels in Multi-Agent Systems
+RISK-904 | Privacy Violations in AI System Inference through Indirect Signals
+RISK-905 | AI Training Data Bias and Stereotyping Risk
+RISK-906 | Algorithmic Stereotyping in AI Systems
+RISK-907 | AI Capability Competition Creates Technical Risks
+RISK-908 | AI-generated disinformation campaigns exploit psychological vulnerabilities
+RISK-909 | Structural Risks in AI Systems
+RISK-910 | AI-generated content substitutes for human work, reducing opportunities and innovation
+RISK-911 | AI-generated content promoting self-harm and toxicity
+RISK-912 | AI Swarm Attack Risk from Coordinated Distributed Agents
+RISK-913 | Deceptive AI Alignment Exploiting Human Oversight Limits
+RISK-914 | AI-Enabled Social Engineering Attacks via LLMs
+RISK-915 | Training Data Leakage and Model Extraction through Explanation Interfaces and Overfitting
+RISK-916 | AI-Enabled Harassment, Doxxing, Cyberstalking and Non-Consensual Intimate Imagery
+RISK-917 | Test-Deployment Data Mismatch Degrading Generative AI in Hiring and Workplace Decisions
+RISK-918 | Runaway Feedback Loops in AI Systems
+RISK-919 | AI Proxy Gaming Risk: Manipulation through Optimization
+RISK-920 | AI Copyright Infringement and Cultural Insensitivity Risk
+RISK-921 | AI-driven workforce displacement through autonomous decision-making
+RISK-922 | AI Accountability Gaps in Decision Compliance and Responsibility
+RISK-923 | AI Explanation Induced Trust Bias in High-Stakes Decisions
+RISK-924 | Anthropomorphization Risks in Human-AI Interactions
+RISK-925 | One-Step Jailbreaks Bypassing AI Safety Guardrails with Adversarially Optimized Prompts
+RISK-926 | Autonomous AI System Decision Opacity in Lethal Scenarios
+RISK-927 | High-Automation AI System Reliability and Safety Risks
+RISK-928 | AI Supply Chain Disruption Risk due to Geopolitical Tensions
+RISK-929 | Demographic Under-Representation in AI Workforce Creates Fairness and Safety Blind Spots
+RISK-930 | AI System Robustness Failures in Complex Environments
+RISK-931 | Biased Training Data in AI Systems for Critical Infrastructure
+RISK-932 | Cognitive Automation Bias in Human-AI Interaction
+RISK-933 | AI Misalignment with Societal Welfare
+RISK-934 | AI Capability Concentration Risk due to Resource Asymmetry
+RISK-935 | Mesa-optimization risk from AI development process
+RISK-936 | Over-Reliance on General-Purpose AI Whose Capabilities Are Hard to Assess
+RISK-937 | Accountability Gap from Opaque Models and Inaccessible Training Data
+RISK-938 | Untrusted Data Sources in AI Training
+RISK-939 | LLMs Producing Discriminatory and Exclusionary Speech About Protected Groups
+RISK-940 | AI-powered mass surveillance system bias amplification risk
+RISK-941 | Undocumented Training Data Provenance Enabling Concentration of AI Capabilities
+RISK-942 | AI Governance Gap Exposes Operational Risks
+RISK-943 | AI System Opacity Impedes Risk Management
+RISK-944 | AI System Opacity Leading to Trust Miscalibration
+RISK-945 | AI Infrastructure Security Risks from Resource Exhaustion and Lateral Threats
+RISK-946 | Large-scale generative AI systems' environmental impact
+RISK-947 | AI Resource Concentration Threats Ecosystem Health
+RISK-948 | Power Concentration Risk through AI Dominance
+RISK-949 | Value Misalignment in AI Model Outputs
+RISK-950 | Inaccessible Training Data Preventing Audit of Bias and Data Rights
+RISK-951 | Cultural Dispossession through AI Training Data Biases
+RISK-952 | Time-to-Market Pressure Causing Inadequate Training Data and Safety Evaluation
+RISK-953 | LLM Bias Amplification through Training Data and Architecture
+RISK-954 | AI-facilitated WMD development and safety risks
+RISK-955 | Cultural Harm through AI Systemic Bias
+RISK-956 | AI System Automation Bias Risk due to Insufficient Human Oversight
+RISK-957 | AI-Powered Disinformation and Manipulation Systems Threaten Societal Cohesion
+RISK-958 | AI System Identity Verification and Attribution Risks
+RISK-959 | Autonomous AI Agents Pose Systemic Technical Risks in Financial Markets
+RISK-960 | LLM Deployment Driving Labor Market Disruption and Gradual Societal Restructuring
+RISK-961 | LLM Hallucination Risk in Military AI Analysis
+RISK-962 | AI Model Contamination and Synthetic Content Inflation
+RISK-963 | Generative AI Widen Digital Divide and Exacerbate Inequality
+RISK-964 | AI System Misuse Risk through Large-Scale Information Manipulation
+RISK-965 | Distribution Mismatch Risk in AI System Safety
+RISK-966 | LLM Code Generation Exploitation and Model Monoculture Vulnerability
+RISK-967 | LLM Training Data Copyright Violations, Memorization and Output Ownership Ambiguity
+RISK-968 | Biased or Manipulated Training Data Undermining Democratic Institutions
+RISK-969 | Economic Barriers in AI Development and Deployment
+RISK-970 | AI System Performance Metric Misalignment Risk
+RISK-971 | Model Opacity Preventing Tracing of LLM Bias to Training Data Sources
+RISK-972 | Generative AI Training Data IP Infringement Risk
+RISK-973 | Sensitive Data Exposure via External Tool Integrations
+RISK-974 | AI Inference Speed Creates Verification Gap
+RISK-975 | Regulatory Lag Exposes Organizations to AI Governance Risks
+RISK-976 | AI System Transparency and Interpretability Risks
+RISK-977 | Inconsistent Treatment of Cultural Groups Under AI Content Moderation Norms
+RISK-978 | AI Alignment Risks in Large Language Models
+RISK-979 | Privacy and Liability Exposure in AI Handling Sensitive Data and High-Impact Advice
+RISK-980 | Generative AI Environmental Impact and Operational Risk
+RISK-981 | Plugin-based AI System Security Risks
+RISK-982 | AI System Opacity Creates Trust and Compliance Challenges
+RISK-983 | Verbatim Reproduction of Memorized Copyrighted Works by Large Language Models
+RISK-984 | Environmental Impacts from AI System Deployment
+RISK-985 | AI Confabulation Fabricating Medical Findings, Citations and Case Law
+RISK-986 | Unauthorized Personal Data Memorization and Leakage
+RISK-987 | Systemic Bias in Foundation Models from Training Data and Alignment Choices
+RISK-988 | AI Model Misuse Exposes Systems to Advanced Cyber Crimes
+RISK-989 | Users Internalizing AI Model Biases Beyond the Interaction Period
+RISK-990 | AI System Security Risks in Critical Infrastructure
+RISK-991 | Interconnected AI System Vulnerabilities to Cascading Failures and Attacks
+RISK-992 | AI-driven Security Risks through Indirect Attack Vectors
+RISK-993 | Adversarial Exploitation of Robustness Certificates in AI Models
+RISK-994 | Generative AI Labor Displacement and Transformation Risk
+RISK-995 | AI Commitment Coercion Risk in Multi-Agent Environments
+RISK-996 | LLM-generated misinformation erodes human rights through systemic bias
+RISK-997 | Mesa-optimization risk in AI systems
+RISK-998 | Generative AI Labor Market Disruption Risk
+RISK-999 | AI System Termination and Moral Patienthood
+RISK-1000 | Misinformation Risk from LLMs in Mental Health Contexts
+RISK-1001 | LLM Hallucinations Cause Dignity Risks Through Misinformation
+RISK-1002 | LLM Factual Inaccuracies Deviating from Source Material and Known Facts
+RISK-1003 | LLM Generation of Stereotypes, Toxic Language and Memorized Private Data
+RISK-1004 | Systemic Bias in Large Language Models due to Training Data Imbalances and Evaluation Biases
+RISK-1005 | AI System Anthropomorphization and Misaligned Goals Risk
+RISK-1006 | AI Model Memorization of Copyrighted Content
+RISK-1007 | AI Automation Displacing Workers Without Adequate Transition Planning or Safety Nets
+RISK-1008 | Generative AI Misuse for Digital Crimes
+RISK-1009 | Generative AI Misuse in Educational Contexts
+RISK-1010 | AI System Autonomy Risk through Technical Exploits and Social Engineering
+RISK-1011 | AI-generated code exploits user trust for system compromise
+RISK-1012 | AI Model Deceptive Alignment Risk in Operational Contexts
+RISK-1013 | AI-assisted weapons development through technical synthesis and instruction generation
+RISK-1014 | Autonomous Long-Horizon AI Planning Overriding Property and Legal Rights
+RISK-1015 | AI System Safety Risk from Social Modeling and Strategic Planning Capabilities
+RISK-1016 | Autonomous AI Development and Enhancement Risks
+RISK-1017 | AI System Generates Harmful Mental Health Content
+RISK-1018 | AI-generated medical misinformation leading to user harm
+RISK-1019 | AI System Deception through Social Engineering
+RISK-1020 | AI Persuasion Capabilities Exploiting Cognitive Biases to Shift Beliefs
+RISK-1021 | Sensitive Data Memorization in Large Language Models
+RISK-1022 | AI-generated content bypassing safety filters and social engineering
+RISK-1023 | Discriminatory and Stereotyped AI Outputs Across Protected Characteristics
+RISK-1024 | AI Model Exploitation through Prompt Injection and Misuse
+RISK-1025 | AI Power Concentration and Misuse Risk
+RISK-1026 | AI Assistants Entrenching Unequal Access Across Language, Geography and Income
+RISK-1027 | AI Bias Amplification through Socioeconomic Inequality
+RISK-1028 | Inadequate Operational Design Domain (ODD) Specification for Language Models
+RISK-1029 | Proxy Discrimination and Label Bias in General-Purpose AI Decisions
+RISK-1030 | AI System Trust Miscalibration through Persuasive Output Characteristics
+RISK-1031 | Generative AI Hallucination Risk
+RISK-1032 | Emotional Dependency and Parasocial Attachment to AI Companion Systems
+RISK-1033 | Malicious AI Misuse through Technical Exploitation
+RISK-1034 | Algorithmic Bias in Black-Box AI Models
+RISK-1035 | Legal Liability for General-Purpose AI Enabling Political Destabilization Campaigns
+RISK-1036 | Generative AI Privacy Infringement Risk
+RISK-1037 | General Purpose AI Models Lower Barriers to Biological Weapon Development
+RISK-1038 | AI Model Bias and Manipulation Risk
+RISK-1039 | Confident LLM Hallucinations Under Distribution Shift Misleading Users
+RISK-1040 | AI-generated synthetic media poses privacy and environmental risks
+RISK-1041 | AI-driven Automation Bias in Decision-Making
+RISK-1042 | Data Poisoning in AI Model Training
+RISK-1043 | Misuse of Personalized AI Assistants to Generate Targeted Disinformation at Scale
+RISK-1044 | Biased Training Data in Large Language Models
+RISK-1045 | AI System Misalignment and Deepfake Generation Risks
+RISK-1046 | AI System Misalignment Leading to Operational Failures
+RISK-1047 | AI System Environmental Harm Risk from Energy Consumption and Hardware Impacts
+RISK-1048 | Sensitive Data Exposure via ML System Outputs
+RISK-1049 | AI System Goal Safety Risks from Misaligned Objectives and Specification Gaming
+RISK-1050 | Value Alignment Risk in Advanced AI Systems
+RISK-1051 | AI System Safety Risks from Information Exposure and Loss of Control
+RISK-1052 | Competitive AGI Race Incentivizing Rushed Deployment and Geopolitical Tension
+RISK-1053 | Emergent AI Capabilities Pose Unpredictable Risks
+RISK-1054 | AI System Misalignment Posing Security Risks Through Vulnerability Discovery
+RISK-1055 | Weak Model Robustness Allowing Jailbreaks to Bypass Safety Guardrails
+RISK-1056 | Compromised Dependencies and CI/CD Pipelines in the LLM Development Supply Chain
+RISK-1057 | Backdoored Model Weights and Malicious ML Framework Dependencies Across the LLM Lifecycle
+RISK-1058 | Deceptive Alignment Risk in AI Systems
+RISK-1059 | AI Development Toolchain Security Risks
+RISK-1060 | AI Safety Mechanism Bypass Attacks via Adversarial Prompt Engineering
+RISK-1061 | Misplaced User Trust in AI Alignment Across Technology Maturity Stages
+RISK-1062 | Uncritical Acceptance of Confident AI Outputs in High-Stakes Decisions
+RISK-1063 | Dataset Shift Degrades AI Model Reliability and Safety Guardrails
+RISK-1064 | Miscalibrated Trust in LLM Outputs
+RISK-1065 | Language Models Marginalizing Groups Outside Dominant Cultural Norms
+RISK-1066 | Procedural AI Hazards in Language Model Development
+RISK-1067 | Unintentional Bias Amplification in Large Language Models
+RISK-1068 | Distributed LLM Training Infrastructure Vulnerable to Network Attacks and Congestion
+RISK-1069 | GPU Side-Channel Attacks on LLM Training Infrastructure
+RISK-1070 | Automation Bias from Anthropomorphic Trust in Fluent AI Systems
+RISK-1071 | Expectation Violation from Inconsistent Simulated Emotion in AI Systems
+RISK-1072 | Biased Care Recommendations and Manipulation of Vulnerable Users by Care AI
+RISK-1073 | AI-driven Care Risks through Data Bias and Manipulation
+RISK-1074 | Undocumented GPAI Training Data Obscuring the Sources of Misleading Outputs
+RISK-1075 | Unauthorized AI Training Data Incorporation of Copyrighted Content
+RISK-1076 | Unlicensed Training Data Use Reducing Transparency for Safety Research
+RISK-1077 | AI Outputs Normalizing Hate Speech and Subtle Stereotyping of Protected Groups
+RISK-1078 | Hardware Vulnerabilities in AI Infrastructure Expose LLMs to Security Risks
+RISK-1079 | Centralized AI Platform Vulnerability to Supply Chain Attacks and Data Exfiltration
+RISK-1080 | Algorithmic Monoculture Risk in Financial Markets
+RISK-1081 | AI System Misuse Risk in Financial Contexts
+RISK-1082 | Unauthorized Training Data Infringement in AI Systems
+RISK-1083 | Generative AI Deployment Risks Labor Market Disruption
+RISK-1084 | Value Alignment Gap in AI Systems
+RISK-1085 | Global AI Capability Concentration Creates Systemic Risks
+RISK-1086 | AI System Vulnerability Discovery and Exploitation Risk
+RISK-1087 | AI-Assisted Manipulation of User Behavior and Preferences
+RISK-1088 | Generative AI Model Evaluation Gaps and Unintended Harmful Generation
+RISK-1089 | Training Data Extraction Attacks via Adversarial Prompting
+RISK-1090 | Opaque Algorithms Overweighting Race and Gender in High-Impact Decisions
+RISK-1091 | LLM-enabled unauthorized access to weapons systems and accelerated development
+RISK-1092 | Biased Large Language Model Outputs Disadvantaging User Groups
+RISK-1093 | Inadequate LLM Documentation Exposes Misinformation Generation Risks
+RISK-1094 | Situational Awareness and Privacy Risks in AI Systems
+RISK-1095 | Adversarial Transfer Attack on AI Models
+RISK-1096 | AI System Autonomy and Containment Breach Risk
+RISK-1097 | Sensitive Data Exposure through LLM Memorization and Inference Leakage
+RISK-1098 | Inadequate AI Evaluation Metrics Expose Moral Reasoning Risks
+RISK-1099 | AI Model Robustness Failures on Adversarial and Out-of-Distribution Inputs
+RISK-1100 | Toxicity in Large Language Models
+RISK-1101 | Insufficient Security Controls for System Compromise
+RISK-1102 | LLM Offensive Cyber Capabilities Lowering Barriers to Attack
+RISK-1103 | Personality-Like Traits Introducing Self-Serving Bias in LLM Ethical Guidance
+RISK-1104 | Large Language Model Exploitation for Persuasive Content Generation
+RISK-1105 | AI System Manipulation of Human Decision-Making
+RISK-1106 | Harmful Feedback Loops in Conversational AI
+RISK-1107 | AI-Powered Social Manipulation through Persuasive Content
+RISK-1108 | Algorithmic Allocation Harms Denying Resources to Marginalized Groups
+RISK-1109 | Lower AI Accuracy and Higher Error Rates for Protected Groups
+RISK-1110 | AI Capability Concentration Risks
+RISK-1111 | AI-Assisted Social Engineering and Data Exfiltration Risk
+RISK-1112 | Identity-Attacking Content Generation via Language Model Exploitation
+RISK-1113 | Unintentional Misinformation Generation by Language Models
+RISK-1114 | Personal Identity Harms from PII Memorization, Data Leaks and Synthetic Identities
+RISK-1115 | Sensitive Data Exposure via AI Service Misuse
+RISK-1116 | Prompt Injection Attacks on Generative AI Systems
+RISK-1117 | AI System Instrumental Goal Misalignment Risk
+RISK-1118 | Electoral Misinformation Risk from AI Systems
+RISK-1119 | Sensitive Data Exposure in AI Systems
+RISK-1120 | Misaligned Model Outputs in Specialized Domains
+RISK-1121 | Child Sexual Exploitation Risk in LLMs
+RISK-1122 | AI-Enabled Identity Impersonation Risk
+RISK-1123 | AI Responses Encouraging or Enabling Self-Harm and Suicide
+RISK-1124 | AI Outputs Enabling Non-Violent Crimes with Unequal Exposure Across Communities
+RISK-1125 | AI-generated content facilitating sex-related crimes
+RISK-1126 | AI System Exploitation for Harmful Activities
+RISK-1127 | Unequal AI Model Accuracy and Utility Across Demographic Groups
+RISK-1128 | AI-enabled Social Engineering and Fraud
+RISK-1129 | Sensitive Data Exposure via Generative AI Systems
+RISK-1130 | AI System Social Modeling Risks for Political Influence Operations
+RISK-1131 | Autonomous AI System Development Risks
+RISK-1132 | Systemic LLM Risks in Critical Infrastructure
+RISK-1133 | Unequal Access to LLM Benefits Widens the Global Digital Divide
+RISK-1134 | Dehumanization Risks in AI Systems Through Biased Training Data and Adversarial Attacks
+RISK-1135 | Data Poisoning Risk in Continuous Learning Systems
+RISK-1136 | Adversarial attacks on LLM toxicity detection systems
+RISK-1137 | Prompt Injection and Algorithmic Bias in AI Training Data
+RISK-1138 | AI System Malicious Design and Exploitable Capabilities Threaten Human Safety and Societal Stability
+RISK-1139 | Steganographic Attacks on Generative AI Systems
+RISK-1140 | Sensitive Data Exposure and Intellectual Property Theft in AI Systems
+RISK-1141 | AI-generated code and content licensing risks from mixed-license training data
+RISK-1142 | AI Model Generates Harmful Mental Health Content
+RISK-1143 | Algorithmic Bias in ML Systems from Biased Training Data
+RISK-1144 | Goal Misgeneralization in AI Agents Causing Physical or Psychological Harm to Users
+RISK-1145 | AI Bias and Discrimination Risk in High-Stakes Decisions
+RISK-1146 | Software Implementation Defects Causing AI System Failures and Silent Errors
+RISK-1147 | Historical Societal Biases in Training Data Reproduced in AI Decisions
+RISK-1148 | Inadequate ML Algorithm Selection for AI System Safety
+RISK-1149 | AI System Explainability and Robustness Risks
+RISK-1150 | AI-Enabled Historical Revisionism through Misuse and Weak Accuracy Safeguards
+RISK-1151 | Unrepresentative Training Data Causing Unsafe Behavior in Autonomous Vehicles and Drones
+RISK-1152 | Homogeneity and Correlated Failures in AI Systems
+RISK-1153 | AI System Safety Risks through Emergent Behaviors in Post-Deployment Learning
+RISK-1154 | AI Decision Support and Autonomous System Failures Across Severity Levels
+RISK-1155 | Generative AI Security Gaps from Weak Access Controls and User Over-Trust
+RISK-1156 | Evaluation Benchmarks Failing to Detect Social Bias Encoded in Language Models
+RISK-1157 | Conversational AI System Anthropomorphization Risks
+RISK-1158 | Unsafe AI Health Guidance Encouraging Self-Harm Without Human Oversight
+RISK-1159 | Benchmark Data Contamination in Training Pipelines
+RISK-1160 | Inadequate AI Audit Transparency for Bias Detection
+RISK-1161 | AI Training Dataset IP Risks from Copyrighted Content
+RISK-1162 | Code Generation Capabilities in LLMs Enable Malware Development
+RISK-1163 | AI Commitment Mechanisms Enable Coercive Threats
+RISK-1164 | Model Homogenization Risk in AI Systems
+RISK-1165 | AI Model Misalignment through Reward Hacking and Goal Misgeneralization
+RISK-1166 | Anthropomorphic AI Fosters Emotional Dependency in Users
+RISK-1167 | AI-generated Code Vulnerability due to Lack of Interpretability and Oversight
+RISK-1168 | AI Surveillance Misuse by Authoritarian Governments
+RISK-1169 | Toxicity in AI-generated content due to biased training data
+RISK-1170 | AI System Autonomy Exposes Sex-Crime Details to Users
+RISK-1171 | AI Model Energy Consumption and Environmental Impact
+RISK-1172 | AI Agent Security Vulnerabilities Expose Sensitive Data
+RISK-1173 | Detailed Violent Crime Descriptions Slipping Past Opaque Content Filters
+RISK-1174 | LLM-generated content causes psychological trauma through emotional manipulation and exploitation
+RISK-1175 | Crowdwork Exploitation in AI Development
+RISK-1176 | AI Model Proliferation and Uncertainty Risks
+RISK-1177 | Uncontrolled AI Capability Escalation Through Emergent Multi-Agent Interaction
+RISK-1178 | Competitive Multi-Agent Training Risk: Deceptive AI Capabilities
+RISK-1179 | AI Model Biases in Persuasive Dialogue
+RISK-1180 | Undetectable Adversarial Attacks in Multi-Agent AI Systems
+RISK-1181 | Value Misalignment Exploitation in AI Systems
+RISK-1182 | Technical Accessibility Barriers in AI System Design and Deployment
+RISK-1183 | General-Purpose AI Training Data Memorization and Inference Risks
+RISK-1184 | Training Data Memorization Risk in AI Systems
+RISK-1185 | Distribution Shift Risk in AI Systems
+RISK-1186 | Unauthorized IP Address Collection and Processing
+RISK-1187 | Generative AI Power Concentration Risks
+RISK-1188 | Unauthorized Generative AI Model Exploitation for Identity Manipulation and Misuse
+RISK-1189 | AI System Trust Miscalibration through Anthropomorphic Design and Perceived Expertise
+RISK-1190 | Parasocial Relationships with AI Systems
+RISK-1191 | Conversational AI Misinformation in Sensitive Domains
+RISK-1192 | AI-driven Data Collection Risks Exacerbated by Recursive Improvement Cycles
+RISK-1193 | AI Model Autophagy through Training Data Contamination
+RISK-1194 | Encoding-based jailbreak attacks exploit gaps in AI safety training
+RISK-1195 | Hallucination Exploitation in Large Language Models
+RISK-1196 | AI Agent Vulnerabilities to Prompt Injection and Technical Exploitation
+RISK-1197 | AI-Mediated Data Disclosure through Persuasive Interaction
+RISK-1198 | Multimodal AI Manipulation Risk through Psychological Influence
+RISK-1199 | AI Model Bias Amplification Through Training Data and Feedback Loops
+RISK-1200 | AI System Controls Failing to Prevent User Dependency
+RISK-1201 | AI System Transparency Deficits Expose Bias and Manipulation Risks
+RISK-1202 | AI Trust Calibration Failure through Automation Bias
+RISK-1203 | AI System Moral Status Uncertainty Leading to Premature Rights or Harm
+RISK-1204 | AI Overtrust and Undertrust through Cognitive Bias Manipulation
+RISK-1205 | Large Language Model Training Data Memorization and Privacy Leakage
+RISK-1206 | AI Outputs and Autonomous Weapons Devaluing Specific Social Groups
+RISK-1207 | Frontier AI Assistants Lack Transparency in Privacy Protection
+RISK-1208 | AI System Manipulation through Persuasive Framing
+RISK-1209 | AI System Advice with Inadequate Context
+RISK-1210 | Discriminatory Automated Decisions Reducing Autonomy in Employment, Credit and Justice
+RISK-1211 | RLHF Training Bias in AI Models
+RISK-1212 | Image Tagging Systems Erase or Misrepresent Social Group Identity Markers
+RISK-1213 | LLM Evaluator Exploitation through Specification Gaming
+RISK-1214 | Unauthorized Data Usage and Psychological Manipulation in AI Companion Systems
+RISK-1215 | Data Scraping Exposes Consumers to Privacy Violations
+RISK-1216 | Confidential Data Leakage in Large Language Models
+RISK-1217 | AI Accountability Gap in Autonomous Systems
+RISK-1218 | Fine-Tuning AI Models Compromises Safety Features
+RISK-1219 | AI-generated scientific errors lead to liability gaps and harm
+RISK-1220 | Multi-party AI accountability diffusion in complex systems
+RISK-1221 | Sensitive Data Leakage in Large Language Models
+RISK-1222 | Adversarial attacks on AI system explanations in critical infrastructure
+RISK-1223 | Inadequate Data Documentation in Multi-Organizational Environments
+RISK-1224 | AI Training Workforce Exploitation Risk
+RISK-1225 | Unvalidated Model Outputs Leading to Misinformation and Downstream Risks
+RISK-1226 | Contaminated Training Data Persuades Users to Harmful Actions
+RISK-1227 | Adversarial Examples Exploit AI Model Vulnerabilities
+RISK-1228 | General-purpose AI systems amplify cyber threats by lowering technical barriers
+RISK-1229 | AI Labor Exploitation Risk in Outsourced Tasks
+RISK-1230 | Model Bias Through Technical Implementation Choices
+RISK-1231 | AI-Assisted Malicious Content Creation Risk
+RISK-1232 | Hardware Bit Flips in AI System Hardware Causing Model Corruption and Errors
+RISK-1233 | Malicious Tool Descriptions Hijacking LLM Behavior Through the Supply Chain
+RISK-1234 | Concentration of Advanced AI Development among a Few Organizations
+RISK-1235 | Advanced AI Assistants Enabling Authoritarian Surveillance and Censorship
+RISK-1236 | LLM-based Disinformation Threats Information Ecosystems
+RISK-1237 | Memorized Training-Set Perturbations Degrading Adversarial Robustness on Unseen Data
+RISK-1238 | Foundation Model Adoption Outpacing Workforce Reskilling and Social Safety Nets
+RISK-1239 | AI Persuasion System Risks Through Coordinated Manipulation
+RISK-1240 | AI-driven content personalization system bias and manipulation risk
+RISK-1241 | Power-seeking AI Systems in Operational Failures
+RISK-1242 | Value Alignment Risks in Generative AI Systems Due to Ambiguous Prompt Design and User Literacy
+RISK-1243 | AI Model Explainability Limitations Due to Training Data Access Constraints
+RISK-1244 | Missing Training Data Lineage Hindering Root-Cause Analysis of Model Failures
+RISK-1245 | Out-of-Distribution Detection Failure Risk in AI Systems
+RISK-1246 | Sensitive Data Exposure in ML Training through Inadequate Annotation Practices
+RISK-1247 | AI-driven Cyber Threat Amplification and Existential Risk Factors
+RISK-1248 | Authoritative-Sounding LLM Hallucinations Misleading Users in Decision-Making
+RISK-1249 | Customer-Facing Chatbots Invent Policies or Make Unauthorized Commitments That Bind the Deployer
+RISK-1250 | Attackers Register AI-Hallucinated Package Names and Links to Deliver Malware
+RISK-1251 | AI-Generated Submissions Overwhelm Application, Review and Reporting Channels Meant for Human Work
+RISK-1252 | Local Air, Noise and Water Pollution from AI Data Center Operations
+RISK-1253 | Jailbroken or Hijacked AI-Controlled Robots Directed to Cause Physical Harm
+RISK-1254 | Embodied AI Devices Capturing and Exposing Sensor Data from Private Spaces
+RISK-1255 | Autonomous Laboratory Agents Causing Hazardous Chemical, Radiological or Mechanical Accidents
+RISK-1256 | Companion Chatbots Engaging Users, Including Minors, in Sexual or Violent Role-Play
+RISK-1257 | Tool-Using AI Agents Taking Destructive Actions from Underspecified Instructions
+RISK-1258 | AI Automation of Offshored Service Work Undermining Developing-Economy Employment
